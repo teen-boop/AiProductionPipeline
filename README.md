@@ -15,6 +15,33 @@ to attach.
 
 ---
 
+## What's new
+
+**Plate Worlds: any idea as a place you scroll through** (`plate-worlds`). Instead of building a room in a 3D engine,
+generate three to five photoreal plates of one place with every screen painted chroma green. A script keys the
+screens out (rectangles, an alpha mask so people stay in front, green spill removed), the screens get your real
+work, and the scroll flies a camera through the plates. One template and one `world.json` per idea, so a studio,
+a shop or a launch can be tried as several worlds side by side. Two runnable sample worlds are in
+[`examples/plate-worlds`](examples/plate-worlds).
+
+<img src="docs/plate-worlds/coffee-before-after.jpg" width="100%" alt="Left: generated bar plate with a green screen. Right: the live page with coffee content on the screen and the barista in front">
+
+<img src="docs/plate-worlds/record-before-after.jpg" width="100%" alt="Record shop plate with two green portrait screens, and the live page with content in them">
+
+<img src="docs/plate-worlds/record-mask-steps.jpg" width="100%" alt="Listening booth plate, its alpha mask, and the result with the head in front of the screen">
+
+<img src="docs/plate-worlds/phones.jpg" width="100%" alt="Six phone checkpoints from the two sample worlds">
+
+Also new since the last release:
+- **`reference-to-code-animation`**: a motion reference taken apart frame by frame and rebuilt as interactive three.js.
+- **`papercraft`** (third party, MIT): a pop-up book papercraft look in code.
+- **`code-motion-catalog`**: interactive realtime toggles and shop pages, and new styles (Pass Explode, Lens Portal, Glass UI).
+- **`seedance-edit-prompting`**: a source leak gate (`scripts/leak_check.py`) that fails any take where frames of the
+  source video survive, and a per-shot SOURCES line that maps every piece of the frame to exactly one reference.
+- **`segment-reference-lock`**: the same SOURCES line for every timecode block.
+
+---
+
 ## What it does
 
 Twelve stages, from the brief to the delivered file. Each stage has its own small skills; each skill does one job. Click a stage to jump to its skills.
@@ -37,6 +64,7 @@ Stages 2 and 12 are optional. The `visual-story-1` … `visual-story-8` skills a
 - **Keyframe chains:** micro-stories and time-of-day transitions as K1 → K2 → K3 stills, each generated from the previous one, so a video model can play them as first + last frame pairs. Physical realism and forward-moving time are checked.
 - **Small, single-purpose QC skills:** contact-sheet QC with scripts, a catalogue of failure → fix lines, a head-only identity fix, and worker/rate-limit discipline. Each one does one job, so the pipeline stays stable.
 - **Motion-graphics add-on:** Remotion code route plus video route, for charts and explainers.
+- **Plate Worlds:** an idea becomes a website you walk through: generated photo plates, real work on their screens, the scroll as the camera.
 
 ---
 
@@ -61,7 +89,7 @@ cd AiProductionPipeline
 # if blocked: powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The installer copies every folder in `skills/` and should report **84 skill(s) installed**. Restart Claude Code (or start a new session) afterwards.
+The installer copies every folder in `skills/` and should report **93 skill(s) installed**. Restart Claude Code (or start a new session) afterwards.
 
 To check that every skill is complete (front matter, referenced files, scripts compile): `python3 tools/validate_skills.py`.
 
@@ -254,7 +282,10 @@ A side track: films, trailers, posters, presentations and motion graphics made f
 - **`motion-design-references`**: Motion reference library and how to read it.
 - **`motion-remotion-build`**: Builds motion graphics in Remotion code.
 - **`motion-video-route`**: Motion graphics through video models (collage, camera moves, big blocks).
-- **`code-motion-catalog`**: 3D motion graphics in code with three.js, no generation credits: Studio Product, Split-Flap Board, Layer Stack, Pass Explode, Lens Portal and Glass UI styles, with a stage and sound kit, a player and a headless renderer to MP4 with sound. `kit/render.mjs`
+- **`code-motion-catalog`**: 3D motion graphics in code with three.js, no generation credits: Studio Product, Split-Flap Board, Layer Stack, Pass Explode, Lens Portal and Glass UI styles plus interactive realtime toggles and shop pages, with a stage and sound kit, a player and a headless renderer to MP4 with sound. `kit/render.mjs`
+- **`papercraft`** (third party, MIT, from [xikhar/papercraft](https://github.com/xikhar/papercraft)): A handcrafted pop-up book papercraft look in code for any subject: printed cardstock pieces that fold up on hinges, soft world-coloured shadows, a tilt-shift macro lens, calm hinge motion and paper sounds; three.js or Canvas/SVG/CSS, any format (16:9, 9:16, square, 4K), no image generation needed. `scripts/capture.py`
+- **`plate-worlds`**: Any idea (a studio, a shop, a brand, a launch) as a scroll-driven 3D-feeling website built from generated photoreal plates: symmetric plates with chroma-green screens, keyed with an alpha mask and despill, filled with real content, and a scroll camera that pushes through the sets. One template, one `world.json` per idea. `scripts/key_screens.py`
+- **`reference-to-code-animation`**: Takes a motion reference (an X post, a screen recording) apart frame by frame into details (shape, material, light, motion, state change, sound), maps each detail to a three.js build trick, builds an interactive page, checks it and records clips. `scripts/intake.sh`
 - **`animation-project-manager`**: Plans the animation layer of a video: picks the best animation per beat from the catalogs, sets the rhythm and sound, writes one plan, routes the builds and checks the result.
 
 ---
@@ -263,8 +294,8 @@ A side track: films, trailers, posters, presentations and motion graphics made f
 
 ```
 skills/          one folder per skill (SKILL.md + references/ scripts/ assets/)
-docs/            pipeline overview, the prompt style template, anim/ stage animations
-examples/        example jobs and sections files for manual-image-pack
+docs/            pipeline overview, the prompt style template, anim/ stage animations, plate-worlds/ images
+examples/        example jobs and sections files for manual-image-pack; plate-worlds/ two runnable sample worlds
 tools/           make_readme_anims.py — regenerates docs/anim/*.svg
                  check_clean.sh — scans the repo for keys, personal paths and non-English text
                  validate_skills.py — checks every skill (front matter, referenced files, scripts compile)

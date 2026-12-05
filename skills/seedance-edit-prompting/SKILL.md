@@ -235,3 +235,25 @@ Also compare cut times (scene-change detection), and view paired frames from ori
 2. Convert user timestamps to the trimmed clip's time base and say which base is used.
 3. Re-read the prompt for: invented details, re-described actions, merged targets, missing identity link, tag order matching the upload order.
 4. If the user says it does not match, measure first, then change one variable.
+
+## Source leak gate (user's standing rule: no frame of the source may reach the cut)
+
+video_edit on real footage passes source frames through wherever the prompt does not force a change: the source actor, room and grade re-encoded, sometimes whole shots. Contact sheets at small size hide it. Measured on one project: 25-80% of frames per block were copies.
+
+- After EVERY generation run `python3 scripts/leak_check.py SOURCE RESULT [--src2 CLEANED_SOURCE]` before conform or edit. It finds, per generated frame, the closest source frame by fine-detail correlation and colour; redrawn frames score about 0.03-0.2, copies 0.45-1.0. Any frame at 0.30 or above fails the take; report the spans.
+- To copy motion without pixels, give the source as a motion reference, not as the clip to edit: Seedance 2.5 `omni_reference` (video reference + start image + image refs) or a motion-control model (image + driving video). Use `video_edit` only when the source itself is our own approved footage.
+- Per-shot keyframes in video_edit stopped leaks (0 frames) but froze motion; that is why the reference mode is the default.
+
+## Per-shot SOURCES line (user's standing rule)
+
+Every shot block names, for EACH piece of the frame, the one reference it comes from. Nothing is left for the model to fill in from the source video.
+
+```
+[1.08-2.42 s] SHOT 2, <framing>.
+ SOURCES: motion, camera and timing = @vid-1 1.08-2.42 s only. Framing = @img-4 (this shot's look frame). Face, hair, jewellery, wardrobe = @img-1. Walls, furniture, lamps = @img-2. <each prop> = its own @img-N. Light, grade, grain, flares = @img-4 and GRADE.
+```
+
+- The video tag appears ONLY on the motion/camera/timing item. Faces, wardrobe, rooms, objects, colours and light always point to an image.
+- Every object visible in that shot of the source gets its replacement image, or is named in GLOBAL CONSTRAINTS as "nothing from @vid-1: <the source's woman, wall, toys ...>".
+- One look frame per shot (`@img-k`) carries framing, light and grade for that shot.
+- Before sending, check that every shot has a SOURCES line and that no item other than motion points at the video.

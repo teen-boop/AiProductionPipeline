@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Shop Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:wght@500&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head>
+<body>
+<header class="top">
+  <h1>Stores that feel like rooms</h1>
+  <nav><a href="toggles.html">Toggles</a><a class="on" href="shop.html">Shop</a><button id="sound">SOUND ON</button></nav>
+</header>
+<main class="grid">
+  <section class="cell" data-shop="lookbook" aria-label="Lookbook with hotspots" style="background:#ecebe8">
+    <div class="bar-top"><b>NORTHFOLD</b><span>Lookbook</span><span>Bag</span></div>
+    <div class="ghost">HALDEN × RUO</div>
+    <div class="ui num"><b>01</b><small>/03</small></div>
+    <div class="ui meta"></div><div class="ui total">Total: <b>$0</b></div>
+    <div class="hots"></div><div class="ui zoomtag">ZOOM 2.4×</div>
+    <button class="ui arrow prev" aria-label="Previous look">&#9664;</button><button class="ui arrow next" aria-label="Next look">&#9654;</button>
+    <div class="ui dragline">DRAG TO NEXT LOOK</div><div class="ui toast"></div>
+  </section>
+  <section class="cell" data-shop="rail" aria-label="Swap rail carousel" style="background:linear-gradient(180deg,#dfe7ee,#eef2f5)">
+    <div class="bar-top"><span>Collections</span><b>KESTREL</b><span>Cart</span></div>
+    <div class="ui ptag">NEW SEASON</div><div class="ui ptitle">Drift Shell</div><div class="ui pprice">$196.00</div><button class="ui shopnow">Shop now &rarr;</button>
+    <div class="ui dots"></div><div class="ui explore">Drag to explore &rarr;</div>
+    <div class="ui bar"><span class="bn">Drift Shell</span><span class="bp">$196</span><button>Add to cart</button></div>
+  </section>
+  <section class="cell" data-shop="store" aria-label="Virtual store" style="background:#dcdde2">
+    <div class="bar-top"><span>Store map</span><span></span><span>Bag</span></div>
+    <div class="ui tabs"></div>
+    <div class="ui card"><button class="x" aria-label="Close">&times;</button><small>MEN'S FLEECE</small><h4>Item</h4><div class="cp">$0</div>
+      <div class="lbl">Select size</div><div class="sizes"><button>XS</button><button>S</button><button class="on">M</button><button>L</button><button>XL</button></div>
+      <div class="qty"><span>Quantity</span><span><button class="q" data-d="-1">&minus;</button><b class="qv">1</b><button class="q" data-d="1">+</button></span></div>
+      <button class="add">Add to bag</button></div>
+  </section>
+  <section class="cell" data-shop="rope" aria-label="Rope rail" style="background:#f6f2ea">
+    <div class="bar-top"><span class="brand">MAISON OLLIER</span><span>Atelier · The Rail · Contact</span><span>Bag</span></div>
+    <div class="ui kicker">NEW COLLECTION · EVENING &amp; TAILORING</div>
+    <div class="ui headline">Silhouettes <em>that hang</em> <span>right.</span></div>
+    <div class="ui foot"><span>Sweep across the rail · click to try one</span><span>Cut from silk and wool.<br>Tailored to order.</span></div>
+    <div class="ui card"><button class="x" aria-label="Close">&times;</button><small>EVENING</small><h4>Item</h4><div class="cp">$0</div>
+      <div class="lbl">Size</div><div class="sizes"><button class="on">XS</button><button>S</button><button>M</button><button>L</button></div>
+      <button class="add">Add to cart</button></div>
+  </section>
+</main>
+<script type="module" src="shop.js"></script>
+</body>
+</html>

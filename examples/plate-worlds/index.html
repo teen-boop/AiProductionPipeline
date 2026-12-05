@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plate World</title>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+<style>
+/* Plate Worlds engine: one generated photo plate per shot, real content inside its screens,
+   the scroll is the camera. Everything specific lives in world.json. */
+:root{--bg:#070707;--acc:#E8B86B;--ink:#F4F2EE;--mut:rgba(244,242,238,.66);--line:rgba(255,255,255,.12);--display:system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--display);overflow-x:clip}
+em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc)}
+.track{position:relative}
+.stage{position:fixed;inset:0;height:100svh;overflow:hidden;background:var(--bg)}
+.shot{position:absolute;left:50%;top:50%;opacity:0;will-change:transform,opacity,filter}
+.shot>img.plate{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+.scrs{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}
+.scr{position:absolute;overflow:hidden;background:#0c0c0e;cursor:pointer;pointer-events:auto}
+.scr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.scr>.on{opacity:1}
+.scr .txt{display:grid;place-content:center;text-align:center;padding:8%;background:radial-gradient(circle at 50% 40%,#1b1b1f,#0b0b0d);font-size:clamp(9px,1.3vw,22px);line-height:1.2}
+.scr .txt b{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.scr .txt span{display:block;margin-top:.5em;color:var(--acc);font-family:var(--serif);font-style:italic}
+.scr::after{content:"";position:absolute;inset:0;opacity:1;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 40%,rgba(0,0,0,.2));pointer-events:none}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%)}
+.fadeY{position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--bg),transparent 14%,transparent 86%,var(--bg))}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 26px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:15px}
+.nav{display:flex;gap:4px;background:rgba(14,14,14,.6);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:5px}
+.nav button{all:unset;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:999px;color:var(--mut)}
+.nav button.on{color:var(--ink);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line)}
+.pill{justify-self:end;display:inline-flex;align-items:center;background:var(--ink);color:#0a0a0a;font-weight:700;font-size:13px;padding:11px 18px;border-radius:999px;text-decoration:none}
+.card{position:fixed;z-index:3;opacity:0;pointer-events:none;left:50%;translate:-50% 0;width:min(920px,calc(100% - 32px));text-align:center}
+.card.live{pointer-events:auto}
+.card.hero{top:50%;translate:-50% -50%}
+.card.hero::before{content:"";position:absolute;inset:-30% -20%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.card.under{bottom:5svh}
+.k{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.92;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+h1{font-size:clamp(42px,8vw,120px)}h2{font-size:clamp(28px,3.4vw,52px)}
+.card p{margin:12px auto 0;max-width:560px;color:var(--mut);font-size:15px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
+.chips button{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:8px 13px;border-radius:999px;background:rgba(14,14,14,.7);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.chips button.on,.chips button:hover{border-color:var(--acc)}
+.prog{position:fixed;left:0;bottom:0;height:2px;background:var(--acc);z-index:6;width:0}
+#player{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);display:none;place-items:center;padding:4vw}
+#player.on{display:grid}
+#pbox{width:min(1100px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+#pbox.tall{width:auto;height:min(82svh,900px);aspect-ratio:9/16}
+#pbox iframe,#pbox img{width:100%;height:100%;border:0;display:block;object-fit:cover}
+#px{all:unset;cursor:pointer;position:absolute;top:20px;right:24px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:760px){.top{grid-template-columns:1fr auto;padding:12px 14px}.nav{display:none}.card.under{bottom:3svh}.card p{font-size:13px}}
+</style>
+</head>
+<body data-world="coffee-roastery/world.json">
+<div class="stage" id="stage"><div class="vig"></div><div class="fadeY"></div></div>
+<header class="top"><a class="brand" id="brand" href="#"></a><nav class="nav" id="nav"></nav><a class="pill" id="cta" href="#"></a></header>
+<div class="track" id="track"></div>
+<div class="prog" id="prog"></div>
+<div id="player" role="dialog" aria-modal="true"><button id="px">Close</button><div id="pbox"></div></div>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+history.scrollRestoration = 'manual';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rich = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');   // *word* in copy = accent serif italic
+fetch(new URLSearchParams(location.search).get('world') || document.body.dataset.world || 'world.json').then(r => r.json()).then(build);
+
+function build(W) {
+  const root = document.documentElement.style;
+  Object.entries(W.theme || {}).forEach(([k, v]) => root.setProperty('--' + k, v));
+  if (W.fontsUrl) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${esc(W.fontsUrl)}">`);
+  document.title = W.title || 'Plate World';
+  Object.assign(document.getElementById('brand'), { textContent: W.brand || '', href: W.brandHref || '#' });
+  const cta = document.getElementById('cta');
+  if (W.cta) Object.assign(cta, { textContent: W.cta.label, href: W.cta.href }); else cta.remove();
+
+  const mobile = matchMedia('(max-width:760px)').matches;
+  const stage = document.getElementById('stage'), screens = [];
+  const N = W.shots.length, seg = 1 / N;
+  // timing per shot on 0..1 scroll: arrive, hold, leave. Cards live inside the hold.
+  W.shots.forEach((s, i) => {
+    const a = i * seg, last = i === N - 1;
+    s.win = [i ? a - seg * .25 : -1, i ? a + seg * .15 : 0, last ? 2 : a + seg * .8, last ? 2 : a + seg * 1.05];
+    s.cardWin = [i ? a + seg * .2 : -1, i ? a + seg * .3 : 0, last ? 2 : a + seg * .65, last ? 2 : a + seg * .78];
+    s.stop = i ? a + seg * .45 : 0;
+    const el = document.createElement('div'); el.className = 'shot'; s.el = el; s.ratio = s.ratio || 16 / 9;
+    el.innerHTML = `<img class="plate" src="${esc(s.plate)}${mobile ? '-m' : ''}.jpg" alt="">`;
+    let host = el;
+    if (s.mask) { host = document.createElement('div'); host.className = 'scrs'; host.style.maskImage = host.style.webkitMaskImage = `url(${s.plate}-mask.png)`; el.appendChild(host); }
+    (s.screens || []).forEach(sc => {
+      const list = W.content[sc.list] || [];
+      const d = document.createElement('div'); d.className = 'scr';
+      Object.assign(d.style, { left: sc.x + '%', top: sc.y + '%', width: sc.w + '%', height: sc.h + '%', opacity: sc.dim || 1 });
+      sc.items = list.map(w => {
+        if (w.img) { const im = new Image(); im.src = w.img; im.alt = w.t || ''; d.appendChild(im); return im; }
+        const t = document.createElement('div'); t.className = 'txt'; t.innerHTML = `<b>${esc(w.t)}</b>${w.s ? `<span>${esc(w.s)}</span>` : ''}`; d.appendChild(t); return t;
+      });
+      Object.assign(sc, { el: d, data: list, i: -1 }); show(sc, sc.offset || 0);
+      d.onclick = () => open(list[sc.i], sc.tall);
+      host.appendChild(d); screens.push(sc);
+    });
+    stage.insertBefore(el, stage.querySelector('.vig'));
+    if (s.card) {
+      const c = document.createElement('section'); c.className = 'card ' + (i ? 'under' : 'hero'); s.cardEl = c;
+      c.innerHTML = (s.card.kicker ? `<div class="k">${esc(s.card.kicker)}</div>` : '') + (i ? `<h2>${rich(s.card.title)}</h2>` : `<h1>${rich(s.card.title)}</h1>`)
+        + (s.card.text ? `<p>${esc(s.card.text)}</p>` : '');
+      if (s.card.chips) {
+        const sc = screens.find(x => x.list === s.card.chips && !x.dim), box = document.createElement('div'); box.className = 'chips';
+        (W.content[s.card.chips] || []).forEach((w, k) => {
+          const b = document.createElement('button'); b.textContent = w.t;
+          b.onmouseenter = () => { if (sc) { sc.hold = 1; show(sc, k); } }; b.onmouseleave = () => sc && (sc.hold = 0);
+          b.onclick = () => open(w, sc?.tall); box.appendChild(b);
+        });
+        c.appendChild(box); if (sc) sc.chips = box;
+      }
+      document.body.appendChild(c);
+    }
+    if (s.nav) { const b = document.createElement('button'); b.textContent = s.nav; b.dataset.i = i; document.getElementById('nav').appendChild(b); }
+  });
+  document.getElementById('track').style.height = (W.scrollScreens || N * 1.9) * 100 + 'svh';
+  function show(sc, k) {
+    sc.i = (k + sc.items.length) % Math.max(1, sc.items.length);
+    sc.items.forEach((it, j) => it.classList.toggle('on', j === sc.i));
+    sc.chips?.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === sc.i));
+  }
+  setInterval(() => screens.forEach(sc => !sc.hold && show(sc, sc.i + 1)), W.cycleMs || 3400);
+
+  // plate size: cover the viewport; on portrait screens never let the screens get wider than the phone
+  function layout() {
+    const vw = innerWidth, vh = innerHeight;
+    W.shots.forEach(s => {
+      let w = Math.max(vw, vh * s.ratio);
+      const sc = s.screens || [];
+      if (vw < vh && sc.length) {
+        const span = Math.max(...sc.map(q => q.x + q.w)) - Math.min(...sc.map(q => q.x));
+        w = Math.min(w, vw * (s.phoneFit || .94) / (span / 100));
+      }
+      s.W = w; s.H = w / s.ratio; Object.assign(s.el.style, { width: w + 'px', height: s.H + 'px' });
+    });
+  }
+  layout(); addEventListener('resize', layout);
+
+  const player = document.getElementById('player'), pbox = document.getElementById('pbox');
+  function open(w, tall) {
+    if (!w) return;
+    if (w.href) return window.open(w.href, '_blank', 'noopener');
+    if (!w.youtube && !w.img) return;
+    pbox.className = tall ? 'tall' : '';
+    pbox.innerHTML = w.youtube ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(w.youtube)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(w.t)}"></iframe>` : `<img src="${esc(w.img)}" alt="${esc(w.t)}">`;
+    player.classList.add('on'); lenis?.stop();
+  }
+  const close = () => { player.classList.remove('on'); pbox.innerHTML = ''; lenis?.start(); };
+  document.getElementById('px').onclick = close; player.onclick = e => e.target === player && close();
+  addEventListener('keydown', e => e.key === 'Escape' && close());
+
+  const lenis = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .85 });
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), range = (v, a, b) => clamp((v - a) / (b - a)), ease = t => t * t * (3 - 2 * t);
+  const track = document.getElementById('track'), prog = document.getElementById('prog'), maxS = () => track.offsetHeight - innerHeight;
+  const navB = [...document.querySelectorAll('#nav button')];
+  navB.forEach(b => b.onclick = () => { const y = W.shots[+b.dataset.i].stop * maxS(); lenis ? lenis.scrollTo(y, { duration: 2 }) : scrollTo(0, y); });
+  let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  function frame(t) {
+    lenis?.raf(t);
+    const p = clamp(scrollY / Math.max(1, maxS())); sx += (mx - sx) * .05; sy += (my - sy) * .05;
+    let active = 0;
+    W.shots.forEach((s, i) => {
+      const [a, b, c, d] = s.win, tin = a < 0 ? 1 : ease(range(p, a, b)), tout = ease(range(p, c, d)), hold = range(p, b, c), o = tin * (1 - tout);
+      const aim = W.shots[Math.min(i + 1, N - 1)].aim || [50, 50];
+      const k = (1.22 - .22 * tin) * (1 + .06 * hold) * (1 + .35 * tout);   // arrive 1.22 -> 1, drift to 1.06, push out toward the next set
+      const ox = (aim[0] - 50) / 100 * s.W * .35 * tout, oy = (aim[1] - 50) / 100 * s.H * .35 * tout;
+      s.el.style.opacity = o.toFixed(3); s.el.style.visibility = o < .002 ? 'hidden' : 'visible';
+      s.el.style.filter = `blur(${((1 - tin) * 6 + tout * 6).toFixed(2)}px)`;
+      s.el.style.transform = `translate(calc(-50% - ${ox + sx * 18}px), calc(-50% - ${oy + sy * 12}px)) scale(${k.toFixed(4)})`;
+      if (s.cardEl) {
+        const [ca, cb, cc, cd] = s.cardWin, co = (ca < 0 ? 1 : ease(range(p, ca, cb))) * (1 - range(p, cc, cd));
+        s.cardEl.style.opacity = co.toFixed(3); s.cardEl.classList.toggle('live', co > .5);
+        s.cardEl.style.transform = `translateY(${(1 - co) * 18}px)`;
+      }
+      if (o > .5) active = i;
+    });
+    navB.forEach(b => b.classList.toggle('on', +b.dataset.i === active));
+    prog.style.width = (p * 100).toFixed(2) + '%';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

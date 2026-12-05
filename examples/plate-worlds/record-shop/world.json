@@ -1,0 +1,25 @@
+{
+  "title": "Red Room Records · a Plate World example",
+  "brand": "Red Room Records",
+  "cta": { "label": "Visit", "href": "#" },
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital@1&display=swap",
+  "theme": { "bg": "#0d0606", "acc": "#E9C27D", "ink": "#F7EEE8", "display": "Anton, Impact, sans-serif", "serif": "'Playfair Display', Georgia, serif" },
+  "content": {
+    "now": [ { "t": "Now playing", "s": "side A" }, { "t": "Next", "s": "side B" } ],
+    "crates": [
+      { "t": "New arrivals", "s": "every Friday", "img": "record-shop/content/crate.jpg" },
+      { "t": "Staff picks", "s": "one red sleeve", "img": "record-shop/content/sleeve.jpg" },
+      { "t": "Listening booth", "s": "free, any record", "img": "record-shop/content/spin.jpg" }
+    ],
+    "booth": [
+      { "t": "Drop the needle", "img": "record-shop/content/spin.jpg" },
+      { "t": "Dig the crates", "img": "record-shop/content/crate.jpg" },
+      { "t": "Take one home", "img": "record-shop/content/sleeve.jpg" }
+    ]
+  },
+  "shots": [
+    { "plate": "record-shop/plates/top", "screens": [ { "x": 46.8, "y": 72.92, "w": 4.65, "h": 8.33, "list": "now", "dim": 0.9 } ], "card": { "kicker": "Example world 02", "title": "The *red* room", "text": "The same template, a different idea: only world.json and the plates changed." } },
+    { "plate": "record-shop/plates/overview", "nav": "Shop", "aim": [50, 40], "screens": [ { "x": 39.53, "y": 25.52, "w": 7.56, "h": 22.92, "list": "crates", "tall": true }, { "x": 52.91, "y": 25.52, "w": 7.56, "h": 22.92, "list": "crates", "tall": true, "offset": 1 } ], "card": { "kicker": "The shop", "title": "Dig the *crates*", "chips": "crates" } },
+    { "plate": "record-shop/plates/listening", "nav": "Booth", "mask": true, "aim": [50, 30], "screens": [ { "x": 32.27, "y": 15.1, "w": 35.47, "h": 37.5, "list": "booth" } ], "card": { "kicker": "The booth", "title": "Sit, *listen*", "chips": "booth" } }
+  ]
+}

@@ -94,3 +94,7 @@ The script stops with an error if any block has no assignment. Fix that first (a
 - A block with no reference and no base detail for a location gets "exactly as in the source". The script never invents a place.
 - If the user changes a reference image, rebuild all blocks. Do not patch some of them.
 - Props that carry over between blocks or parts keep the same words and an explicit state ("the black folding chair, now knocked over").
+
+## SOURCES line per block (user's standing rule)
+
+Besides LOOK LOCK, every block gets a SOURCES line that maps each piece of the frame to exactly one reference: motion, camera and timing come from the video range; framing, light and grade from the block's look frame; face and wardrobe from the character card; the set from the location card; each prop from its own image. The video is never named as the source of a face, garment, place, object or colour. See seedance-edit-prompting "Per-shot SOURCES line".

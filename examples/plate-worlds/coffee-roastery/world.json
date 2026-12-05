@@ -1,0 +1,24 @@
+{
+  "title": "Night Roast · a Plate World example",
+  "brand": "Night Roast",
+  "cta": { "label": "See the menu", "href": "#" },
+  "fontsUrl": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Fraunces:ital,wght@1,400&display=swap",
+  "theme": { "bg": "#0b0907", "acc": "#E3A857", "ink": "#F6EFE6", "display": "'Bricolage Grotesque', system-ui, sans-serif", "serif": "Fraunces, Georgia, serif" },
+  "content": {
+    "menu": [
+      { "t": "Single origin", "s": "roasted tonight", "img": "coffee-roastery/content/beans.jpg" },
+      { "t": "Flat white", "s": "house blend", "img": "coffee-roastery/content/pour.jpg" },
+      { "t": "Take a bag home", "s": "250 g", "img": "coffee-roastery/content/bag.jpg" }
+    ],
+    "bar": [
+      { "t": "Pour-over", "s": "four minutes, one cup", "img": "coffee-roastery/content/pour.jpg" },
+      { "t": "Tasting flight", "s": "three origins side by side" },
+      { "t": "Beans", "s": "from the roaster behind you", "img": "coffee-roastery/content/beans.jpg" }
+    ]
+  },
+  "shots": [
+    { "plate": "coffee-roastery/plates/top", "card": { "kicker": "Example world 01", "title": "The *night* roastery", "text": "Three generated photographs, real content on the screens, and the scroll is the camera." } },
+    { "plate": "coffee-roastery/plates/overview", "nav": "Hall", "aim": [50, 45], "screens": [ { "x": 43.02, "y": 25.0, "w": 13.95, "h": 14.58, "list": "menu" } ], "card": { "kicker": "The hall", "title": "Roasted *tonight*", "chips": "menu" } },
+    { "plate": "coffee-roastery/plates/bar", "nav": "Bar", "mask": true, "aim": [50, 30], "screens": [ { "x": 32.85, "y": 20.31, "w": 34.88, "h": 35.94, "list": "bar" } ], "card": { "kicker": "The bar", "title": "Pull up a *stool*", "text": "The barista stands in front of the screen: the alpha mask keeps them there.", "chips": "bar" } }
+  ]
+}

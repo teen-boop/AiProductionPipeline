@@ -120,6 +120,82 @@ or a presentation next to the AI-generated shots.
   18 px at 1080p is unreadable on a phone, keep only the labels that carry the story; no invented numbers on sliders.
 - **Use for:** software or pipeline explainers, "how the app works" chapters, feature lists.
 
+## Interactive UI styles (realtime, `kit/interactive/`)
+These run live in the browser (click, drag, hover), not on the STAGE seek(t) clock: springs on real dt, one WebGL
+renderer per cell, synthesized sound after the first click. Record them as clips with `kit/interactive/capture.mjs`.
+Built from references with the `reference-to-code-animation` method (details first, then tricks).
+
+### Pixel Diorama Toggle (family: interactive toggles)
+- **Look:** a short pill with a thin white rim holding a pixel-art landscape; the knob is a clear glass sphere.
+- **The idea that makes it work:** the knob is a LENS: it magnifies and bends the pixel grid under it, so straight pixel
+  lines curve as it rolls; the scene dissolves pixel by pixel from day to night behind it, fireflies come out.
+- **Build:** scene = ShaderMaterial on a capsule ShapeGeometry mixing two nearest-filtered canvas textures with a per-cell
+  threshold; inner shadow from the capsule SDF; knob = transmission sphere (thickness ~ diameter, ior 1.42).
+- **Motion:** knob spring k 120 c 15, stretches slightly with speed, sinks on press; page background crossfades.
+- **Pitfalls:** the transmission pass only sees opaque objects; keep the scene opaque and the lens above it.
+- **Use for:** theme switches, playful product settings, a cute hero interaction.
+
+### Ferro Slider (family: interactive toggles)
+- **Look:** a long groove pressed into a matte surface, a glossy black ferrofluid blob in it, a tiny letter-spaced label.
+- **The idea that makes it work:** the blob is liquid: it stretches into a jelly along its speed, drags a tail, leaves
+  purple droplets, a neon fill grows behind it; on arrival an ink wave floods the whole page and the blob grows spikes.
+- **Build:** recess (BackSide extrude) + surface with a hole; CPU-displaced indexed sphere (wobble, stretch, tail, spikes
+  from ~30 fibonacci directions); SDF neon fill + following point light; flood material with a noisy growing circle.
+- **Motion:** softer spring (k 70 c 13) so the travel reads; wave 1.1 s from the blob's end position.
+- **Pitfalls:** start the flood with day -> day colours; additive fill too bright turns white under ACES.
+- **Use for:** dark-mode switches, "after hours" moments, premium audio / night products.
+
+### Pixel Tile Toggle (family: interactive toggles)
+- **Look:** a square rounded tile sliding in a deep rounded recess; a pixel icon on it; cyan underglow at night, warm
+  glow above by day; the page goes near-black <-> warm white.
+- **The idea that makes it work:** the icon is made of real pixel blocks that scatter into the air and land as the other
+  icon (moon -> sun) while the tile travels.
+- **Build:** RoundedBoxGeometry tile; InstancedMesh pixels, both bitmaps sorted by angle, arc offset sin(pi u) with random
+  direction, lift and spin, per-instance delay; additive underglow sprite that switches side and colour.
+- **Use for:** settings, appliance and smart-home UIs, a tactile "feel it" demo.
+
+### Bubble Bay Toggle (family: interactive toggles)
+- **Look:** a wide, very deep pill with a thick cream bezel; inside a glossy mosaic (lighthouse, sea, boat, tree); a soap
+  bubble knob with an iridescent rim.
+- **The idea that makes it work:** a three-state change, day -> sunset -> night, swept by the bubble through the mosaic,
+  each tile with its own delay; a warm halo appears around the bezel at night.
+- **Build:** mosaic = small pixel drawing turned into glossy tiles with grout on a canvas; three palettes; bezel = ring
+  extrude with a big bevel; bubble = transmission + iridescence.
+- **Use for:** travel, hospitality, weather or time-of-day switches.
+
+### Lookbook Loupe (family: interactive shop)
+- **Look:** one look centred on pale grey, the collab name as huge pale type behind it, product tags with pulsing dots on
+  the garment, a counter 01/03, a running total.
+- **The idea that makes it work:** a round ZOOM loupe follows the cursor and shows the fabric magnified (a second camera
+  into a render target), drag or arrows slide to the next look and the ghost type changes.
+- **Build:** garments.js coat / puffer; DOM tags follow projected 3D anchors; loupe shader plane with tonemapping and
+  colorspace chunks; look index on a spring.
+- **Use for:** fashion and product launches, collab drops, detail-heavy products.
+
+### Swap Rail (family: interactive shop)
+- **Look:** one big garment left of centre with its title and price, the next items to the right, smaller and fogged.
+- **The idea that makes it work:** drag to explore; items glide on a piecewise path (left items fly out fast, right ones
+  stack and recede), the centre one turns to the cursor; the add-to-cart bar updates with the item.
+- **Use for:** product ranges, colourways, a "drag to explore" hero.
+
+### Virtual Store (family: interactive shop)
+- **Look:** a white 3D room: a rail of jackets on black hangers, shoe shelves, a cap wall, bags on a plinth, a logo on the
+  wall, a pill tab bar at the bottom.
+- **The idea that makes it work:** tabs move the CAMERA between sections instead of loading pages; hover lifts and swings
+  a jacket; click brings it in front of the camera, the room fades into fog and a product card opens.
+- **Build:** six camera springs per section (pushed back on narrow screens); per item focus and hover springs; fog near
+  pulled in while focused.
+- **Use for:** brand stores, showroom pitches, "walk through the collection".
+
+### Rope Rail (family: interactive shop)
+- **Look:** an editorial serif headline, garments on wooden hangers along a sagging rope across the page, tiny price tags.
+- **The idea that makes it work:** the rail is physical: a cursor sweeping through pushes the garments and they swing as
+  pendulums; click lifts one to the centre, the rest fade and the headline blurs; "Adding..." -> "Added".
+- **Build:** catenary TubeGeometry; pendulum per garment (gravity term, damping, pointer velocity impulse, yaw spring);
+  focus spring with an arc lift.
+- **Pitfalls:** white garments vanish on a cream page in focus; pick a darker hero or add a rim light.
+- **Use for:** fashion, tailoring, any collection that should feel hand-hung.
+
 ## Cutting a code animation into an ad
 - Studio Product is the hero / end card; a 2-4 s slice of the lock-up replaces a generated product still.
 - Split-Flap and Layer Stack are explainer inserts for presentations and landing pages.
@@ -138,6 +214,17 @@ or a presentation next to the AI-generated shots.
 
 Each file = content block + schedule + build(S) + sound(k). A new piece usually changes only the content block and the
 product profile; keep the look, the light and the camera grammar.
+
+## Sample files in `kit/interactive/`
+| File | Styles | Sample content |
+|---|---|---|
+| `toggles.html` + `toggles.js` | Pixel Diorama, Ferro Slider, Pixel Tile, Bubble Bay | four day / night toggles, invented pixel scenes |
+| `shop.html` + `shop.js` | Lookbook Loupe, Swap Rail, Virtual Store, Rope Rail | invented brands NORTHFOLD, KESTREL, ALDER, MAISON OLLIER |
+| `lib/core.js` | runtime | cells, Spring, recess, flood material, soft shadow, glow, sfx, `?capture` + `window.__tick` |
+| `lib/garments.js` | props | dress, coat, jacket, puffer, tee on hangers; shoe, cap, bag |
+| `capture.mjs` | recorder | scripted puppeteer mouse per scene -> MP4 clips (`ONLY=` to pick scenes) |
+
+Serve the folder with any static server (`.claude/launch.json` entry) and open `toggles.html` / `shop.html`.
 
 ## Using the pieces in a longer edit (learned on a presentation for a landing page)
 - **3D chapters as breathers.** Fast HTML / montage blocks (0.3-1.6 s shots) with full 3D chapters (7-9 s) between them:

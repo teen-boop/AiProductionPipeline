@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Toggles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head>
+<body>
+<header class="top">
+  <h1>Day / night, in three dimensions</h1>
+  <nav><a class="on" href="toggles.html">Toggles</a><a href="shop.html">Shop</a><button id="sound">SOUND ON</button></nav>
+</header>
+<main class="grid">
+  <section class="cell" data-toggle="diorama" aria-label="Pixel diorama toggle" style="background:#f2eee6">
+    <div class="cap">01<b>Pixel Diorama</b></div><div class="state" data-off="DAY" data-on="NIGHT">DAY</div><div class="hint">click or drag the lens</div>
+  </section>
+  <section class="cell" data-toggle="ferro" aria-label="Ferro slider toggle" style="background:#e6e6e8">
+    <div class="cap">02<b>Ferro Slider</b></div><div class="state" data-off="OFF" data-on="ON">OFF</div>
+    <div class="legend"><i>&#9788;</i><span>AFTER DARK</span><i>&#9790;</i></div>
+  </section>
+  <section class="cell night" data-toggle="tile" aria-label="Pixel tile toggle" style="background:#121418">
+    <div class="cap">03<b>Pixel Tile</b></div><div class="state" data-off="NIGHT" data-on="DAY">NIGHT</div><div class="hint">press and hold to feel it sink</div>
+  </section>
+  <section class="cell" data-toggle="bubble" aria-label="Bubble bay toggle" style="background:#efe9dc">
+    <div class="cap">04<b>Bubble Bay</b></div><div class="state" data-off="DAY" data-on="NIGHT">DAY</div><div class="hint">drag the bubble through sunset</div>
+  </section>
+</main>
+<script type="module" src="toggles.js"></script>
+</body>
+</html>
