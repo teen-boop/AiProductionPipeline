@@ -19,9 +19,12 @@ await pg.addInitScript(() => {
   window.requestAnimationFrame = f => { q.push(f); return q.length };
   window.__advance = t => { now = t; const run = q; q = []; run.forEach(f => f(now)) };
 });
+// freeze page time from the first frame: no CSS animation or transition can run or finish before we capture it
+const cdp = await pg.context().newCDPSession(pg);
+await cdp.send('Animation.enable'); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 });
 await pg.goto(url, { waitUntil: 'networkidle' });
 if (EL) await pg.evaluate(s => document.querySelector(s).scrollIntoView({ block: 'center' }), EL);
-await pg.waitForTimeout(800);                                   // observers fire, .on classes land, animations start
+await pg.waitForTimeout(800);                                   // observers fire, .on classes land, animations are created (frozen at 0)
 await pg.evaluate(() => document.getAnimations().forEach(x => x.pause()));
 const target = EL ? await pg.$(EL) : pg, N = Math.round(SEC * FPS);
 for (let i = 0; i < N; i++) {

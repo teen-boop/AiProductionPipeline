@@ -17,16 +17,19 @@ to attach.
 
 ## What's new
 
-**Machine animation kit** (`machine-animation-kit`). Robots and machines that move, built in code with no generation
-credits: a jointed SVG arm drawn and posed from a pose table, ready scenes (A versus B, one brain wakes the machines,
-count-up numbers), a scroll-driven three.js hall full of grey machines with one hero in the accent colour, and a
-frame-accurate recorder that turns any scene into MP4.
+**Code animation kit** (`code-animation-kit`). Animations for any subject built in code, no generation credits:
+jointed objects of any kind drawn as SVG skeletons and moved by pose tables (an arm and a desk lamp come as presets),
+entrances for cards, text and drawn lines in a set order, count-up numbers, a three.js "one among many" scene where
+you write the look-alikes and the hero from primitives (objects, people, houses, products), and a recorder that turns
+any scene into MP4 frame by frame.
 
-<img src="docs/scroll-pitch/rig-a-vs-b.jpg" width="100%" alt="Two jointed arms: the left one searches and gives up, the right one picks the item">
+<img src="docs/scroll-pitch/anim-a-vs-b.jpg" width="100%" alt="A versus B: two jointed arms from the same preset, the left one hesitates, the right one picks the item">
 
-<img src="docs/scroll-pitch/rig-wake.jpg" width="100%" alt="A glowing core draws cables to three grey arms, each wakes and starts its task, numbers count up">
+<img src="docs/scroll-pitch/anim-one-wakes-many.jpg" width="100%" alt="One source wakes many: lines draw from a glowing core to an arm and two lamps, each turns on, numbers count up">
 
-<img src="docs/scroll-pitch/machine-hall.jpg" width="100%" alt="Line-drawn hall of machines, the camera rises to a top view where one arm has accent fingertips">
+<img src="docs/scroll-pitch/anim-cards.jpg" width="100%" alt="Four cards entering in order: image, small line, big word, signature">
+
+<img src="docs/scroll-pitch/anim-one-among-many.jpg" width="100%" alt="One among many in 3D: a room of grey objects and a crowd of figures, the camera rises to the one in colour">
 
 **Pitch kit: from a client's problem to a scroll site and a PDF** (`pitch-strategy-story`, `scroll-pitch-site`, `site-to-pdf`).
 Three skills that turn a creative strategy into something a client can scroll through. `pitch-strategy-story` writes the
@@ -308,7 +311,7 @@ A side track: films, trailers, posters, presentations and motion graphics made f
 - **`motion-video-route`**: Motion graphics through video models (collage, camera moves, big blocks).
 - **`code-motion-catalog`**: 3D motion graphics in code with three.js, no generation credits: Studio Product, Split-Flap Board, Layer Stack, Pass Explode, Lens Portal and Glass UI styles plus interactive realtime toggles and shop pages, with a stage and sound kit, a player and a headless renderer to MP4 with sound. `kit/render.mjs`
 - **`papercraft`** (third party, MIT, from [xikhar/papercraft](https://github.com/xikhar/papercraft)): A handcrafted pop-up book papercraft look in code for any subject: printed cardstock pieces that fold up on hinges, soft world-coloured shadows, a tilt-shift macro lens, calm hinge motion and paper sounds; three.js or Canvas/SVG/CSS, any format (16:9, 9:16, square, 4K), no image generation needed. `scripts/capture.py`
-- **`machine-animation-kit`**: Machines and robots animated in code: jointed SVG arm rig with pose-table loops, A versus B and "one brain wakes the machines" scenes, counters, a scroll-driven three.js hall with one hero machine, and a frame-accurate MP4 recorder. `kit/rig.js`, `kit/machine-hall.js`, `kit/record.mjs`
+- **`code-animation-kit`**: Animations for any subject in code: SVG skeleton rigs moved by pose tables (arm and lamp presets), card, text and line entrances in order, counters, a three.js "one among many" scene with your own builders, and a frame-accurate MP4 recorder. `kit/rig.js`, `kit/reveal.js`, `kit/crowd.js`, `kit/record.mjs`
 - **`pitch-strategy-story`**: The story and every line of a creative-strategy pitch: slide arc from the client's problem to the launch film, hook formula and hook cards, content formats, the "how every clip is built" test script, personal stories, a legacy backstory that names the film, and the text rules (every headline an idea for the client, no small labels, no invented numbers).
 - **`scroll-pitch-site`**: A pitch deck as a scroll-driven site: pinned stages with beat tables (colour drop floods the page, hands meet, one line per step, the product builds the logo, legacy reveal), SVG product scenes for deck slides, beat snaps, chapter rail, arrow and number keys, Skip and overview. `kit/engine.js`, `kit/demo.html`
 - **`site-to-pdf`**: A scroll site captured into a clean PDF: whole sections, chosen frames from pinned stages, tall sections split at an empty row, a footer band with a clickable link and a credit, PDF-only page edits. `scripts/capture.mjs`, `scripts/assemble.py`

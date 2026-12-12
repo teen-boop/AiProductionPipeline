@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One among many (demo)</title>
+<style>body{margin:0;background:#0A0A0C;color:#F2EFE8;font-family:system-ui}
+#stage{height:400vh;position:relative}.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+.t{position:absolute;left:0;right:0;text-align:center;font:800 5vw/1 system-ui;text-transform:uppercase;top:8vh}
+.t i{font-family:Georgia,serif;font-weight:400;text-transform:none;color:#FF6FA8}</style></head>
+<body>
+<!-- ?set=objects (default primitives) or ?set=people (custom builder) -->
+<section id="stage"><div class="pin"><canvas id="cv"></canvas><div class="t" id="ta"></div><div class="t" id="tb" style="opacity:0;top:auto;bottom:10vh"><i>You see one.</i></div></div></section>
+<script type="module">
+import { createCrowd } from './crowd.js';
+const set=new URLSearchParams(location.search).get('set')||'objects';
+const people=(kit,rng)=>{const g=new kit.THREE.Group();const h=1.5+rng()*.35;
+  g.add(kit.mesh(kit.cyl(.2,.24,h*.55),'fill').translateY(h*.28));             // legs and body as one column
+  g.add(kit.mesh(kit.cyl(.26,.2,h*.32),'fill').translateY(h*.68));              // torso
+  g.add(kit.mesh(kit.sphere(.15),'fill').translateY(h*.92));return g};          // head
+const cfg=set==='people'
+  ?{build:people,hero:kit=>{const g=new kit.THREE.Group();g.add(kit.mesh(kit.cyl(.2,.24,.9),'light').translateY(.45));g.add(kit.mesh(kit.cyl(.26,.2,.55),'accent').translateY(1.15));g.add(kit.mesh(kit.sphere(.15),'light').translateY(1.6));return g},slot:1.2,ringGap:1.6,rings:11}
+  :{};
+document.getElementById('ta').textContent=set==='people'?'A crowd.':'A room full of things.';
+const cv=document.getElementById('cv'),sec=document.getElementById('stage');
+const c=createCrowd(cv,{accent:0xff6fa8,...cfg});
+const fit=()=>c.resize(cv.clientWidth,cv.clientHeight,Math.min(devicePixelRatio||1,2));fit();addEventListener('resize',fit);
+await Promise.race([c.warm(),new Promise(r=>setTimeout(r,4000))]);   // compileAsync can stall on software GL
+const clamp=v=>Math.min(1,Math.max(0,v)),range=(v,a,b)=>clamp((v-a)/(b-a));
+const tick=()=>{const r=sec.getBoundingClientRect(),u=clamp(-r.top/(r.height-innerHeight));c.frame(u,performance.now()/1000);
+  ta.style.opacity=1-range(u,.08,.26);tb.style.opacity=range(u,.84,.98);requestAnimationFrame(tick)};tick();
+window.__ready=true;
+</script></body></html>

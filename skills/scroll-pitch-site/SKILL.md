@@ -1,6 +1,6 @@
 ---
 name: scroll-pitch-site
-description: Turn a pitch deck or a pitch story into a scroll-driven pitch website where scrolling plays the animations - pinned stages with beat tables (a drop falls and floods the page with the brand colour, two hands meet, one line per scroll step, a product part builds the logo letter by letter, a legacy backstory reveals the launch film's name), animated SVG product scenes for the deck (one brain wakes several robots, A versus B, counters), snap stops so no key slide is skipped, and fast navigation (chapter rail, arrow and number keys, Skip on long scenes, chapter overview). Ships a tested engine (engine.js + engine.css + demo.html), the motion catalog and the hosting rules (noindex, no-cache, clean slug with redirects). Use when asked to make a pitch site, a scroll version of a deck, scrollytelling for a client pitch, to animate deck slides, to fix skipped slides or slow navigation on a scroll site, or to add a new scroll motion. Triggers - pitch site, scroll site from the deck, scroll animation, animate this slide, slide is skipped, jump between blocks, chapter navigation.
+description: Turn a pitch deck or a pitch story into a scroll-driven pitch website where scrolling plays the animations - pinned stages with beat tables (a drop falls and floods the page with the brand colour, two hands meet, one line per scroll step, a product part builds the logo letter by letter, a legacy backstory reveals the launch film's name, one among many in 3D), snap stops so no key slide is skipped, and fast navigation (chapter rail, arrow and number keys, Skip on long scenes, chapter overview). Ships a tested engine (engine.js + engine.css + demo.html), the motion catalog and the hosting rules (noindex, no-cache, clean slug with redirects). Use when asked to make a pitch site, a scroll version of a deck, scrollytelling for a client pitch, to animate deck slides, to fix skipped slides or slow navigation on a scroll site, or to add a new scroll motion. Triggers - pitch site, scroll site from the deck, scroll animation, animate this slide, slide is skipped, jump between blocks, chapter navigation.
 ---
 
 # Scroll pitch site
@@ -29,7 +29,7 @@ Copy the kit into the project (or the site repo) and set the tokens; never edit 
 6. **Host:** own hosting site per pitch domain, `noindex,nofollow` header, `Cache-Control: no-cache` on html and extensionless paths (so edits show at once), clean slug (`/client`), old/variant slugs as redirects. Deploy is manual; repo owner merges, we push a branch and PR.
 
 ## Motions
-See `references/MOTIONS.md`: drop -> flood, hands meet with a closing circle, line stage, product part builds the logo, legacy backstory, hall reveal (3D with still fallback), SVG product scenes and counters for the deck.
+See `references/MOTIONS.md`: drop -> flood, hands meet with a closing circle, line stage, product part builds the logo, legacy backstory, one among many in 3D. Slide-level scenes (rigs, entrances, counters, MP4 export) come from the `code-animation-kit` skill.
 
 ## Rules
 - Monochrome until the turn; the accent appears once, small, then floods.

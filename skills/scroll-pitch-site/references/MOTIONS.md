@@ -33,8 +33,8 @@ flood.style.clipPath=`circle(${rad}px at ${cx}px ${cy}px)`;        // colour clo
 **Core:** `x = range(p,.04,.96)*n`; line i: `t=x-i`, opacity `range(t,0,.18)*(1-range(t,.82,1))`, rises 40px in and out. Hold the first line at t<.18 and the last at t>.82. Snaps `null` = one stop per line.
 **Variant:** the same sentence with one word changing ("...of every bakery: NIGHT SHIFTS." -> "...every cafe: NO STAFF.").
 
-## 3. The product builds the logo (gripper picks letters)
-**Sees:** jumbled dim letters; the brand's product part (two coloured fingertips) hovers, descends, pinches each letter, lifts it into place, releases; at the end it drops under the word and rises into the logo mark.
+## 3. The product builds the logo (its signature part places the letters)
+**Sees:** jumbled dim letters; a signature part of the brand's product (a pair of tongs, a nozzle, two fingertips, a cursor, a hand) hovers, descends, takes each letter, lifts it into place, releases; at the end it travels under the word and becomes part of the logo mark.
 **Core:** Web Animations API, not scroll: starts once when the block is on screen (`[data-lead]` gets `.is-in`), awaits `document.fonts.ready`, measures final letter boxes, shuffles them into other slots with small rotation, then per letter `hover -> descend -> pinch -> lift (letter animates with it) -> place -> release`. On any error: cancel, show the finished word.
 **Pitfalls:** the PDF capture must wait for the whole run (about 10 s); the snap list needs a stop on this slide (`logoSlide:[0]`) or fast scrolling skips it.
 
@@ -43,16 +43,12 @@ flood.style.clipPath=`circle(${rad}px at ${cx}px ${cy}px)`;        // colour clo
 **Core:** beats in pin heights (`u=p*LG`), stills cross-fade by `range(u,a,b)`; names: `on=eo(range(u,.24+i*.036,.42+i*.036))`, `translate3d(${(1-on)*-30}px,0,0)`.
 **Pitfall:** between snap beats the eased scroll makes motion uneven; map time through the inverse of the snap easing (`unease`) so the move plays at an even pace.
 
-## 5. Hall reveal (one coloured product among many grey)
-**Sees:** a hall full of grey machines, camera pulls back; one in the accent colour. Text: "A hall full of X." -> "You see one."
-**Core:** WebGL scene loaded by IntersectionObserver well before the section (`rootMargin:'400% 0px'`), `frame(u,time)` each rAF while visible; a still image under it. Measure average frame time over 50 frames: >42 ms -> drop DPR to 1, still slow -> dispose and keep the still. Handle `webglcontextlost`.
+## 5. One among many (3D)
+**Sees:** a field of grey look-alikes, the camera rises from eye level to above; one in the accent colour glows in the middle. Text: "A [place] full of [things]." -> "You see one."
+**Core:** `crowd.js` from the `code-animation-kit` skill in a pinned stage about 4 screens long: `frame(u, seconds)` every rAF while visible, `u` from the stage progress. Load it by IntersectionObserver well before the section (`rootMargin:'400% 0px'`), keep a rendered still under the canvas, measure average frame time over 50 frames: >42 ms -> DPR 1, still slow -> dispose and keep the still. Handle `webglcontextlost`.
 
-## 6. SVG product scenes for deck slides (no scroll)
-The rig, loops, wake scene, hall and the MP4 recorder are ready in the `machine-animation-kit` skill; use it instead of rebuilding.
-Built as inline SVG with CSS keyframes that start when the slide gets `.on` (IntersectionObserver). `@media print` stops all animation so the PDF shows the rest pose.
-- **One brain wakes several machines:** a glowing core on top, cables drawn with `pathLength="1"` + `stroke-dashoffset 1 -> 0`, one per machine with 1 s delays; each machine goes from 35% opacity grey to full with its accent parts filled; then each loops its own task.
-- **A versus B arm:** two identical jointed arms (shoulder, elbow, two fingers as groups with `transform-origin` at the joints, `transform-box:view-box`). A loops and fails (keeps searching), B picks: shoulder/elbow keyframes, fingers close at 35%, the held item appears while the "free" item hides. Same 7 s loop, caption under each.
-- **Counters:** `data-to="500" data-fmt="#M+"`, count up over 1.6 s with ease-out when 45% visible; a `?still` URL flag skips all motion for captures.
+## 6. Animated scenes for deck slides (no scroll)
+Use the `code-animation-kit` skill: jointed rigs from pose tables (any object), A versus B, "one source wakes many things" with drawn lines, card and text entrances, counters, and the frame-accurate MP4 recorder. Slides start their motion when on screen; print and `?still` show the final state.
 
 ## Navigation (in the engine)
 Rail of dots on the right (hover shows "3 · Name"), dark dots on light sections, grid icon opens the overview of chapter thumbnails; `→`/`←` next/previous chapter (← first returns to the start of the current one), `1..9, 0` chapters 1-10, `O` overview, `Esc` closes; Skip appears inside long stages and jumps past them. Jumps disarm snaps so they land exactly.
