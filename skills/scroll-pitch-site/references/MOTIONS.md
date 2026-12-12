@@ -48,6 +48,7 @@ flood.style.clipPath=`circle(${rad}px at ${cx}px ${cy}px)`;        // colour clo
 **Core:** WebGL scene loaded by IntersectionObserver well before the section (`rootMargin:'400% 0px'`), `frame(u,time)` each rAF while visible; a still image under it. Measure average frame time over 50 frames: >42 ms -> drop DPR to 1, still slow -> dispose and keep the still. Handle `webglcontextlost`.
 
 ## 6. SVG product scenes for deck slides (no scroll)
+The rig, loops, wake scene, hall and the MP4 recorder are ready in the `machine-animation-kit` skill; use it instead of rebuilding.
 Built as inline SVG with CSS keyframes that start when the slide gets `.on` (IntersectionObserver). `@media print` stops all animation so the PDF shows the rest pose.
 - **One brain wakes several machines:** a glowing core on top, cables drawn with `pathLength="1"` + `stroke-dashoffset 1 -> 0`, one per machine with 1 s delays; each machine goes from 35% opacity grey to full with its accent parts filled; then each loops its own task.
 - **A versus B arm:** two identical jointed arms (shoulder, elbow, two fingers as groups with `transform-origin` at the joints, `transform-box:view-box`). A loops and fails (keeps searching), B picks: shoulder/elbow keyframes, fingers close at 35%, the held item appears while the "free" item hides. Same 7 s loop, caption under each.
