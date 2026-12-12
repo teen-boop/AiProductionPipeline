@@ -17,6 +17,19 @@ to attach.
 
 ## What's new
 
+**Pitch kit: from a client's problem to a scroll site and a PDF** (`pitch-strategy-story`, `scroll-pitch-site`, `site-to-pdf`).
+Three skills that turn a creative strategy into something a client can scroll through. `pitch-strategy-story` writes the
+story and every line: the slide arc from the problem to the launch film, the hook formula and hook cards, the "how every
+clip is built" test script, personal stories and a legacy backstory that names the film. `scroll-pitch-site` builds the
+site where scrolling plays the animations (a drop of the brand colour falls and floods the page, one line per scroll step,
+the product builds the logo), with beat snaps so no key slide is skipped and a chapter rail, keys, Skip and an overview
+for fast navigation; it ships a tested engine and a demo. `site-to-pdf` captures the site into a clean PDF with a
+clickable link under every page.
+
+<img src="docs/scroll-pitch/demo-stages.jpg" width="100%" alt="The demo site: grey headline, the drop falls, the page floods with colour, the new line, a one-line stage and the chapter overview">
+
+<img src="docs/scroll-pitch/demo-pdf.jpg" width="100%" alt="The same demo captured into PDF pages with a link band under each page">
+
 **Plate Worlds: any idea as a place you scroll through** (`plate-worlds`). Instead of building a room in a 3D engine,
 generate three to five photoreal plates of one place with every screen painted chroma green. A script keys the
 screens out (rectangles, an alpha mask so people stay in front, green spill removed), the screens get your real
@@ -284,6 +297,9 @@ A side track: films, trailers, posters, presentations and motion graphics made f
 - **`motion-video-route`**: Motion graphics through video models (collage, camera moves, big blocks).
 - **`code-motion-catalog`**: 3D motion graphics in code with three.js, no generation credits: Studio Product, Split-Flap Board, Layer Stack, Pass Explode, Lens Portal and Glass UI styles plus interactive realtime toggles and shop pages, with a stage and sound kit, a player and a headless renderer to MP4 with sound. `kit/render.mjs`
 - **`papercraft`** (third party, MIT, from [xikhar/papercraft](https://github.com/xikhar/papercraft)): A handcrafted pop-up book papercraft look in code for any subject: printed cardstock pieces that fold up on hinges, soft world-coloured shadows, a tilt-shift macro lens, calm hinge motion and paper sounds; three.js or Canvas/SVG/CSS, any format (16:9, 9:16, square, 4K), no image generation needed. `scripts/capture.py`
+- **`pitch-strategy-story`**: The story and every line of a creative-strategy pitch: slide arc from the client's problem to the launch film, hook formula and hook cards, content formats, the "how every clip is built" test script, personal stories, a legacy backstory that names the film, and the text rules (every headline an idea for the client, no small labels, no invented numbers).
+- **`scroll-pitch-site`**: A pitch deck as a scroll-driven site: pinned stages with beat tables (colour drop floods the page, hands meet, one line per step, the product builds the logo, legacy reveal), SVG product scenes for deck slides, beat snaps, chapter rail, arrow and number keys, Skip and overview. `kit/engine.js`, `kit/demo.html`
+- **`site-to-pdf`**: A scroll site captured into a clean PDF: whole sections, chosen frames from pinned stages, tall sections split at an empty row, a footer band with a clickable link and a credit, PDF-only page edits. `scripts/capture.mjs`, `scripts/assemble.py`
 - **`plate-worlds`**: Any idea (a studio, a shop, a brand, a launch) as a scroll-driven 3D-feeling website built from generated photoreal plates: symmetric plates with chroma-green screens, keyed with an alpha mask and despill, filled with real content, and a scroll camera that pushes through the sets. One template, one `world.json` per idea. `scripts/key_screens.py`
 - **`reference-to-code-animation`**: Takes a motion reference (an X post, a screen recording) apart frame by frame into details (shape, material, light, motion, state change, sound), maps each detail to a three.js build trick, builds an interactive page, checks it and records clips. `scripts/intake.sh`
 - **`animation-project-manager`**: Plans the animation layer of a video: picks the best animation per beat from the catalogs, sets the rhythm and sound, writes one plan, routes the builds and checks the result.
