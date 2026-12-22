@@ -1,13 +1,13 @@
 ---
 name: nle-timeline-assembly
 description: >-
-  NLE-agnostic rough-cut assembly. Turns a shot list or cut list (per-shot clip, source in/out, track, transition, small motion,
-  marker, music/VO levels and ducking windows) into ONE validated cut plan (cutplan.json), then builds it in whichever editor is
-  available: DaVinci Resolve through the DaVinci Resolve MCP, Adobe Premiere Pro through the Premiere Pro MCP, or no MCP at all via
-  CMX3600 EDL + marker/notes CSV that both editors import. Inspect first, build in a NEW named timeline, read back after every change,
-  stop on any failure. Use when the user says "cut it together", "build the rough cut", "put the shots on the timeline with these
-  in/out points", "assemble in Premiere", "assemble in DaVinci", "export an EDL", "give me something I can import", or after the
-  video clips of a shot list are generated. For back-to-back finished parts with one marker each, use davinci-series-assembly.
+  NLE-agnostic rough-cut assembly. Turns a shot list or cut list (clip, source in and out, track, transition,
+  markers, music and voice levels) into one validated cut plan (cutplan.json), then builds it in DaVinci Resolve
+  via its MCP, in Adobe Premiere Pro via its MCP, or with no MCP via a CMX3600 EDL plus a marker CSV. Inspects
+  first, builds in a new named timeline, reads back after every change and stops on any failure. Use when asked
+  to cut it together, build the rough cut, assemble in Premiere or DaVinci, or export an EDL. Triggers - build
+  the rough cut, assemble in Premiere, export an EDL, put the shots on the timeline. Example - 'assemble my 12
+  shots in Resolve' gives a new timeline built from cutplan.json.
 user-invocable: true
 ---
 
@@ -145,3 +145,13 @@ Hand over `edit/export/`:
 - Never let the editor conform a mismatched frame rate or size silently.
 - Never run raw script-execution tools (ExtendScript eval, DOM inspect) unless the user explicitly asks for that exact operation.
 - Never export over an existing file, and never save over the project without the user's yes.
+
+## Examples
+
+**Example 1: Assemble in Resolve**
+- Request: "Assemble the 12 shots of the spring sale spot in DaVinci Resolve"
+- What happens: Reads the shot list, writes and validates cutplan.json, then builds a new named timeline through the Resolve MCP, reading back clips and markers after each step and stopping on any mismatch.
+
+**Example 2: No editor connected**
+- Request: "Give me something I can import"
+- What happens: Runs scripts/cutplan_to_edl.py to write a CMX3600 EDL and a marker and notes CSV that both Resolve and Premiere can import.

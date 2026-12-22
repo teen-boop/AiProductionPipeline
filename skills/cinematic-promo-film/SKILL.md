@@ -1,15 +1,14 @@
 ---
 name: cinematic-promo-film
 description: >-
-  Plans and produces a CINEMATIC promo, launch, brand or event film (15-90 s) for a product, company, event or client, made like
-  a short film from AI-generated imagery, not a screen recording or a UI walkthrough. Runs a gated workflow: a brief with ONE
-  feeling and ONE claim in the client's own words, a micro-story with a hook, one turn and a brand payoff (2-3 concepts of
-  different natures to choose from), a look card with cinematic optics plus a PRODUCT FIDELITY LOCK so the real product is never
-  redesigned by the model, a shot list of 4-5 s clips with start and end frames, stills-first generation with QC where every paid
-  call waits for the user's yes, a music-first edit with a cinematic cut catalog and code-built titles, and masters plus cutdowns
-  for every aspect and language. Routes each phase to the pipeline's own skills instead of duplicating them. Use when the user
-  says "promo video for", "launch film", "brand film", "commercial", "ad for my product", "cinematic promo", "product film",
-  "spot for a client", "event teaser", "30-second ad", "hero film for the launch", "make our product look like a movie".
+  Plans and produces a cinematic promo, launch, brand or event film (15 to 90 s) made like a short film from AI
+  imagery, not a screen recording. It runs a gated workflow: a brief with one feeling and one claim, a
+  micro-story with a hook, a turn and a brand payoff (2 or 3 concepts to choose from), a look card with a
+  product fidelity lock, a shot list of 4 to 5 s clips, stills-first generation with QC (every paid call waits
+  for a yes), a music-first edit with code-built titles, and masters plus cutdowns. Routes each phase to the
+  pipeline's own skills. Use when asked for a promo, launch film, brand film or commercial. Triggers - promo
+  video for, launch film, cinematic promo, product film. Example - "30 second launch film for a ceramic coffee
+  grinder" gives BRIEF.md to DELIVERABLES.md.
 user-invocable: true
 ---
 
@@ -187,3 +186,13 @@ share copy per platform (caption, alt text, hashtags in the brand's tone).
 - Spend credits, accept a cost step or send anything to a client without the user's explicit yes.
 - Ship a frame where the product shape, colour or label drifted, even "slightly".
 - Skip a gate because the user is in a hurry; offer a smaller scope instead (one aspect, one length, one language).
+
+## Examples
+
+**Example 1: Launch film**
+- Request: "30 second launch film for a ceramic coffee grinder, calm and premium."
+- What happens: Writes 00_BRIEF/BRIEF.md with one feeling and one claim, then offers 2 or 3 story concepts in STORY.md. After you pick, builds LOOK.md, PRODUCT_LOCK.md and SHOTLIST.md, then stops for approval before generating any stills.
+
+**Example 2: Resume a half-built film**
+- Request: "Continue the promo, the story is approved."
+- What happens: Reads the files marked status: approved, skips the re-interview and continues from the next missing file, LOOK.md and the product lock.

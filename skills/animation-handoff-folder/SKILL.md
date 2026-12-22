@@ -1,10 +1,14 @@
 ---
 name: animation-handoff-folder
 description: >-
-  Keeps ONE flat hand-off folder for the animator: only FINAL frames, in ascending storyboard order, named by their storyboard number and
-  label, plus ONE text file with every frame's animation prompt in the same order (and first/last-frame pairing for keyframe chains).
-  Synced after every delivery: new frames copied, replaced frames removed, nothing pending. Use when the user wants to start animating,
-  asks for "the animation folder", "all prompts in order", "what can I animate", or after any batch of frames is delivered.
+  Keeps one flat hand-off folder for the animator: only final frames, in ascending storyboard order, named by
+  storyboard number and label, plus one text file (0000_PROMPTS.txt) with every frame's animation prompt in the
+  same order, including first and last frame pairing for keyframe chains. It is synced after every delivery: new
+  frames copied, replaced or rejected frames removed, nothing pending. Use when the user wants to start
+  animating, asks for the animation folder or all prompts in order, or after any batch of frames is delivered.
+  Triggers - animation folder, all prompts in order, what can I animate, sync the hand-off, frames ready to
+  animate. Example - "12 frames are approved, set up the animation folder" gives ANIMATION/ with 12 named
+  pictures and one prompt list.
 user-invocable: true
 ---
 
@@ -68,3 +72,13 @@ ANIMATION/                     (one flat folder — no subfolders)
 
 - Never put frames waiting for QC or generation in the folder ("they will appear when ready").
 - Never split the prompts into several files or subfolders. One folder and one list is the contract.
+
+## Examples
+
+**Example 1: First sync**
+- Request: "12 frames are approved, set up the animation folder."
+- What happens: Copies only the final frames from the built storyboard into ANIMATION/ as <number>_<beat>_<label>.png. Writes 0000_PROMPTS.txt with timed prompts, colour lock and negative line for each. Rebuilds the prompts page and reports 'ANIMATION: 12 final frames + prompts'.
+
+**Example 2: After a re-shot beat**
+- Request: "I replaced the harbour frame, update the folder."
+- What happens: Removes the rejected file, adds the new frame in its place in the order and makes sure it has a prompt. Resolves any End frame names in keyframe chains and reports the new count.

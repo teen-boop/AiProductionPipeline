@@ -1,6 +1,13 @@
 ---
 name: loveart-video-animation
-description: Skill for creating consistent image sequences for video animation exclusively in Love Art. Use when user works with story scripts, reference images, character face replacement while preserving style lighting and pose, location databases, recurring subjects/objects (pets, secondary characters, props, vehicles, etc.), clothing consistency, multi-shot adaptation from existing wide shot to close-up inside same location, Nano Banana 2 or GPT Image 2.0 generations. Triggers on video animation, loveart, nano banana, face swap reference, build story block, generate image series, location refs bedroom kitchen street, adapt close-up from wide shot.
+description: >-
+  Skill for creating consistent image sequences for video animation in Love Art. Covers story scripts, reference
+  locking, face replacement that keeps style, lighting and pose, location databases, recurring subjects and
+  props, clothing consistency, block-to-block continuity, and adapting a close-up from an existing wide shot in
+  the same location, with Nano Banana 2 or GPT Image 2.0. Use when building story blocks, generating image
+  series or adapting shots inside one location. Triggers - video animation, Love Art, nano banana, face swap
+  reference, build story block, generate image series, adapt close-up from wide shot. Example - 'build block 3
+  with Mara in the kitchen' gives a prompt with her locked face and the kitchen reference.
 ---
 
 # Love Art Video Animation
@@ -279,3 +286,13 @@ A third companion skill runs even earlier, at the start of any work session on a
 - Storyboard shot-size rationale (why this shot, here): `storyboard-shot-selection` skill
 - Working-references folder intake: `detail-reference-intake` skill
 - Cross-clip video continuity (prop/state handoff between separate video generations): `video-clip-continuity-chain` skill
+
+## Examples
+
+**Example 1: Build a story block**
+- Request: "Build block 3 of the lighthouse story, Mara climbs the stairs"
+- What happens: Locks references first (Mara's approved portrait, the stair location), writes the block prompt with the required face replacement clause, generates in Love Art and applies the block-to-block continuity checks.
+
+**Example 2: Close-up from a wide**
+- Request: "Make a close-up of Mara from the approved kitchen wide shot"
+- What happens: Uses the wide shot as the base reference, keeps the same location and light, changes only the framing, and checks furniture and wardrobe against the location database.

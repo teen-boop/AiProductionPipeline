@@ -1,14 +1,14 @@
 ---
 name: reference-style-builder
 description: >-
-  Builds a project's REFERENCE SET the right way, by learning from the project's own reference library first: style references
-  (images, video frames), saved prompts (references/prompts/*.md with "why it works" notes) and approved frames. It distils a
-  measured STYLE CARD (palette as 60/30/10 with hex values measured by script, light, lens and camera height, film stock and grain,
-  composition, texture words, period, negatives), then generates the references in a fixed order — style frame → character sheet or
-  diptych → empty location plate → prop sheet → keyframes → "change to" close-ups — and writes every reference's ROLE line
-  ("look only", "controls face and outfit only", "never its background or pose"). Checks each result against the card (palette
-  drift, identity, text leaks) before it is used. Use when starting visuals for a new style or promo, when the user drops new style
-  references or prompts, when frames "don't look like the references", or when asked to build character/location/prop references.
+  Builds a project's reference set by learning from its own reference library first: style images, saved
+  prompts with "why it works" notes and approved frames. Distils a measured STYLE CARD (60/30/10 palette with
+  hex values from scripts/palette.py, light, lens, grain, composition, negatives), then generates references
+  in a fixed order: style frame, character sheet, empty location plate, prop sheet, keyframes, close-ups.
+  Writes a role line per reference and checks each result for palette drift and text leaks. Use when starting
+  visuals for a new style or when frames do not look like the references. Triggers - style card, build the
+  references, new style references, frames don't match the references, character location prop sheets. Example
+  - "warm amber noir for a lighthouse short" gives a style card and a reference set.
 user-invocable: true
 ---
 
@@ -116,3 +116,13 @@ prompts use which references. Later skills (`cinematic-prompt-writer`, `cinema-d
 - Never describe a palette with mood words only ("moody, cinematic"); give hex values and owners.
 - Never attach a reference without a role line; an unexplained image leaks its background, pose and light into the result.
 - Never write the card or role lines in any language but English when the pipeline is shared with other people.
+
+## Examples
+
+**Example 1: Style card from references**
+- Request: "Here are 5 stills and 2 saved prompts for a warm amber noir look. Build the style card."
+- What happens: Opens every still and prompt, runs palette.py to measure the 60/30/10 palette, and writes the STYLE card with light, lens, grain, composition, signature device and negatives. The 10% accent is assigned an owner such as a lamp or a coat.
+
+**Example 2: Generate the set**
+- Request: "Now make the character, location and prop references for Mara, a lighthouse keeper."
+- What happens: Generates in the fixed order: style frame, character sheet, empty location plate, prop sheet, keyframes. Each gets a role line such as look only, and each result is checked against the card for palette drift and identity before it is used.

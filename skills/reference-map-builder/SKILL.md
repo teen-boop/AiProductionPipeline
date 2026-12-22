@@ -1,6 +1,13 @@
 ---
 name: reference-map-builder
-description: Find references for a specific task (an ad, a promo, a film scene) and build one REFERENCE MAP that every later stage reads - which reference controls the look, which the camera and edit, which the type and title animation, which the hero, location and props - built first from the project's own approved frames and reference library, then topped up with current trends and the season (holiday, summer, launch season). Writes REFERENCE_MAP.md with a role line per reference and renders a labelled contact sheet. Use before scripting or generating a new ad or promo, when asked "find references", "what should this look like", "build a mood board", "what is trending now", "make it seasonal", or when frames look generic. Triggers - reference map, find references, mood board, trend references, seasonal look, reference roles.
+description: >-
+  Finds references for one task (an ad, promo or film scene) and builds a single REFERENCE MAP that every
+  later stage reads: which reference controls the look, camera, edit, type, hero, location, props, trend and
+  season. Starts from the project's own approved frames and library, then adds current trends and seasonal
+  cues. Writes REFERENCE_MAP.md with a role line per reference and renders a labelled contact sheet with
+  scripts/ref_map_sheet.py. Use before scripting or generating a new ad or scene. Triggers - reference map,
+  find references for this ad, which reference controls what, seasonal references. Example - "a 15 second
+  autumn ad for a ceramic coffee grinder" gives a map and a sheet to approve.
 ---
 
 # Reference map builder
@@ -43,3 +50,13 @@ Every task gets ONE map with these rows. Each reference has exactly one ROLE, wr
 ```json
 {"task": "one sentence", "rows": {"LOOK": [{"path": "frames/F007.jpg", "role": "look only", "why": "amber lamp vs teal"}], "CAMERA": [...]}}
 ```
+
+## Examples
+
+**Example 1: Map for an autumn ad**
+- Request: "Build a reference map for a 15 second autumn ad for a ceramic coffee grinder."
+- What happens: Writes the one-line task, picks LOOK refs from approved frames, pulls CAMERA and EDIT refs from the library, does 5 to 10 web searches for current ads and autumn cues, and saves REFERENCE_MAP.md with a role line per row and the gaps.
+
+**Example 2: Contact sheet to approve**
+- Request: "Show me the map as a sheet."
+- What happens: Fills map.json with the local image paths per row and runs ref_map_sheet.py map.json out.jpg to render a labelled sheet grouped by row. Generation waits until the user approves the rows.

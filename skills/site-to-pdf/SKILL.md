@@ -1,6 +1,14 @@
 ---
 name: site-to-pdf
-description: Turn a scroll-animated website (a pitch site, a scroll deck, a landing page with pinned scenes) into a clean presentation PDF - captures every normal section whole (with anything that sticks out of it) and every pinned scroll stage as a series of frames, lets you pick the frames that tell the story, splits tall sections at an empty row so no headline is cut, and assembles 16:9 pages with a footer band under each slide carrying a clickable link and a small credit. Also covers PDF-only edits (remove a page, add a small element to one page, erase a line, fix an artifact) without touching the site. Use when asked for a PDF version of a site or a scroll deck, to rebuild a PDF after site changes, when headlines in a PDF are cut, or to add a link or credit to every PDF page. Triggers - pdf version, make a pdf of the site, rebuild the pdf, cut headlines in the pdf, link on every page, only for the pdf.
+description: >-
+  Turns a scroll-animated website (a pitch site, scroll deck or landing page with pinned scenes) into a clean
+  16:9 presentation PDF. scripts/capture.mjs captures every normal section whole and every pinned stage as
+  frames, you pick the frames that tell the story, and scripts/assemble.py builds the pages with a footer band
+  carrying a clickable link and a small credit, splitting tall sections at an empty row so no headline is cut.
+  Also does PDF-only edits (remove a page, erase a line, add a small element). Use for a PDF version of a site
+  or to rebuild it after site changes. Triggers - pdf version, make a pdf of the site, rebuild the pdf, cut
+  headlines in the pdf, link on every page. Example - "PDF of my bakery pitch site" gives a pages.txt and
+  out.pdf.
 ---
 
 # Site to PDF
@@ -35,3 +43,13 @@ Say clearly which pages changed and that the site was not touched.
 - Page numbers in replies refer to the final PDF order.
 - Keep the PDF next to the site version it shows (`.../site_versions/<Client>_<version>.pdf`) and older PDFs as `_vN`.
 - No long dashes, no small labels added in the PDF that the site does not have.
+
+## Examples
+
+**Example 1: PDF of a pitch site**
+- Request: "Make a PDF of my bakery pitch site with a link on every page."
+- What happens: Runs capture.mjs on the site, makes a contact sheet and writes pages.txt in story order, then runs assemble.py with --link and --split-tall. Every page is checked at full size for cut headlines and half-faded text.
+
+**Example 2: Remove a page**
+- Request: "Remove page 7 and fix the cut headline on page 3."
+- What happens: Drops the page from pages.txt, recaptures only the section behind page 3 and swaps it in, then re-assembles. It reports which pages changed and that the site itself was not touched.

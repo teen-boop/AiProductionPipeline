@@ -1,6 +1,13 @@
 ---
 name: motion-remotion-build
-description: The CODE route for motion graphics — building animated charts, editorial explainers and Vox-style scenes in Remotion driven by Claude Code, with no After Effects and no keyframes. Covers the one-prompt project setup, the exact-numbers doctrine, determinism rules that stop render flicker, prop controls and saving them back, the three-layer scene architecture, master sequence assembly, voice-over sync, QA toggles and render. Use whenever building or fixing a Remotion motion-graphics composition, an animated chart, a multi-scene explainer film, or when a render flickers, drifts, or looks digital instead of printed. Triggers on remotion, animated chart, bar chart, line race, seat chart, boil, prop controls, master sequence, render mp4, scene folder, voice over sync, exact numbers.
+description: >-
+  The CODE route for motion graphics: building animated charts, editorial explainers and scenes in Remotion
+  driven by Claude Code, with no After Effects. Covers the one-prompt project setup, the exact-numbers rule,
+  determinism rules that stop render flicker, prop controls, the three-layer scene architecture, master sequence
+  assembly, voice-over sync, QA toggles and render. Use when building or fixing a Remotion composition, an
+  animated chart or a multi-scene film, or when a render flickers or drifts. Triggers - remotion, animated
+  chart, bar chart, prop controls, master sequence, render mp4, voice over sync, exact numbers. Example -
+  'animate coffee prices as a bar chart' gives a Remotion composition with editable props and exact values.
 ---
 
 # Motion Remotion Build
@@ -126,3 +133,13 @@ If the user prefers finishing in Premiere: render the clean composition only, an
 | Roughness pulses mid-blend | displacement not normalized | divide by the weight vector length |
 | One line finishes early | line drawn by path length | rebuild per frame from elapsed days |
 | Looks digital, not printed | FIN layer missing or disabled | grain + marker edge + speckle |
+
+## Examples
+
+**Example 1: Animated bar chart**
+- Request: "Build a bar chart of monthly coffee prices in Remotion"
+- What happens: Starts from the one-prompt setup (1920x1080, 30fps, prop controls), puts the data in props so numbers are exact, drives noise from the frame number and previews it in Remotion Studio.
+
+**Example 2: Flicker fix**
+- Request: "My render flickers between frames"
+- What happens: Checks the failure table, finds random or time-based values, replaces them with frame-derived values and re-renders to confirm.

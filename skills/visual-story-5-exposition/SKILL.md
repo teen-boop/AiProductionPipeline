@@ -1,6 +1,12 @@
 ---
 name: visual-story-5-exposition
-description: STEP 5 of 8 in the sequential visual-story pipeline. Exposition / establishing shots. For each location, generate the wide establishing shot that opens its scenes and sets up the world (space, scale, palette, light, era) — the shot that "exposes" the location before any character coverage. Each establishing shot doubles as that location's master reference for the scene, attached to every subsequent shot there. Built from the locked location sheets, obeys the STYLE LOCK block. Run AFTER visual-story-4-references (design guide locked). Next step: visual-story-6-production.
+description: >-
+  Step 5 of 8 of the visual-story pipeline: generates a wide establishing shot for each location from the
+  locked location sheets and the style lock, and keeps it as that location's master reference for later shots.
+  Use after the design guide is locked and before covering scenes with character shots. Triggers -
+  establishing shot, exposition shot, location master, wide shot of the location, open the scene. Example -
+  "Make the establishing shots" gives one wide frame of the bakery and one of the harbor, each saved as the
+  master for its scenes.
 ---
 
 # Visual story — Step 5: Exposition / establishing shots
@@ -60,3 +66,15 @@ For each location the script visits, one (or a few) **wide establishing shot(s)*
 
 Every location has an approved establishing shot / master frame. **Next: `visual-story-6-production` —
 cover each scene by cutting in from these establishing shots, attaching them as masters.**
+
+## Examples
+
+**Example 1: Establish each location**
+- Request: "Make the establishing shot for the bakery and the harbor."
+- What happens: The skill runs location-room-map for the interior so all four walls exist, then builds a wide frame from the locked location sheet and the STYLE LOCK block.
+  Each approved frame is saved as that location's master reference.
+
+**Example 2: Reverse shots later**
+- Request: "I need the reverse angle of the bakery for scene 6."
+- What happens: The skill uses the room map to pick the right wall for the camera direction.
+  It keeps the establishing shot as the master and builds the reverse view from it, with one of each object.

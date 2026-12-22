@@ -1,20 +1,14 @@
 ---
 name: cinematic-motion-graphics
 description: >-
-  Motion graphics for cinema and documentary: graphics that live INSIDE the film's look (its palette, grain, halation, deep blacks,
-  24 fps pacing) instead of a SaaS or social-media look. The cinematic / documentary category set that motion-graphics-director routes
-  to. Nine categories: period map with an animated route (era-correct names, ink line, ship marker, date per stop, vector or baked
-  raster lane), date / time / place stamps and countdown clocks, archival press headline and telegram reveals, documentary lower
-  thirds and name cards for historical persons, fact and stat cards (letterpress count-up, ledger tables, to-scale silhouettes),
-  timelines / chronologies, blueprint and technical-drawing animation, title / chapter / end cards, and composite overlays on footage
-  (tracked callouts, text behind subject, grade-matched). Runs brief -> category -> JSON shot plan -> assets -> code build (HyperFrames
-  HTML + GSAP or Remotion, rendered locally) -> verify (spec lint, frame snapshots, contact sheet, legibility, safe areas, alpha check)
-  -> approve -> render (MP4, ProRes 4444 or WebM alpha) -> NLE hand-off. Every period graphic carries a verified accuracy line; no
-  on-screen word without the user's approval. Use when the user asks for an "animated map with the route", "voyage map", "route
-  animation", "date stamp", "time and place title", "countdown clock", "documentary lower third", "name card", "newspaper headline
-  animation", "telegram reveal", "fact card", "stat in film look", "timeline graphic", "chronology", "blueprint animation",
-  "technical drawing animation", "title card", "chapter card", "end card", "callout over footage", "graphics for the documentary",
-  "make the graphics look like the film".
+  Motion graphics that live inside a film's look (its palette, grain, halation and 24 fps pacing): period route
+  maps, date and place stamps, countdown clocks, press headlines, documentary lower thirds, fact cards,
+  timelines, blueprint animation, title and end cards, and tracked overlays on footage. It runs brief, category,
+  JSON shot plan (checked with scripts/spec_lint.py), assets, code build, verify, approve, render (MP4, ProRes
+  4444 or WebM alpha) and NLE hand-off. Every period graphic carries an accuracy line and no on-screen word is
+  added without approval. Use for documentary or period-film graphics. Triggers - animated map with the route,
+  date stamp, countdown clock, lower third, name card, chapter card. Example - "a voyage map from Lisbon to Cape
+  Town, 1498" gives shot-plan.json and a rendered clip.
 ---
 
 # Cinematic Motion Graphics
@@ -182,3 +176,13 @@ exported, `render-cut-verification` checks the graphic on the encoded film.
 - `assets/templates/date-stamp.html` - working HyperFrames composition: typewriter date, settling clock, ledger rule, place line,
   deterministic grain; alpha-ready.
 - `assets/examples/period-map-sample.json`, `assets/examples/date-stamp-sample.json` - complete shot plans.
+
+## Examples
+
+**Example 1: Voyage map**
+- Request: "Animated map of a ship route from Lisbon to Cape Town, 1498, for my documentary."
+- What happens: Picks the period-map category and fills motion/<shot-id>/shot-plan.json with stops, dates and an accuracy line. Runs spec_lint.py and route_overlay.py, builds index.html, verifies on a contact sheet and renders after your 'render'.
+
+**Example 2: Date and place stamp**
+- Request: "A date and place stamp over the harbour shot: 14 March 1921, Port Elena."
+- What happens: Uses the date-stamp template and a shot plan listing every word with its approval. Builds and checks the overlay, renders with alpha and records the in-point for nle-timeline-assembly.

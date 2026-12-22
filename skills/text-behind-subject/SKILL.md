@@ -1,13 +1,13 @@
 ---
 name: text-behind-subject
 description: >-
-  The "depth text" effect: a big word, title or number placed BETWEEN the background and the person (or animal, robot, product), so
-  the subject stands in front of the type. Covers shot suitability (medium shot with headroom; the subject must not fill the frame),
-  matting only the seconds needed (Apple Vision person segmentation, rembg/RVM-style matting, DaVinci Magic Mask, Premiere/After
-  Effects roto), mask cleanup (temporal smoothing, shrink, grow, feather), alpha export (VP9 webm with alpha or ProRes 4444), the
-  3-layer composite in HyperFrames, Remotion or an NLE, and the QC. Works for video and for stills (posters, covers). Use when the user
-  says "put the text behind her", "title behind the character", "number behind the presenter", "depth text", "text behind person",
-  "subject in front of the title", "poster with the title behind the hero".
+  Composites big type between a person and the background in three layers (original shot, title text, cut-out
+  subject on top): checks the shot is suitable, mattes only the needed seconds, cleans the matte, composites
+  and runs a QC. Use when the user agrees to this accent on a cover, title card, promo hook or chapter opener,
+  and the shot is a medium or wider shot with clean background. Triggers - text behind subject, text behind
+  person, depth title, title behind head, matte the subject, cover title effect. Example - "Put THE LAST TRAIN
+  behind her in the opening shot" gives a three layer composite once the matte covers under 60 percent of the
+  frame.
 user-invocable: true
 ---
 
@@ -86,3 +86,15 @@ time as the base. Stills (posters, covers): same three layers in code or in an e
 - Never composite a cut-out that is offset in time or scale from the base layer.
 - Never generate the type inside an image model; set it in code or the editor.
 - Never ship without checking the matte edge in motion.
+
+## Examples
+
+**Example 1: Title behind a speaker**
+- Request: "Put the words THE LAST TRAIN behind the woman in the opening shot of this clip."
+- What happens: The skill first checks the shot: a medium shot with headroom and a clean wall works, and the matte must cover under about 60 percent of the frame.
+  It mattes only the seconds needed, cleans the matte edge, composites back layer, type and subject, and runs the QC list.
+
+**Example 2: A selfie close-up**
+- Request: "Can I do the same on this selfie close-up?"
+- What happens: The skill measures subject coverage on the matte and finds about 90 percent, so the subject would hide the type.
+  It advises against the effect and suggests asking for a medium shot with headroom, marking the segment depth in the script.

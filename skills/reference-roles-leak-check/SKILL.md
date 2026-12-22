@@ -1,14 +1,14 @@
 ---
 name: reference-roles-leak-check
 description: >-
-  Gives every reference image in a multi-reference generation exactly ONE job (who, where, pose, angle, style, light, palette,
-  material, expression, wear, inspiration, layout), writes a "do not take" line for each picture, orders the jobs so the one most
-  likely to be ignored comes first, and runs a leak check on the result before it is kept: is each picture's job visible, and is
-  anything ELSE from it visible (its face, its objects, its colors, its words). Use whenever a prompt carries two or more
-  reference images (Nano Banana, GPT Image, Seedream, Seedance reference-to-video, Lovart attachments), when a reference
-  "leaks" (a stranger's face pasted onto a character, a style card's props walking into the scene, a palette ignored), when a
-  reference's role is ignored, or when the user says "combine these references", "take only the light from this", "the face
-  came from the wrong picture". Adapted from scenario-labs/skills (MIT).
+  Gives every reference image in a multi-reference generation exactly one job (who, where, pose, angle, style,
+  light, palette, material, expression, wear, inspiration, layout), writes a "do not take" line for each
+  picture, orders the jobs so the one most likely to be ignored comes first, and checks the result for leaks:
+  is each picture's job visible, and is anything else from it visible (its face, objects, colors, words). Use
+  whenever a prompt carries two or more reference images, or a reference leaks or is ignored. Triggers -
+  combine these references, take only the light from this, the face came from the wrong picture, reference
+  leak, reference roles. Example - "face from image 1, light from image 2" gives a role-line prompt and a leak
+  verdict.
 user-invocable: true
 ---
 
@@ -115,3 +115,17 @@ not change: ..." for anything that must hold (see `seedance-prompt-writer`, `vid
   should.
 
 Related: `storyboard-reference-assembly`, `segment-reference-lock`, `style-lock-guard`, `identity-fix-pass`.
+
+## Examples
+
+**Example 1: Two references, two jobs**
+- Request: "Use image 1 for the character's face and image 2 only for the light."
+- What happens: Assigns Image 1 = WHO and Image 2 = LIGHT, writes a do-not line for each (no background from the sheet, no props from the still) and puts the likely-ignored job first. The result is one prompt skeleton with one line per picture.
+
+**Example 2: Stranger's face appeared**
+- Request: "The generated woman has the face of the person in my style still."
+- What happens: Treats it as a leak: the style card carried its own person. Rewrites the prompt with STYLE only for that still plus an explicit do-not on its actor, regenerates and re-checks each picture's job and anything extra that came from it.
+
+## Credits
+
+Adapted from scenario-labs/skills (MIT).

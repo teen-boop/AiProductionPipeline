@@ -1,13 +1,14 @@
 ---
 name: project-scaffold
 description: >-
-  Creates the ONE standard folder tree every AI video project starts with, so the other file skills know where things are:
-  00_BRIEF, 01_REFERENCES (EXTERNAL / INTERNAL with LOCKED and CANDIDATES / PERSONAL), 02_PROMPTS, 03_GENERATED (+
-  GENERATION_LOG.jsonl), 04_EDIT, 05_FINAL_OUTPUTS, 06_DELIVERY, 07_POSTING, 99_ARCHIVE, plus PROJECT.json (name, type,
-  aspects, languages, paths), README.md and a BRIEF.md template. Only creates missing folders; never moves, renames or deletes.
-  --check audits an existing project: missing folders, loose media in the root, non-English names, folders outside the tree.
-  Use at the start of any new project, when the user says "new project", "set up the folders", "project structure", or when an
-  old project is a mess and needs a standard layout. Includes scripts/scaffold.py.
+  Creates the one standard folder tree every AI video project starts with: 00_BRIEF, 01_REFERENCES (EXTERNAL,
+  INTERNAL with LOCKED and CANDIDATES, PERSONAL), 02_PROMPTS, 03_GENERATED, 04_EDIT, 05_FINAL_OUTPUTS,
+  06_DELIVERY, 07_POSTING, 99_ARCHIVE, plus PROJECT.json, README.md and a BRIEF.md template. Only creates
+  missing folders, never moves or deletes. --check audits an existing project for missing folders, loose media
+  and non-English names. Use at the start of a new project or when an old one is a mess. Includes
+  scripts/scaffold.py. Triggers - new project, set up the folders, project structure, standard layout, audit
+  my project folders. Example - "new 30 second bike repair spot, 16x9 and 9x16, EN" gives the full tree and
+  PROJECT.json.
 user-invocable: true
 ---
 
@@ -68,3 +69,13 @@ Every file skill in this bundle reads and writes inside the same tree. Make it f
   not plain ASCII; PERSONAL is excluded from that scan.
 - The scaffold never moves or deletes anything. It does not touch folders it did not create.
 - Two-digit prefixes keep the stages in production order in any file browser. Do not renumber them per project.
+
+## Examples
+
+**Example 1: Start a new project**
+- Request: "New project: a 30 second spot for a bike repair shop, 16x9 and 9x16, English."
+- What happens: Asks once where the folder goes, then runs scripts/scaffold.py with --name, --type promo, --aspects 16x9,9x16 and --langs EN. It creates the tree, PROJECT.json and README.md, then fills 00_BRIEF/BRIEF.md with the deliverables matrix.
+
+**Example 2: Audit a messy folder**
+- Request: "Check this old project folder, loose files everywhere."
+- What happens: Runs scaffold.py --check and reports missing folders, loose media in the root, non-English names and folders outside the tree. It proposes moves with the matching skills and moves nothing until the user agrees.

@@ -1,13 +1,13 @@
 ---
 name: render-cut-verification
 description: >-
-  Checks the ENCODED final video, not the project: a 10-frame strip across every cut (catches one-frame black flashes, ghost or
-  stuck layers, a caption over the wrong shot, a duplicated frame), black/flash detection over the whole file, a frame-by-frame
-  sheet of the opening seconds, stream checks (audio and video lengths match, last syllable present, frame rate and size as
-  ordered), loudness and true peak measured on the delivered file, an optional fresh transcription compared word by word with the
-  approved script, and a VERIFY.md that separates what was measured from what was looked at and listened to. Use before calling any
-  edit, presentation, reel or assembled timeline export "done"; when the user says "check the render", "verify the export",
-  "anything broken at the cuts?", "is it ready to post?". Includes scripts/cut_strips.py.
+  Checks the encoded final video, not the project: a 10-frame strip across every cut (catches black flashes,
+  ghost or stuck layers, a caption over the wrong shot), black and flash detection, a sheet of the opening
+  seconds, stream checks (audio and video lengths, frame rate, size), loudness and true peak, an optional
+  fresh transcription compared with the approved script, and a VERIFY.md that separates measured from looked-
+  at. Use before calling any export done. Includes scripts/cut_strips.py. Triggers - check the render, verify
+  the export, anything broken at the cuts, is it ready to post. Example - "verify final.mp4" gives strips,
+  report.md and VERIFY.md.
 user-invocable: true
 ---
 
@@ -95,3 +95,13 @@ files that could both be mistaken for the final.
 - Never measure loudness on a WAV stem and report it as the delivery loudness.
 - Never claim a listening or watching pass that did not happen; write "not available".
 - Never overwrite the render you are checking; fixes go to a new file.
+
+## Examples
+
+**Example 1: Verify an export**
+- Request: "Check final.mp4 before I post it. It should be 41 seconds, 1080x1920, minus 14 LUFS."
+- What happens: Runs cut_strips.py with --cuts-file and --expect-duration, producing strip_NN images per cut, opening.jpg, report.json and report.md. It then looks at every strip and listens to the cuts, and writes VERIFY.md next to the render.
+
+**Example 2: Fix loop**
+- Request: "The report shows a one-frame black flash at the third cut."
+- What happens: Names the cut from its strip, traces it to the timeline, fixes it and re-renders. The new file is verified from scratch before the video is called done.

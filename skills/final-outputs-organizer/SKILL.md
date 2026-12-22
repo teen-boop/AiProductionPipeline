@@ -1,16 +1,14 @@
 ---
 name: final-outputs-organizer
 description: >-
-  Gathers every FINISHED video of a project into one predictable tree:
-  FINAL_OUTPUTS/<Category>/<NN>-<Title>/<aspect>/[<LANG>]/<file> (for example
-  FINAL_OUTPUTS/Tutorials/02-Step_Minis_13s/9x16/RU/…). Category comes from the source folder (Tutorials, Promos,
-  Long_Videos, Commercials…); NN is a stable order number that never changes once given; aspect (16x9, 9x16, 1x1, 4x5…) is
-  measured with ffprobe, never guessed from the name; a language folder is added only when a title exists in more than one
-  language. Dry run first: writes an editable plan CSV, copies only after the user's yes, never overwrites, never deletes, skips
-  _previous / tmp / test / QC / working files and exact duplicates, and writes INDEX.md + _manifest.csv. Use when the user says
-  "organize the final videos", "put all finals in one place", "sort by aspect ratio / language", "where is the 9x16 RU version",
-  "final outputs folder", after a batch of renders is delivered, or before sharing/uploading a project's videos.
-  Includes scripts/organize_finals.py.
+  Gathers every finished video of a project into one tree,
+  FINAL_OUTPUTS/<Category>/<NN>-<Title>/<aspect>/[<LANG>]/<file>, with a stable order number, the aspect ratio
+  measured with ffprobe and a language folder only when a title exists in several languages. Dry run first:
+  writes an editable plan CSV, copies only after the user says yes, never overwrites or deletes, skips tmp, test
+  and duplicate files, then writes INDEX.md and _manifest.csv. Use after a batch of renders or before sharing a
+  project's videos. Triggers - organize the final videos, put all finals in one place, sort by aspect ratio,
+  where is the 9x16 version, final outputs folder. Example - 'sort the finals of the bike shop promo' gives a
+  plan CSV, then FINAL_OUTPUTS/Promos/01-Spring_Sale_15s/9x16/EN/ after approval.
 user-invocable: true
 ---
 
@@ -115,3 +113,13 @@ Order of levels is fixed: **Category → NN-Title → aspect → language (only 
 - `edit-media-bins`: raw generated material grouped for the edit (before the final exists).
 - `animation-handoff-folder`: final frames + prompts for hand animation.
 - `davinci-series-assembly`, `nle-timeline-assembly`: build timelines from finals or bins.
+
+## Examples
+
+**Example 1: Organize finished promos**
+- Request: "Sort all the finished videos of the bike shop promo into one folder"
+- What happens: Runs scripts/organize_finals.py in dry-run mode, measures each file with ffprobe, writes FINAL_OUTPUTS/_plan.csv with category, order number, aspect and language. You edit the plan; after your yes it runs again with --apply, copies the files and writes INDEX.md and _manifest.csv.
+
+**Example 2: Find a language version**
+- Request: "Where is the 9x16 Spanish version of the spring sale spot?"
+- What happens: Reads _manifest.csv and INDEX.md, then points to FINAL_OUTPUTS/Promos/01-Spring_Sale_15s/9x16/ES/. If a title exists in one language only, no language folder is created.

@@ -1,6 +1,14 @@
 ---
 name: motion-graphics-director
-description: Entry-point orchestrator for AI motion-graphics work (Vox-style explainers, animated charts, collage clips). Decides which of the two production routes applies — CODE (Remotion + Claude Code, for numbers/charts/typography/programmatic scale) or VIDEO (Omni Flash / video models, for dynamic collage, camera moves, big blocks) — then routes to the correct companion skill in the correct order. Owns the shared prompt library of 46 composable animation blocks. Use whenever starting or resuming a motion-graphics project, when it is unclear which route or skill applies, when asked which animation to use for a beat, or when assembling a multi-scene explainer. Triggers on motion graphics, vox style, animated chart, remotion, explainer video, which route, animation library, motion prompt, bar chart animation, boil, style sheet, collage clip.
+description: >-
+  Entry-point orchestrator for AI motion-graphics work (explainers, animated charts, collage clips). Decides per
+  shot which production route applies, CODE (Remotion with Claude Code, for numbers, charts and typography) or
+  VIDEO (video models, for collage, camera moves and big blocks), then routes to the right companion skill in
+  the right order. Owns the shared prompt library of composable animation blocks and the anti-slop gate. Use
+  when starting or resuming a motion-graphics project, when it is unclear which route applies, or when choosing
+  an animation for a beat. Triggers - motion graphics, animated chart, explainer video, which route, animation
+  library, collage clip. Example - 'explainer with a bar chart and a collage intro' gives CODE for the chart and
+  VIDEO for the intro.
 ---
 
 # Motion Graphics Director
@@ -122,3 +130,13 @@ Run the 12-point checklist in `references/PROMPT-LIBRARY.md §7`. The three that
 ## Doctrine
 
 `references/DOCTRINE.md` — the extracted rules from the four source tutorials, and the combined architecture diagram. Read it when a decision feels arbitrary; the answer is usually already there.
+
+## Examples
+
+**Example 1: Pick routes**
+- Request: "I want a 60 second explainer on coffee prices with a bar chart and a collage intro"
+- What happens: Applies the route table per shot: the chart goes to the CODE route, the collage intro to the VIDEO route. Sets the order: script and voice-over, style core, references, build, assembly.
+
+**Example 2: Pick an animation**
+- Request: "Which animation block fits a number counting up?"
+- What happens: Looks in the prompt library for the matching block, notes whether it belongs to the project's style pack and which route builds it.

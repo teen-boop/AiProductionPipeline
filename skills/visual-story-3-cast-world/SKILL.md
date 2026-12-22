@@ -1,6 +1,12 @@
 ---
 name: visual-story-3-cast-world
-description: STEP 3 of 8 in the sequential visual-story pipeline. Cast & world development — the planning pass done BEFORE generating any reference sheet. Go character by character (people AND animals) and define each one's goal/tasks and arc, costume option(s), which locations they appear in, and which supplied references fit them; then enumerate every location and every recurring prop the story needs. The number of characters is driven by how many real references exist. Output is a written cast/world bible that the reference-generation step follows. Run AFTER visual-story-2-script. Next step: visual-story-4-references.
+description: >-
+  Step 3 of 8 of the visual-story pipeline: a planning pass before any reference sheet. Goes character by
+  character (people and animals) for goal, arc, costume and locations, then lists every location and recurring
+  prop, and writes a cast and world bible. Use after the script is final and before generating references.
+  Triggers - cast and world, character goals, costume options, list locations and props, cast bible, who needs
+  a reference. Example - "Plan the cast for the baker story" gives a written bible: baker, her cat, 3
+  locations, the loaf and map props, each with a goal and costume.
 ---
 
 # Visual story — Step 3: Cast & world development
@@ -83,3 +89,15 @@ STYLE LOCK block.
 Every reference folder has a defined character (goal, arc, costume, locations, fitting refs); every
 location and prop is enumerated; the art-direction notes exist. **Next: `visual-story-4-references` —
 generate the Production Design Guide sheets from this bible.**
+
+## Examples
+
+**Example 1: Cast from references**
+- Request: "I supplied two character folders and a dog. Plan the cast."
+- What happens: The skill makes each reference folder a character (the cast count follows the real references), then for each one sets role tier, goal and arc, costume options, scenes and locations, and which supplied references fit.
+  The dog gets the same treatment as the people.
+
+**Example 2: World pass**
+- Request: "Now list the locations and props the story needs."
+- What happens: The skill walks the numbered scenes and enumerates every location and every recurring prop.
+  It writes them into the cast and world bible that step 4 builds sheets from.

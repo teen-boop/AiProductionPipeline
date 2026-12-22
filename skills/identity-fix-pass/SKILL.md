@@ -1,10 +1,13 @@
 ---
 name: identity-fix-pass
 description: >-
-  Fixes a WRONG FACE in an otherwise good frame without re-shooting it: re-generates the same image with only the head replaced by the
-  locked identity (bust + turnaround), verifies the result with face crops next to the reference, and places the fixed frame into the
-  same storyboard slot — including fixes of frames that were themselves already fixes. Use when the user says "wrong face", "that is not his face",
-  "this is not him", or when QC finds an identity mismatch (hairline, face width, age) on a named character.
+  Fixes a wrong face in an otherwise good frame without re-shooting it. It regenerates the same image with only
+  the head replaced by the locked identity (bust plus turnaround), verifies the result with face crops next to
+  the reference and places the fixed frame into the same storyboard slot, including fixes of earlier fixes. Use
+  when the user says wrong face, that is not him, or when QC finds an identity mismatch such as hairline, face
+  width or age. Triggers - wrong face, not his face, identity mismatch, fix the face, hairline wrong. Example -
+  'frame 14 does not look like Mara' gives a keep-everything edit prompt using her bust and turnaround, then a
+  crop comparison and the replaced frame.
 user-invocable: true
 ---
 
@@ -69,3 +72,13 @@ Accept only if the face reads as the same man as the bust.
 
 If two identity edits in a row fail, the composition fights the face. This happens with profile views, small faces in wide shots, or
 heavy shadow. Re-shoot the frame as a new composition with the identity references attached. Do not edit a third time.
+
+## Examples
+
+**Example 1: Fix one frame**
+- Request: "Frame 14 does not look like Mara, the hairline is too low"
+- What happens: Writes a keep-everything edit prompt with the frame, Mara's identity bust and turnaround attached, names the wrong feature (hairline too low), regenerates, and compares same-scale face crops with the reference.
+
+**Example 2: Fix of a fix**
+- Request: "The fixed frame 14 still has the wrong jaw"
+- What happens: Starts again from the fixed frame, names the jaw as the wrong feature and, if two passes fail, advises re-shooting the frame instead of editing it again.

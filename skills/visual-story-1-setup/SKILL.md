@@ -1,6 +1,12 @@
 ---
 name: visual-story-1-setup
-description: STEP 1 of 8 in the sequential visual-story pipeline. Project setup for turning a story into a consistent, identity-locked sequence of AI-generated images/video. Establishes the working folder, resolution, aspect ratio, project type, the references folder hierarchy (Characters / Locations / Props), Story-agnostic: FIRST inspect the references folder and report what is actually there, THEN ask the user to assign roles (which reference is the main character, which is secondary, the rest — people or animals) and to state the aspect ratio explicitly (never inferred). Run this FIRST, before any script or generation. Next step: visual-story-2-script.
+description: >-
+  Step 1 of 8 of the visual-story pipeline: inspects the references folder and reports what is there, asks the
+  user to assign roles and state the aspect ratio, then builds the working folder and the Characters,
+  Locations and Props hierarchy. Use first on any new story-to-image or story-to-video project, before any
+  script or generation. Triggers - start a visual story, project setup, set up references, aspect ratio,
+  assign characters, new storyboard project. Example - "New project, here is my references folder" gives an
+  inventory report, a role assignment question and a folder tree at 16:9.
 ---
 
 # Visual story — Step 1: Project setup
@@ -101,3 +107,15 @@ Scene_<NN>_v<version>/
 
 Working folder confirmed, resolution/aspect/type locked, reference folders created. **Next:
 `visual-story-2-script`.**
+
+## Examples
+
+**Example 1: Start a project**
+- Request: "I want to turn a short story into images. My references are in the 01_References folder."
+- What happens: The skill inventories 01_References (Characters, Locations, Props), reports what each folder holds and asks, in one pass, which reference is the main character, which are secondary, and the aspect ratio and resolution.
+  It then builds the folder structure for the project.
+
+**Example 2: Restart on an existing project**
+- Request: "I am back to the project from last week."
+- What happens: The skill applies its new-project-versus-restart rule and asks whether the folder location is still valid before building anything.
+  It re-inventories the references, since new files may have been added, and confirms the roles before moving to step 2.

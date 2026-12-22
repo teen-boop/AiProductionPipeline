@@ -1,6 +1,14 @@
 ---
 name: ad-script-writer
-description: Write a short ad or commercial script (6, 15, 20 or 30 seconds) as a beat sheet from the ad research library - one audience category, one pain, one result - with picture, spoken words, on-screen text and sound in one table, every line traced to the Ad Glossary, plus the production handoff (cast, location, props, title cards) for the image and video stages. Use after ad research and ad texts exist and a script is needed for a filmed scene, a person talking to camera, or a motion-graphics ad; when asked to turn a hook, a pain or an ad line into a commercial script, to write a 15 or 30 second spot, or to make script versions per audience category. Triggers - ad script, commercial script, 15 second ad, 30 second spot, beat sheet, script for this hook, script per category.
+description: >-
+  Writes a short ad script (6, 15, 20 or 30 seconds) as a beat sheet from the ad research library: one audience
+  category, one pain, one result, with picture, spoken words, on-screen text and sound in one table, every line
+  traced to the Ad Glossary. Adds a production handoff (cast, location, props, title cards, voice, sound) for
+  the image and video stages and checks it with scripts/check_script.py. Use after ad research and ad texts
+  exist, when asked to turn a hook or pain into a commercial script or to make script versions per audience
+  category. Triggers - ad script, commercial script, 15 second ad, 30 second spot, beat sheet, script for this
+  hook. Example - "A 15 second spot for a bike repair shop, category A2" gives the file
+  AD_SCRIPT_A2_same-day_15s.md.
 ---
 
 # Ad Script Writer
@@ -151,3 +159,13 @@ This skill stops at the script. Generation is done by the pipeline's existing sk
 | Sound | `opus-sound-layer`, from the Sound column |
 
 Pass each of them the script file: the beat sheet and the production handoff are their brief. Stop for the user's approval after the reference images and before any video.
+
+## Examples
+
+**Example 1: 15 second spot**
+- Request: "Write a 15 second spot for a bike repair shop, audience category A2."
+- What happens: Pulls the pain row and phrases for A2 from the glossary and writes a one-sentence premise. Builds the beat sheet table, adds the production handoff and runs scripts/check_script.py. Saves AD_SCRIPT_A2_same-day_15s.md in the brand's scripts folder.
+
+**Example 2: To-camera version**
+- Request: "Now a 20 second to-camera version for the same category."
+- What happens: Switches the format to To camera, keeps the same premise and traces every spoken line to a glossary row. Lists title cards in order and what is needed from the client, then routes to retention-packaging-plan.

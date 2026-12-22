@@ -1,13 +1,13 @@
 ---
 name: location-state-dials
 description: >-
-  Keeps one location consistent while its STATE changes across a story: wear, wetness, light/power, tidiness, crowd, weather, time of
-  day, damage, smoke/haze, season. Each location gets a small DIALS block where every dial has a value AND a sentence saying what that
-  value means in THIS place ("wetness 7 = puddles in the stone joints, wet sheen on the counter, no standing water inside"). Named
-  presets ("morning open", "after the storm", "abandoned 10 years") are combinations of dial values, so "the same room at a different
-  moment" is reproducible. Each dial is tagged with its cost: prompt-only change, or needs a new reference plate. Use when the same
-  location appears in different moments, times, weather or conditions; when frames of one room drift between scenes; or when asked
-  for "same place, later / at night / after X".
+  Keeps one location consistent while its state changes across a story: wear, wetness, light, tidiness, crowd,
+  weather, time of day, damage, smoke, season. Each location gets a DIALS block where every dial has a value and
+  a sentence saying what that value means in this place, tagged with its cost (prompt only, or needs a new
+  reference plate). Named presets such as morning open or after the storm are combinations of dial values, so
+  the same room at another moment is reproducible. Use when one location appears at different moments, or frames
+  of one room drift. Triggers - same place later, at night, after the storm, room drifts between scenes,
+  location state. Example - 'the kitchen after the storm' gives a preset with pasted dial sentences.
 user-invocable: true
 ---
 
@@ -87,3 +87,13 @@ water, the chipped tile). A frame that contradicts a dial sentence is a reject w
 - Never describe a state with mood words only ("gloomy, messy"); always the visible objects.
 - Never change a `plate`-cost dial by prompt alone; generate the state plate first.
 - Never let two presets of the same location use different wording for the same dial value.
+
+## Examples
+
+**Example 1: Define dials**
+- Request: "The bakery appears in the morning and after a flood, set up its states"
+- What happens: Writes a DIALS block for the bakery (wetness, light, tidiness, wear), each with a sentence naming visible objects and a cost tag, then defines presets morning open and after the flood.
+
+**Example 2: Use a preset**
+- Request: "Write the shot prompt for the bakery after the flood"
+- What happens: Pastes the exact dial sentences of that preset into the prompt and notes that wetness 8 needs a new reference plate generated first from the master plate.

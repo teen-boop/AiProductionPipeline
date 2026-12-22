@@ -1,6 +1,14 @@
 ---
 name: code-animation-kit
-description: Make animations in code for any subject - decks, pitch and landing pages, slides, short clips - with no generation credits. Jointed objects of any kind (an arm, a lamp, a crane, a character limb, a door, a book cover) drawn as SVG skeletons and moved by pose tables; entrances for cards, text, images and drawn lines in a set order; count-up numbers; ready scene recipes (A versus B, one source wakes many things, hook or story card reveals); a three.js "one among many" scene (a field of grey look-alikes of anything - people, products, houses, objects - with one hero in the accent colour while the camera rises); and a frame-accurate recorder that turns any of them into MP4. Use when a slide, page or clip needs something that moves, to animate a comparison, a "one thing powers many" idea, cards or text appearing, numbers counting, a crowd with one standing out, or to export an HTML animation as video. Triggers - animate this slide, animate the cards, make it move, pose animation, A vs B animation, one among many, you see one, count up, export the animation to mp4.
+description: >-
+  Makes animations in code for decks, pitch and landing pages, slides and short clips, with no generation
+  credits: jointed objects (an arm, a lamp, a crane, a door) drawn as SVG skeletons moved by pose tables,
+  entrances for cards, text, images and drawn lines, count-up numbers, scene recipes (A versus B, one source
+  wakes many, hook card reveals), a three.js one-among-many crowd scene with a single hero in the accent colour,
+  and a frame-accurate recorder (kit/record.mjs) that exports any of them to MP4. Use when a slide, page or clip
+  needs something that moves. Triggers - animate this slide, animate the cards, make it move, pose animation, A
+  vs B animation, one among many, count up, export the animation to mp4. Example - "animate a lamp that turns on
+  and counts users up to 4,200".
 ---
 
 # Code animation kit
@@ -38,3 +46,13 @@ Animations built in HTML, SVG, CSS and three.js: every frame is exact, the brand
 - `renderer.compileAsync` can stall on software GL (headless, old laptops): race `warm()` against a 4 s timeout; on live pages keep a still image under the canvas and drop to it when frames take >42 ms.
 - A screen recorder drops frames and catches transitions mid-way; use `record.mjs` (it freezes page time from the first frame).
 - Counters count from 0 ("1 in 0" for a ratio format): fine in motion, use `?still` for captures. Numbers on screen are the client's real, sourced facts only.
+
+## Examples
+
+**Example 1: Animate a comparison slide**
+- Request: "Animate an A versus B slide: manual spreadsheet versus one dashboard."
+- What happens: Starts from the A versus B recipe in kit/demo.html, draws the two sides with Reveal data-in entrances and counters. Previews in the browser and checks the still state.
+
+**Example 2: Export to MP4**
+- Request: "Export that slide animation as a 7 second MP4."
+- What happens: Runs node record.mjs <url> <out.mp4> --sec 7 --fps 24 --el with the slide selector. Time is frozen per frame so the result is exact, and the MP4 is encoded with ffmpeg.

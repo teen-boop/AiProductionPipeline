@@ -1,10 +1,13 @@
 ---
 name: storyboard-insert-ops
 description: >-
-  Rules for placing delivered frames into a script-ordered storyboard through declarative ops (replace, remove, fill, after, before,
-  rebuild_beat, *_late variants) so that new frames land in the right beat, replacements take the old frame's slot, re-done frames
-  supersede their earlier versions, and nothing is lost when a whole beat is rebuilt. Use when adding new shots to an existing storyboard,
-  replacing or fixing frames, rebuilding a beat, or when a delivered frame "did not show up" or showed up twice.
+  Places delivered frames into a script-ordered storyboard through declarative ops (replace, remove, fill,
+  after, before, rebuild_beat and the late variants) applied in a fixed order, so new frames land in the right
+  beat and nothing is lost. Use when adding shots to an existing storyboard, replacing or fixing frames,
+  rebuilding a beat, or when a delivered frame did not show up or showed up twice. Triggers - insert frame,
+  replace frame, rebuild beat, frame did not show up, frame shows twice, add shots to storyboard. Example -
+  "Add the new close-up after the door shot, which was rebuilt" gives an after_late op so the frame survives
+  the rebuild.
 user-invocable: true
 ---
 
@@ -57,3 +60,15 @@ Order of application: replace → remove → fill → after/before → rebuild_b
 - [ ] Grep the built storyboard for the new file names. Each one appears exactly once, in the intended beat and position.
 - [ ] The replaced frames no longer appear.
 - [ ] Rebuild the downstream outputs (video prompts and the animation folder; see `animation-handoff-folder`).
+
+## Examples
+
+**Example 1: Add a frame to a rebuilt beat**
+- Request: "I generated a new close-up that belongs after door_open.png, but beat 4 was re-shot and my frame vanished."
+- What happens: The skill identifies the classic bug: an after op was applied before rebuild_beat re-created the beat.
+  It switches the job to after_late, which runs after rebuild_beat, then verifies the frame appears once in the built storyboard.
+
+**Example 2: Fix a frame that was already fixed**
+- Request: "I replaced hero_idfix1.png but the old hero.png still shows up."
+- What happens: The skill moves every fix whose target contains _idfix into the final extra-late list so it applies after everything else.
+  It re-runs the build and checks the final order for the superseded version.

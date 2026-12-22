@@ -1,6 +1,14 @@
 ---
 name: scene-continuity-lock
-description: Prompt-level continuity guard for one scene — for BOTH storyboard panels and final frames. Builds a SCENE STATE sheet (who sits/lies where on which piece of furniture, pose, held props, prop states such as a box open or closed, light, time, camera axis) and checks every shot prompt against the PREVIOUS and the NEXT prompt of the same scene before generation — then injects a verbatim CONTINUITY block into each prompt and QCs each generated frame against it. Catches characters changing seats, a character ending a scene on a different chair than he started on, an animal moving between seats with no cause, props changing state, duplicated objects, and reverse shots that fail to mirror left/right. Extends storyboard-continuity-tracker (text ledger) down to the actual prompts and images. Use for every multi-shot scene before writing or generating its prompts, after any frame is rejected for continuity, and whenever the user says "continuity", "he was sitting somewhere else", "the cup was on the table", "previous and next frame", "watch the scene details".
+description: >-
+  Prompt-level continuity guard for one scene, for both storyboard panels and final frames. Builds a SCENE
+  STATE sheet (who sits where, pose, held props, prop states such as open or closed, light, time, camera
+  axis), checks every shot prompt against the previous and next prompt before generation, injects a verbatim
+  CONTINUITY block into each prompt and checks each generated frame against it. Catches characters changing
+  seats, props changing state, duplicated objects and reverse shots with the wrong left-to-right order. Use
+  for any multi-shot scene. Triggers - continuity, character changed seats, prop changed state, reverse shot,
+  scene state sheet, consistent scene. Example - "6 shots in a kitchen" gives a state sheet and continuity
+  blocks.
 ---
 
 # Scene Continuity Lock
@@ -69,3 +77,13 @@ Pencil storyboard panels drift exactly like final frames (character on the floor
 
 ## Step 5: keep the sheet alive
 After a frame is approved, update its END state from what the image ACTUALLY shows (if the user approves a deviation, e.g. the cup on the shelf, it becomes canon and the following prompts change). The next prompt is always written from the approved image's real state.
+
+## Examples
+
+**Example 1: Kitchen scene**
+- Request: "Six shots of Mara and her brother at a kitchen table. Keep it consistent."
+- What happens: Writes continuity/<EPISODE>_<SCENE>.md with the seat map, props table (suitcase closed, cup in her left hand), light and camera axis. It checks each shot against its neighbours and adds a verbatim CONTINUITY block at the end of every prompt.
+
+**Example 2: QC a frame**
+- Request: "Shot 4 shows the suitcase open. Is that right?"
+- What happens: Compares the frame to the state sheet, finds the prop state mismatch, and either fixes the prompt and regenerates or, if the story changes it, updates the sheet and the later shots.

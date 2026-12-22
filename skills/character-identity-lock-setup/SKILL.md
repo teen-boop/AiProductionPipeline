@@ -1,18 +1,14 @@
 ---
 name: character-identity-lock-setup
 description: >-
-  Builds a locked visual-identity reference system for a recurring character
-  — a set of reference images (a multi-panel turnaround sheet plus a
-  standalone bust portrait) for every distinct age or life-stage that
-  character appears at, generated from real photo identity sources and
-  hosted so every later generation can attach the correct one. Prevents a
-  character's face from drifting between shots, and prevents an AI image
-  generator from ever inventing the face freehand from text alone. Use at
-  the start of any project with a recurring character who appears across
-  multiple ages, outfits, or a long span of scenes, before generating any
-  scene that includes them. Triggers on lock a character's face, age
-  reference sheet, turnaround sheet, identity lock, character consistency
-  across ages, recurring character reference, keep the face consistent.
+  Builds a locked visual-identity reference set for a recurring character: for every age or life stage the story
+  needs, a multi-panel turnaround sheet plus a standalone bust portrait, generated from real photo identity
+  sources and hosted so every later generation can attach the right one. Stops the face drifting between shots
+  and stops the generator inventing a face from text alone. Use at the start of any project with a recurring
+  character who appears at several ages, outfits or across many scenes, before generating any scene with them.
+  Triggers - lock a character's face, age reference sheet, turnaround sheet, identity lock, character
+  consistency across ages, keep the face consistent. Example - "Mara, a lighthouse keeper, at 25 and 60, from
+  these two photos" gives two sheets and two portraits.
 ---
 
 # Character Identity Lock — Setup
@@ -160,3 +156,13 @@ uses) must:
 - Never re-describe the character's face from scratch in the prompt text
   — describe expression/action/context, not bone structure, since the
   attached reference already carries that.
+
+## Examples
+
+**Example 1: Two ages of one character**
+- Request: "Lock Mara, a lighthouse keeper, at 25 and at 60, from these two photos."
+- What happens: Confirms the ages and a wardrobe note for each from the script. Generates a turnaround sheet and a bust portrait per age from the photo sources and hosts them. Returns the reference list to attach to every later Mara scene.
+
+**Example 2: Add a new character midway**
+- Request: "A new character, Tomas the ferry captain, appears in act two."
+- What happens: Asks for a real photo source and his ages and wardrobe. Builds his sheet and portrait set the same way and leaves Mara's approved set untouched.

@@ -1,21 +1,14 @@
 ---
 name: ai-visual-production-director
 description: >-
-  The entry-point orchestrator for this whole skill bundle — turning a
-  story/script into a consistent, identity-locked sequence of AI-generated
-  images and video. Reads what phase of work the user is asking for
-  (raw screenplay parsing, character/reference setup, turning prose into a
-  shot list, shot sizing and continuity, reference assembly, still-image
-  prompt writing, camera/transition tracking, video-prompt writing) and
-  routes to the correct companion skill(s) in the correct order, instead of
-  leaving skill sequencing to memory. Tool-agnostic — works with any image/video
-  generation platform; two companion skills (`loveart-video-animation`,
-  `loveart-project-director`) are the Lovart-specific implementation of
-  some of these phases if that's the platform in use. Use whenever starting
-  or resuming a visual-production project, or when it's unclear which skill
-  in this bundle applies to the current request. Triggers on which skill do
-  I need, project pipeline, what's next for this project, start a new
-  visual project, production pipeline. Also runs the WHOLE pipeline for one project (full run, from brand link to results), with approval gates, a progress report and post-launch ad results. Triggers on run the full pipeline, full run, from link to final.
+  Entry-point orchestrator for the skill bundle that turns a story or script into a consistent, identity-locked
+  sequence of AI images and video. It reads which phase the request is in (script parsing, character references,
+  shot list, shot sizing, reference assembly, still prompts, camera tracking, video prompts, titles, edit,
+  sound, delivery) and routes to the right skills in order. It can also run the whole pipeline for one project
+  with approval gates and a progress report (scripts/pipeline_status.py). Use when starting or resuming a visual
+  project or when unsure which skill applies. Triggers - which skill do I need, project pipeline, what's next
+  for this project, start a new visual project, run the full pipeline. Example - "Start a project: a 30 second
+  spot for a ceramic coffee grinder" gives the ordered skill plan.
 ---
 
 # AI Visual Production Director
@@ -349,3 +342,13 @@ It doesn't contain generation rules, taxonomy, style blocks, or continuity
 logic itself — all of that stays in the specialist skills so each one can
 be corrected independently. This skill only owns the map of which one
 applies when.
+
+## Examples
+
+**Example 1: Start a new project**
+- Request: "Start a visual project: a 30 second spot for a ceramic coffee grinder."
+- What happens: Asks the start questions once, then lists the phases in order: research, script, references, shot sizing, still prompts, video prompts, titles, edit, finish. Names the skill for each phase and the gate where it will wait for your yes.
+
+**Example 2: Resume mid-project**
+- Request: "What is next for this project? Character sheets are approved."
+- What happens: Checks project status (scripts/pipeline_status.py), sees references are done, and routes to storyboard-shot-selection and then cinematic-prompt-writer. Stops for approval after the reference images and before any video.

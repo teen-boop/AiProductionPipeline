@@ -1,14 +1,13 @@
 ---
 name: reference-rough-cut
 description: >-
-  Builds the reel FIRST from pieces of reference films (an animatic made of real ad footage), so motion, rhythm and transitions
-  are decided in the edit before anything is generated: a cut list of library shots (clip id, length, where inside the shot,
-  action, transition out, named blocks) becomes a gap-free DaVinci Resolve timeline with block markers, a preview MP4 made straight
-  from the reference files, a contact-strip QC, a 9:16 copy when asked, and finally one GENERATION SLOT per shot (length in frames,
-  reference clip and time, action, transition in and out) that the video-prompt skills turn into Seedance prompts. Use when the
-  user says "cut the reel from the references first", "lay the references on the timeline and start editing", "build an animatic
-  from these ads", "make style versions of the reel", "replace this shot", or after ad-reference-edit-library. Includes
-  scripts/rough_cut.py.
+  Builds the reel first from pieces of reference films (an animatic of real ad footage), so motion, rhythm and
+  transitions are decided in the edit before anything is generated. A cut list of library shots becomes a gap-
+  free DaVinci Resolve timeline with block markers, a preview MP4, a contact-strip QC, an optional 9:16 copy,
+  and one GENERATION SLOT per shot that the video-prompt skills turn into prompts. Use after the edit library
+  exists. Includes scripts/rough_cut.py. Triggers - cut the reel from the references first, build an animatic
+  from these ads, lay the references on the timeline, style versions of the reel, replace this shot. Example -
+  "15 second animatic for a bike repair shop" gives a timeline, preview MP4 and 14 generation slots.
 user-invocable: true
 ---
 
@@ -94,3 +93,13 @@ slot: copy the reference's motion, camera move, timing and composition; never it
 
 `v01`, `v02` ... per reel; each version keeps its cut list, timeline and preview. Record the version and status in the `reels`
 table and the decision (what the user asked to change) in `LESSONS.md`.
+
+## Examples
+
+**Example 1: Animatic from references**
+- Request: "Cut a 15 second reel for a bike repair shop from our reference ads first."
+- What happens: Writes 04_EDIT/<REEL>_vNN_cutlist.tsv with shot ids, lengths and blocks, runs rough_cut.py check then build, and assembles the timeline in Resolve with block markers. A preview MP4 and contact strip are made from the reference files.
+
+**Example 2: Hand off to generation**
+- Request: "The cut is approved. Prepare generation."
+- What happens: Writes one GENERATION SLOT per shot (length in frames, reference clip and time, action, transition in and out). The video-prompt skills turn those slots into prompts, and every rough-cut shot is later replaced by a generated one.

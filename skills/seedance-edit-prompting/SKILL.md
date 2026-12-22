@@ -1,6 +1,14 @@
 ---
 name: seedance-edit-prompting
-description: Write and verify prompts for Seedance 2.5 video edit on Higgsfield (and Genjutsu / Ad Multiplier) when replacing characters, wardrobe, or backgrounds in existing footage while keeping the original motion, expressions, voice, cuts, and timing. A prompt built on another video is assembled from TIMECODE BLOCKS (one per cut, detected automatically or entered manually), each with an exact-motion line, a voice line (original voice by default; new words only when the user gives the exact text) and a LOOK LOCK taken from the references or the base details. Use before writing any Seedance, Higgsfield Edit, or video-to-video prompt, before claiming a result matches its source, and when a generation drifts from the reference video.
+description: >-
+  Writes and verifies prompts for Seedance 2.5 video edit on Higgsfield (and similar tools) when replacing
+  characters, wardrobe or backgrounds in existing footage while keeping the original motion, expressions,
+  voice, cuts and timing. The prompt is assembled from timecode blocks, one per cut, each with an exact-motion
+  line, a voice line (original voice by default) and a LOOK LOCK. Adds a measured camera lock
+  (scripts/camera_path.py) and a source leak gate (scripts/leak_check.py). Use before any video-to-video
+  prompt or when a generation drifts from its source. Triggers - seedance edit, video edit prompt, replace the
+  character in this video, keep the motion, outfit swap on footage. Example - "swap the barista in this 8
+  second clip for Mara" gives a timecoded prompt.
 ---
 
 # Seedance 2.5 edit prompting
@@ -257,3 +265,13 @@ Every shot block names, for EACH piece of the frame, the one reference it comes 
 - Every object visible in that shot of the source gets its replacement image, or is named in GLOBAL CONSTRAINTS as "nothing from @vid-1: <the source's woman, wall, toys ...>".
 - One look frame per shot (`@img-k`) carries framing, light and grade for that shot.
 - Before sending, check that every shot has a SOURCES line and that no item other than motion points at the video.
+
+## Examples
+
+**Example 1: Swap a character in footage**
+- Request: "Replace the barista in this 8 second clip with Mara, a lighthouse keeper in a yellow raincoat. Keep everything else."
+- What happens: Runs video-cut-timecodes to get blocks, confirms the cast list, assigns references per block and writes a LOOK LOCK in each. The prompt keeps the original voice, adds a CAMERA LOCK measured with camera_path.py, and lists the SOURCES per shot.
+
+**Example 2: Verify against the source**
+- Request: "Does the result match the source motion?"
+- What happens: Compares audio and motion energy of the result with the source range by correlation instead of by eye, and runs leak_check.py so no source frame reaches the cut. A lag near 0 and a high correlation mean the motion matches.

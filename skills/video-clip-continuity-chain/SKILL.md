@@ -1,6 +1,13 @@
 ---
 name: video-clip-continuity-chain
-description: Prevents prop/subject/object state mismatches at the boundary between separately-generated video clips (e.g. Seedance) that are meant to play back to back as one continuous scene. Forces every clip's prompt to explicitly restate the exact inherited state of every tracked entity from the end of the previous clip, instead of leaving it implied. Use whenever writing a video-generation prompt that continues from an already-written or already-generated clip, splitting a scene into multiple video prompts, or after a generated clip comes back with an object missing, added, or in the wrong state compared to the previous clip. Triggers on video clip continuity, seedance prompt chain, object disappeared between clips, action repeated in the next clip, prop missing in second clip, multi-clip scene.
+description: >-
+  Stops prop, subject and object state mismatches between separately generated video clips by forcing each
+  clip's prompt to restate the exact inherited state of every tracked entity from the end of the previous
+  clip. Use when writing a video prompt that continues from a previous clip, splitting a scene into several
+  video prompts, or after a clip comes back with an object missing, added or in the wrong state. Triggers -
+  video clip continuity, seedance prompt chain, object disappeared between clips, action repeated, prop
+  missing in second clip, multi-clip scene. Example - "Write clip B after clip A" gives a prompt that states
+  the glass on the table and the drawer already open, not the drawer opening again.
 ---
 
 # Video Clip Continuity Chain
@@ -61,3 +68,14 @@ When the clips are driven by first + last frame pairs (Kling, Seedance with star
 build them with `keyframe-chain-builder` — the same world, the same orientation, time moving forward (nobody frozen in one pose across a
 time-lapse), physically possible actions, and the full style + grade on every keyframe.
 
+## Examples
+
+**Example 1: Continue from a finished clip**
+- Request: "Clip A ends with her setting a glass on the table and the drawer already open. Write the prompt for clip B where she sits down."
+- What happens: The skill builds the end-state of clip A for every tracked entity (character, glass, drawer) and writes clip B's prompt with an explicit inherited-state section.
+  The prompt starts with the glass on the table and the drawer open, so the model does not redo the action.
+
+**Example 2: Diagnose a bad clip**
+- Request: "In clip 2 the glass disappeared and she opened the drawer again."
+- What happens: The skill compares clip 2's prompt with clip 1's end state and finds the glass was never mentioned and the drawer was described as closed.
+  It rewrites the prompt with the missing state restated before a paid regeneration.

@@ -1,20 +1,13 @@
 ---
 name: generation-backend-setup
 description: >-
-  First step before any image or video generation in a film project. Asks the
-  user which generation backend they can connect — a command-line tool (CLI),
-  an HTTP API, an MCP connector already available in Claude, or nothing — and
-  connects it safely: keys stay in environment variables or the OS keychain and
-  are never written to project files, printed or committed. It tests the
-  connection with the smallest possible call, sets the parallel-job limit, and
-  records the choice (names of env vars only, never values) in
-  pipeline.config.json. If nothing can be connected, it switches to MANUAL MODE
-  and still runs the pipeline: asks for references, sorts them into a clean
-  folder structure, and hands over a prompt list plus a ready-to-use manual pack
-  (one folder per frame with prompt + references). Use at the start of a
-  project, when generation fails because no backend is configured, when the user
-  asks how to connect a tool or API, or when the user says they have no API and
-  will generate by hand.
+  First step before any image or video generation in a film project. Asks which backend the user can connect (a
+  command-line tool, an HTTP API, an MCP connector in Claude, or nothing), connects it safely with keys kept in
+  environment variables or the OS keychain, tests it with the smallest possible call, sets the parallel-job
+  limit and records only variable names in pipeline.config.json. With nothing to connect it switches to MANUAL
+  MODE: sorts references with scripts/organize_refs.py and hands over a prompt list and a manual pack. Use at
+  project start or when generation fails for lack of a backend. Triggers - connect a tool, set up the API, no
+  API, generate by hand. Example - 'I only have a CLI' gives a tested connection and pipeline.config.json.
 user-invocable: true
 ---
 
@@ -112,3 +105,13 @@ Tell the user in two or three lines:
 - what comes next.
 
 Then return to `ai-visual-production-director` (or `visual-story-pipeline`) for the next phase. Re-run this skill whenever the user gets a new tool or key, or a backend stops working. Generation can switch between backend and manual at any time; the manual pack and intake keep the project consistent either way.
+
+## Examples
+
+**Example 1: Connect a CLI**
+- Request: "I have an image CLI installed, set up generation for the lighthouse film"
+- What happens: Asks which backend you can connect, reads the key from an environment variable, runs one tiny test call and writes pipeline.config.json with the variable name and the job limit. No key is ever written to a file.
+
+**Example 2: No backend at all**
+- Request: "I have no API, I will generate by hand"
+- What happens: Switches to MANUAL MODE, sorts your references with scripts/organize_refs.py into a clean folder structure and hands over the prompt list and a manual pack with one folder per frame.

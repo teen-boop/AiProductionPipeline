@@ -1,6 +1,12 @@
 ---
 name: visual-story-7-platform-qc
-description: STEP 7 of 8 in the sequential visual-story pipeline. Platform operation and quality control. Covers platform-specific mechanics for Lovart and Krea (auth, free/paid mode, concurrency limits, timeout/poll behavior, aspect-ratio handling, real-face-upload restriction on video), the budget/mode confirmation rule, and the QC + identity-fix pass before delivery. Run AFTER visual-story-6-production, and reference its platform notes throughout generation. Runs alongside generation; the pipeline's final deliverable is the storyboard (step 8).
+description: >-
+  Step 7 of 8 of the visual-story pipeline: platform mechanics for Lovart and Krea (auth, free or paid mode,
+  limits, polling, aspect ratio), the budget and mode confirmation before the first generation, and QC of
+  every delivered image. Use before the first generation on any platform and while generating, and before
+  delivery. Triggers - which platform mode, free or paid, budget check, QC delivered images, identity fix,
+  platform limits. Example - "Start generating on the free mode" gives a confirmation of model, mode and cost,
+  then a visual check of every delivered image.
 ---
 
 # Visual story — Step 5: Platform operation + QC
@@ -67,3 +73,15 @@ identity-fix techniques (minor patch-in-place vs. full clean-slate regeneration)
 Scenes generated, QC'd, delivered. The pipeline is complete — loop back to `visual-story-4-references`
 for any new character/location/prop a later scene introduces, or `visual-story-2-script` for a new
 episode.
+
+## Examples
+
+**Example 1: Before the first generation**
+- Request: "Start generating the scene stills."
+- What happens: The skill asks in one pass which model, free or paid mode, and the cost where the platform exposes it, without assuming a default.
+  It reads references/platforms.md for limits and polling before the first submission.
+
+**Example 2: QC a delivery**
+- Request: "The batch is back. Is it good?"
+- What happens: The skill opens and inspects every delivered image for identity drift, defects and missing props.
+  Bad ones go through the identity fix pass, and only checked images are delivered.

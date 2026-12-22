@@ -1,6 +1,14 @@
 ---
 name: ad-copy-director
-description: Entry point for ad and commercial texts. Takes a topic, a brand or a few keywords, looks them up in the ad research library (one Ad Glossary per brand), and writes texts built only from researched words - hooks, on-screen ad lines, headlines, captions, button labels, title cards and short video scripts. Routes to ad-research-glossary when the library has no research for the brand or the keyword. Use when asked to write ads, hooks, ad copy, captions, slogans, taglines, title text or a commercial script for a brand or topic, to "generate texts for this keyword", or when it is unclear which ad skill to start with. Triggers - write ads for, hooks for, ad copy, ad texts, keyword to ads, caption for the ad, commercial script, what do we say about X.
+description: >-
+  Entry point for ad and commercial texts. Looks a topic, brand or keywords up in the ad research library (one
+  Ad Glossary per brand) and writes texts built only from researched words: hooks, on-screen ad lines,
+  headlines, captions, button labels, title cards and short script lines, each with a trace line. Sends you to
+  ad-research-glossary when the library has nothing for the brand. Use when asked to write ads, hooks, captions
+  or taglines for a brand, or when it is unclear which ad skill to start with. Triggers - write ads for, hooks
+  for, ad copy, ad texts, keyword to ads, caption for the ad, slogan, title text, what do we say about X.
+  Example - "5 hooks for a bike repair shop, audience: commuters" gives texts/AD_TEXTS_commuter-hooks.md,
+  grouped by audience category, each line traced to glossary rows.
 ---
 
 # Ad Copy Director
@@ -154,3 +162,13 @@ Write `texts/AD_TEXTS_<topic>.md` in the brand's library folder, or in the proje
 - Every text names its one category, and respects that category's caution.
 - The batch is small and grouped by audience category.
 - You told the user which keywords had no research behind them.
+
+## Examples
+
+**Example 1: Hooks for a bike repair shop**
+- Request: "Write 5 hooks for a bike repair shop that fixes commuter bikes the same day."
+- What happens: Runs scripts/lookup.py --list, then lookup.py -b bike-repair-shop with the keywords. Picks pain rows and phrases for the commuter category and checks section 8 (do not say). Writes texts/AD_TEXTS_commuter-hooks.md with each hook followed by its trace line.
+
+**Example 2: No research yet**
+- Request: "Give me captions for a ceramic coffee grinder, no research exists."
+- What happens: The lookup finds no brand folder, so the skill says so and routes to ad-research-glossary first. After AD_GLOSSARY.md exists it returns and writes the captions with trace lines, and lists keywords that had no research.

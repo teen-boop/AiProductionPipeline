@@ -1,6 +1,14 @@
 ---
 name: ad-research-glossary
-description: Research a company, product or topic for ads and commercials and hand the script stage one file, the Ad Glossary - the audience's own words, the product's terms in plain language, an audience breakdown into targetable categories, a pain-to-problem-to-answer map, keywords, a proof bank, a do-not-say list and ready ad-line formats. Use at the start of any ad, commercial or promo, when asked to research a brand or website for ads, to find pains, problems, terms, keywords or hooks, to "use the right words" for an audience, or before writing any ad script. Triggers - ad research, ad glossary, research this site for ads, pains and keywords, terms and concepts, what words does the audience use, prepare the script stage.
+description: >-
+  Researches a company, product or topic for ads and commercials and writes one hand-off file, AD_GLOSSARY.md:
+  the audience's own words, the product's terms in plain language, audience categories, a
+  pain-to-problem-to-answer map, keywords, a proof bank with source status, a do-not-say list and ready ad-line
+  formats. Use at the start of any ad, commercial or promo, when asked to research a brand or website for ads,
+  find pains and keywords, or use the right words for an audience, and before any ad script. Triggers - ad
+  research, ad glossary, research this site for ads, pains and keywords, terms and concepts, what words does the
+  audience use. Example - "Research a mobile plumbing service for ads" gives AD_GLOSSARY.md with 4 audience
+  categories, a pain map, proof rows marked Site or Archive, and the top five angles.
 ---
 
 # Ad Research Glossary
@@ -149,3 +157,13 @@ If the script needs a word, number or feature that is not in the glossary, the g
 - The do-not-say list covers add-ons sold as included and features that do not exist.
 - The "what is thin" note is honest: missing case studies, unsourced quotes, untested targeting.
 - You read back to the user what was reused from disk and what was newly researched.
+
+## Examples
+
+**Example 1: Glossary for a plumbing service**
+- Request: "Research a mobile plumbing service for ads, lean depth."
+- What happens: Checks the brand's own folder first, then reads the home, pricing and one service page. Builds the product words, audience categories, pain map, keywords and proof bank. Writes AD_GLOSSARY.md with ten fixed sections and reads back what was reused and what was new.
+
+**Example 2: Deeper pass for a campaign**
+- Request: "Standard depth please, I want real customer phrases for a bakery subscription."
+- What happens: Adds 10 to 20 audience sources with links (forums, reviews) to the lean pass. Each phrase gets a status (Site, Linked, Archive, Self-reported), and section 10 lists the top five angles and what is still thin.

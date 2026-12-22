@@ -1,12 +1,14 @@
 ---
 name: davinci-series-assembly
 description: >-
-  Assembles a SERIES of finished clips (presentation parts, block reels, episode segments — e.g. Series_part1 … Series_partN) into a DaVinci
-  Resolve timeline in the right order, through the DaVinci Resolve MCP: probes and validates the clips (fps, size, duration, audio),
-  imports them into a dated Media Pool folder, creates a NEW timeline (never overwrites or deletes an existing one), places the clips
-  back to back, adds a named marker at every part, verifies the result (item count, gaps/overlaps, total length) and saves the project.
-  Also writes a concatenated preview master with ffmpeg. Use when the user says "put it on the timeline", "edit it together", "assemble in
-  DaVinci", "lay the parts out", or after a multi-part presentation is rendered.
+  Assembles a series of finished clips (presentation parts, block reels, episode segments) into a DaVinci
+  Resolve timeline in the right order through the Resolve MCP. It probes and validates the clips (fps, size,
+  duration, audio) with scripts/series_manifest.py, imports them into a dated Media Pool folder, creates a new
+  timeline (never overwrites or deletes an existing one), places the clips back to back, adds a named marker at
+  every part, verifies item count, gaps, overlaps and total length, and saves the project. It also writes a
+  concatenated preview master with ffmpeg. Use after a multi-part video is rendered. Triggers - put it on the
+  timeline, edit it together, assemble in DaVinci, lay the parts out. Example - "assemble Part 1 to Part 4 of
+  the product tour" gives a new timeline with 4 marked parts.
 user-invocable: true
 ---
 
@@ -100,3 +102,13 @@ Never touch anything else on that timeline.
 - Paths with spaces and Cyrillic are fine for Resolve. Still pass absolute paths.
 - If a part is re-rendered later, import the new file and create a new timeline version. Do not swap media under an existing timeline
   silently.
+
+## Examples
+
+**Example 1: Four-part tour**
+- Request: "Put Part 1 to Part 4 of the product tour on the timeline."
+- What happens: Runs scripts/series_manifest.py to write series.json and a preview master, and fails if fps or size are mixed. Imports the clips into a dated Media Pool folder and creates the timeline with if_exists version. Adds one marker per part, then checks gaps and overlaps are 0 and saves.
+
+**Example 2: Clips at a different frame rate**
+- Request: "Assemble these parts, one of them looks different."
+- What happens: The manifest step reports the odd frame rate and stops. The clip is re-rendered at the timeline rate first so Resolve never retimes it, then the assembly continues.

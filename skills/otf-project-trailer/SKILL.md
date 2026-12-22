@@ -1,17 +1,15 @@
 ---
 name: otf-project-trailer
 description: >-
-  Cuts a short cinematic TRAILER or TEASER for one of our own projects (a film, an episode, a series, or the AI production
-  pipeline itself) from the project's own approved frames and generated clips, never from website code or app screenshots.
-  Inventories stills and clips, ranks them by closeness to the project look (style lock, otf-presentations ranking), prefers
-  moving clips, flags rejected and unapproved takes, and gets the pick approved on a contact sheet. Picks a cinematic
-  structure (full trailer, 15 s teaser, mood piece, documentary trailer with fact cards, series trailer, making-of) with
-  timing per beat, writes style-locked generation requests for missing shots (never spends credits without a yes), cuts on a
-  measured music grid with flash and dip-to-black devices, sets titles in glyph-tested fonts, keeps the film look of the
-  style lock, renders each language as its own 24 fps file, verifies the encoded render, and writes share copy per language.
-  Use when the user says "make a trailer", "trailer from our frames", "teaser for the episode", "announce the series",
-  "season trailer", "cut a teaser", "15-second teaser", "trailer for the film", "promo cut from our shots", "trailer for
-  the pipeline", or wants to show a finished project to filmmakers.
+  Cuts a short cinematic trailer or teaser for one of your own projects (film, episode, series, or the
+  pipeline itself) from its own approved frames and clips, never from website code. Inventories and ranks the
+  material, gets the pick approved on a contact sheet, writes TRAILER_PLAN.md with timing per beat, requests
+  missing shots only after a yes, cuts to a measured music grid, renders each language as its own 24 fps file
+  and verifies the encoded render. Use when you want to show a finished project to filmmakers or announce a
+  series. Triggers - make a trailer, trailer from our frames, teaser for the episode, 15-second teaser, season
+  trailer, announce the series. Example - "15 second teaser for episode 3 of a lighthouse mystery" gives a
+  ranked contact sheet, a beat plan, a cut list on the music grid and a verified 24 fps 16:9 render with share
+  copy.
 user-invocable: true
 ---
 
@@ -163,3 +161,13 @@ optional `nle-timeline-assembly` hand-off. Report paths, beats with timestamps, 
 `music-beat-grid`, `video-color-grade`, `keyframe-chain-builder`, `generation-backend-setup`, `manual-image-pack`,
 `period-fact-check`, `render-cut-verification`, `nle-timeline-assembly`, `dialogue-audio-finish` (voice-over only).
 `retention-packaging-plan` is for creator formats; do not apply its tricks to a trailer unless the user asks.
+
+## Examples
+
+**Example 1: Teaser for one episode**
+- Request: "Make a 15 second teaser for episode 3 of our lighthouse mystery, 16:9."
+- What happens: Runs pick_material.py to inventory and rank stills and clips against the style lock, shows a contact sheet for approval, then writes TRAILER_PLAN.md with timing per beat. It builds edit/cuts.json on the music grid, renders with HyperFrames and checks the file with frame_check_sheet.py before delivery.
+
+**Example 2: Series trailer with missing shots**
+- Request: "Cut a season trailer from our approved frames. We are short on night exterior shots."
+- What happens: After the approved pick it writes GENERATION_REQUESTS.md for the missing night exteriors, style-locked, and waits for a yes per request and cost. Once the shots exist it cuts, renders each language separately and writes share copy per language.

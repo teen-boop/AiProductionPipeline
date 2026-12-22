@@ -1,30 +1,14 @@
 ---
 name: script-extractor
 description: >-
-  Parses source material — a formatted screenplay (sluglines, character
-  cues, action lines) OR any free narrative text (a short story, a novel
-  excerpt, a literary adaptation, prose fiction with dialogue) — scene by
-  scene (or scene-equivalent unit, for prose with no formal scene markers),
-  and extracts five categories of detail per unit: locations (INT/EXT,
-  day/night, inferring the time-of-day when it isn't explicitly stated),
-  characters present, props, key physical actions, and wardrobe/appearance
-  details. Every extracted detail stays explicitly tied to the specific
-  scene and circumstance it came from — never flattened into a
-  project-wide list disconnected from context — and the output doubles as
-  a cross-reference index so the same recurring character/prop/wardrobe
-  fact (established once) can be reused correctly in every later scene.
-  This is the step that turns raw source material into the input
-  `character-identity-lock-setup`, `storyboard-reference-assembly`, and
-  the prompt-writing skills need — and those downstream skills should
-  treat this skill's per-scene entries and cross-reference index as the
-  authoritative source for a shot's day/night, wardrobe, and location
-  facts, not re-derive them independently. Use whenever the user hands
-  over an actual screenplay OR any other narrative text/story (PDF or
-  plain text) and wants it broken down for production/reference planning.
-  Triggers on extract the script, extract this story, break down this
-  screenplay, break down this text, script extraction, scene breakdown
-  by category, parse this script, parse this story, script to categories,
-  extract details from this narrative.
+  Parses a screenplay or any narrative text (short story, novel excerpt, prose with dialogue) scene by scene
+  and extracts five categories per scene: locations (INT/EXT, day or night, inferred when missing), characters
+  present, props, key physical actions and wardrobe. Every detail stays tied to its scene, and a cross-
+  reference index of characters, props and locations lets later scenes reuse facts correctly. Its output is
+  the authoritative source for downstream setup and prompt skills. Use when a script or story is handed over
+  for production planning. Triggers - extract the script, break down this screenplay, extract this story,
+  scene breakdown, parse this script. Example - "break down this 3-page short story" gives per-scene entries
+  and an index.
 ---
 
 # Script Extractor
@@ -257,3 +241,13 @@ Repeat per scene, in script order. Finish with:
 ### Flagged ambiguities
 - [one line per ambiguity, naming the scenes involved]
 ```
+
+## Examples
+
+**Example 1: Screenplay breakdown**
+- Request: "Break down this 12 page screenplay about a lighthouse keeper."
+- What happens: Reads scene by scene and writes one entry per sluglined scene with location, day or night, characters, props, actions and wardrobe. A cross-reference index lists recurring characters, props and locations, plus flagged ambiguities.
+
+**Example 2: Prose without scenes**
+- Request: "Extract the details from this short story. It has no scene headings."
+- What happens: Splits the prose into scene-equivalent units, marks inferred day or night as [inferred], resolves generic cues like the old man to a real identity, and outputs the same per-scene format and index.

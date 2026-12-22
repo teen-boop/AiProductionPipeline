@@ -1,6 +1,12 @@
 ---
 name: story-bible-builder
-description: "Interview-driven skill that helps AI filmmakers, worldbuilders, and storytellers turn their story into a single dense canon document — the story's bible. Output is a ready-to-install SKILL.md the user drops into Claude as their own custom skill, so every future prompt (image, video, music, dialogue, scene) automatically knows the world, characters, voices, tone, plot, and production rules without eating into the user's 30 memory slots. Covers premise, thesis, timeline, factions, locations, characters with voice and movement locks, ensemble dynamics, plot engines, and production rules. Use whenever a user wants to build a story bible, lock in character consistency, capture their world, define character personality and voice, stop prompt drift, or turn a loose idea into an installable canon skill. Trigger on 'build a bible', 'story bible', 'lock my characters', 'character bible', 'canon doc', 'turn my story into a skill', or any close variant."
+description: >-
+  Interviews the user about their story world and assembles one dense, installable canon SKILL.md (premise,
+  timeline, factions, locations, characters with voice and movement locks, plot engines, production rules).
+  Use when someone wants a story bible, locked character consistency, a canon doc, or a loose idea turned into
+  a skill that stops prompt drift. Triggers - build a bible, story bible, lock my characters, character bible,
+  canon doc, turn my story into a skill. Example - "Build a bible for my lighthouse mystery" gives a single
+  canon SKILL.md with Mara, the keeper, her voice lock and the island rules.
 ---
 
 # Story Bible Builder
@@ -208,3 +214,15 @@ Load each reference only when its step is active.
 ## WHEN THE USER ONLY WANTS PART OF THIS
 
 Common. If they say "I just want to nail down the characters" — skip straight to Step 3. If they want to update an existing bible, ask them to paste it and work from there. The full flow is the default, not a requirement.
+
+## Examples
+
+**Example 1: Bible for a new series**
+- Request: "I have an idea about a lighthouse keeper named Mara and a ghost ship. Build me a story bible."
+- What happens: The skill runs the scope check, then the interview steps: spine (premise, thesis, timeline), factions and locations, characters with voice and movement locks, relationships, plot engines and production rules.
+  It assembles everything into one dense canon SKILL.md with a "when this skill is active" section the user installs as a custom skill.
+
+**Example 2: Lock only the characters**
+- Request: "I only need character locks for my two leads, not the whole world."
+- What happens: The skill applies its partial-use rules: it skips the world sections and runs the character step only, covering personality, voice and movement for each lead.
+  The output is a shorter canon file the user can extend later with the remaining sections.

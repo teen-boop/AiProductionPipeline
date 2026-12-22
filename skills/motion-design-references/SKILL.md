@@ -1,6 +1,14 @@
 ---
 name: motion-design-references
-description: Reference and design intake for a motion-graphics project — the step between locking a STYLE PACK and generating anything. Inspects what is actually in the project's references folder first and reports it, then has the user assign roles; sorts every reference into STYLE references (which teach the look and feed the pack) versus ASSET references (which supply a specific thing), builds the folder taxonomy and an INDEX, and defines which references get attached to which generation in Lovart. Each project has its own design, so this runs fresh per project and never inherits another project's references. Use when starting a project's visual work, when new reference screenshots arrive, when deciding what to attach to a generation, or when a generated image does not match the reference. Triggers on references folder, which references to attach, reference intake, new reference screenshot, assemble in lovart, design references, reference index, doesn't match the reference.
+description: >-
+  Reference and design intake for a motion-graphics project, the step between locking a style pack and
+  generating anything. Inspects what is actually in the references folder and reports it, has the user assign
+  roles, sorts every reference into STYLE (teaches the look) or ASSET (supplies a specific thing), builds the
+  folder taxonomy and an INDEX.md, and decides which references attach to which Lovart generation. Runs fresh
+  per project and never inherits another project's references. Use when starting visual work, when new reference
+  screenshots arrive, or when a result does not match the reference. Triggers - references folder, which
+  references to attach, reference intake, reference index. Example - 'sort my 12 screenshots' gives a style
+  versus asset split and INDEX.md.
 ---
 
 # Motion Design References
@@ -126,3 +134,13 @@ Anything unchecked → fix it now. A frame generated against an unclassified ref
 ## Hand-off
 
 References indexed and locked → `motion-remotion-build` (CODE) or `motion-video-route` (VIDEO), per shot.
+
+## Examples
+
+**Example 1: Intake new references**
+- Request: "Here are 12 screenshots for the ceramic coffee grinder explainer, sort them"
+- What happens: Lists what is actually in the folder, asks you to confirm roles, then files each into style/ or assets/ subfolders and writes INDEX.md with an ID, class and what each one feeds.
+
+**Example 2: Which to attach**
+- Request: "Which references go with the grinder close-up generation?"
+- What happens: Reads INDEX.md, picks the locked asset image of the grinder plus the matching style references, and lists them in attach order for Lovart.

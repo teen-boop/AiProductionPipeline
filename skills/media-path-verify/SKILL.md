@@ -1,14 +1,13 @@
 ---
 name: media-path-verify
 description: >-
-  Before any export, assembly, hand-off or batch that reads media from disk, checks that every referenced file is really there on
-  the REAL drive: finds missing files, external drives that remounted under a new name ("MyDrive" became "MyDrive 1"), and
-  "phantom" volume folders (a leftover /Volumes/<name> folder on the boot disk that holds a stale or partial copy while the real
-  drive is unplugged). Suggests relinks but never applies one without the user's yes, and never deletes a phantom folder that holds
-  files. Reads plain path lists, JSON (cut plans, takes_index.json, pipeline configs), FCPXML/XML/EDL and HTML compositions. Use when
-  the user says "media offline", "clips are red in the timeline", "the drive was unplugged", "files not found", before
-  nle-timeline-assembly / davinci-series-assembly / animation-handoff-folder exports, or when a project lives on an external drive.
-  Includes scripts/verify_media.py.
+  Before any export, assembly or batch that reads media from disk, checks that every referenced file is really
+  there on the real drive. Finds missing files, external drives that remounted under a new name, and phantom
+  volume folders on the boot disk that hold a stale partial copy. Suggests relinks but never applies one without
+  a yes, and never deletes a phantom folder that holds files. Reads path lists, JSON cut plans, FCPXML, XML, EDL
+  and HTML compositions with scripts/verify_media.py. Use when media is offline, clips are red in the timeline,
+  a drive was unplugged, or before an NLE export. Triggers - media offline, files not found, drive remounted,
+  relink. Example - 'check cutplan.json before export' lists 3 missing files and a relink suggestion.
 user-invocable: true
 ---
 
@@ -70,3 +69,13 @@ step that reads the media does, so run this check right before that step, not at
 - Never delete a phantom folder or any file it holds.
 - Never export or assemble while any path is missing or phantom.
 - Never substitute a similarly named file for a missing one.
+
+## Examples
+
+**Example 1: Pre-export check**
+- Request: "Check cutplan.json and takes_index.json before I export"
+- What happens: Runs scripts/verify_media.py on both files, reports every path as OK or missing, writes edit/media_check.json, and stops before export if anything is missing.
+
+**Example 2: Drive remounted**
+- Request: "The drive is now called Archive 1 and everything is offline"
+- What happens: Detects the renamed volume, proposes a rewrite from the old name to Archive 1 into cutplan.relinked.json, and applies it only after your yes. It also warns if a phantom folder holds files.

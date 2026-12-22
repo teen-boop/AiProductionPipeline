@@ -1,14 +1,14 @@
 ---
 name: generation-log
 description: >-
-  Keeps ONE append-only log of every generated file (image, video, audio, 3D) in 03_GENERATED/GENERATION_LOG.jsonl: id
-  (G0007), file, content hash, size/duration, tool, model, full prompt, references used (resolved to library ids like R020),
-  params (duration, seed, aspect, resolution), cost and unit, shot code, job id, parent take, status (candidate / approved /
-  rejected). Files are matched by content, so a take renamed or copied into the edit bins still finds its prompt. Commands:
-  add, find, status, recipe (everything needed to regenerate a take or a shot), report (takes, approval rate and spend by
-  model / tool / day / shot) and missing (files with no record, to backfill). Use right after EVERY generation that is
-  downloaded, when the user asks "what prompt made this", "repeat this take", "how much did we spend", "which model worked
-  best", before the edit, and when cleaning up. Includes scripts/genlog.py.
+  Keeps one append-only log of every generated file (image, video, audio, 3D) in
+  03_GENERATED/GENERATION_LOG.jsonl: id, file, content hash, tool, model, full prompt, references, params, cost,
+  shot code, parent take and status. Files are matched by content, so a renamed copy still finds its prompt.
+  Commands: add, find, status, recipe, report and missing, all in scripts/genlog.py. Use right after every
+  downloaded generation, when asked what prompt made a file, to repeat a take, to see spend by model, or when
+  cleaning up. Triggers - what prompt made this, repeat this take, how much did we spend, which model worked
+  best, generation log. Example - 'which prompt made this clip?' returns the record G0007 with prompt,
+  references and model.
 user-invocable: true
 ---
 
@@ -73,3 +73,13 @@ project: one line per output file, written the moment the file lands on disk.
 `project-scaffold` (creates 03_GENERATED), `reference-library-organizer` (ref ids; logged files count as INTERNAL),
 `edit-media-bins` (copies takes; find still works on the copies), `versions-and-archive` (uses status to clean up),
 `generation-queue-runner` (can call `add` after each job).
+
+## Examples
+
+**Example 1: Log and find a take**
+- Request: "Log the new bike repair clip and later tell me what prompt made a renamed copy"
+- What happens: After the download, genlog.py add stores the file with prompt, model, references and cost as G0007. Later genlog.py find matches the renamed copy by content hash and prints the record.
+
+**Example 2: Spend report**
+- Request: "How much did we spend per model this week?"
+- What happens: Runs genlog.py report --by model, which lists takes, approval rate and spend for each model, and genlog.py missing can backfill files that have no record.

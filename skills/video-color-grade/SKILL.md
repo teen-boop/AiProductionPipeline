@@ -1,15 +1,13 @@
 ---
 name: video-color-grade
 description: >-
-  Grades video and stills with deterministic local code (ffmpeg + Python numpy/scipy/Pillow), never a generative model: cinematic
-  looks (teal and orange, bleach bypass, noir, duotone, faded 70s, pastel film, tobacco), golden hour, blue hour and day-for-night,
-  black and white with one kept or swapped color, relight presets, camera log (S-Log3) to Rec.709, and a Reinhard Lab match to a
-  reference frame. Every color look is baked to a 33-point .cube LUT that also loads in DaVinci Resolve, Premiere and After Effects.
-  Frame count, timing, framing and audio are kept. Use to give a series of generated clips ONE shared look (pairs with
-  style-lock-guard), to match a clip to the approved key frame, or when the user says "color grade this", "make it teal and orange",
-  "match the colors of this frame", "day for night", "black and white but keep the red", "convert the log footage", "export a LUT for
-  Resolve", "show me a look grid", or "make a grading showreel". Includes scripts/render_looks.py, scripts/match.py,
-  scripts/inspect_frame.py and scripts/showreel.py.
+  Grades video and stills with deterministic local code (ffmpeg plus numpy), never a generative model:
+  cinematic looks, golden hour, day for night, one-color black and white, log to Rec.709 and a match to a
+  reference frame, each baked into a 33-point .cube LUT. Use to give a series of clips one shared look, match
+  a clip to an approved key frame, or when the user asks for a specific grade. Triggers - color grade this,
+  teal and orange, match the colors of this frame, day for night, black and white keep one color, make a LUT.
+  Example - "Make these 6 clips teal and orange" gives 6 graded mp4 files and one .cube LUT that also loads in
+  Resolve.
 user-invocable: true
 ---
 
@@ -156,3 +154,15 @@ Without masks, a key alone works when the object's color is not shared by skin o
 - **`-shortest` with audio slightly shorter than the video.** ffmpeg drops the last frame and the loop breaks. The scripts avoid it;
   keep it that way in custom commands.
 - **Grading alone.** Grading is taste: show grids and short previews, and iterate on what the user points at.
+
+## Examples
+
+**Example 1: One look across a series**
+- Request: "These six generated clips drift in color. Give them all a teal and orange look."
+- What happens: The skill sets up ffmpeg and a Python venv, renders a still grid with scripts/render_looks.py to check the look, then renders one mp4 per look with audio copied.
+  Each look is baked into a 33-point .cube LUT, and frame count and timing stay the same.
+
+**Example 2: Match a key frame**
+- Request: "Match the color of this clip to the approved key frame."
+- What happens: The skill measures the reference with scripts/match.py (a Reinhard transfer in Lab), writes the match file and applies it through render_looks.py.
+  It compares the graded still with the reference before rendering the full clip.

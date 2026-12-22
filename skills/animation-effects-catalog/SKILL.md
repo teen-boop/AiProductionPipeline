@@ -1,6 +1,14 @@
 ---
 name: animation-effects-catalog
-description: Interactive shot-by-shot prompt builder AND growing catalog of proven tricks that make AI video (Seedance 2.x, Higgsfield, Kling, Veo) look cinematic and impressive — organised by HERO TYPE (tiny creatures, giants vs tiny humans, real animals, surreal anatomy, painted/puppet/material characters, levitation, falling/action humans, face recast) and by EFFECT (camera, physics and contact, performance, voice and sound, light and integration, workflow modes, negative blocks). Each entry gives when to use it and a copy-ready English phrase. Use while writing or upgrading any video/animation prompt, when a shot feels flat, fake, floaty or staged, when a character type is unusual, or when the user pastes a strong prompt to "learn from" — then extract its new tricks and append them here. Triggers on boost the animation, effects for animation, tips catalog, make it impressive, learn from this prompt, how to make this shot better, cinematic tricks, video prompt tips.
+description: >-
+  Interactive shot-by-shot prompt builder and a growing catalog of proven tricks that make AI video (Seedance,
+  Higgsfield, Kling, Veo) look cinematic, organised by hero type (tiny creatures, giants, real animals,
+  levitation, falling action humans, face recast) and by effect (camera, physics, performance, sound, light,
+  workflow modes, negative blocks). Each entry gives when to use it and a copy-ready English phrase. Use when
+  writing or upgrading a video prompt, when a shot feels flat, floaty or staged, or when the user pastes a
+  strong prompt to learn from, so its new tricks are appended. Triggers - boost the animation, effects for
+  animation, tips catalog, make it impressive, learn from this prompt, cinematic tricks. Example - "make this
+  shot of a tiny knight on a table feel real" gives camera, contact and negative-block picks.
 ---
 
 # Animation effects catalog
@@ -59,3 +67,13 @@ When the user pastes a strong prompt:
 - Measured beats vague: metres, centimetres, degrees, seconds, step counts.
 - One trick per need. Two tricks doing the same job dilute each other.
 - The user's project rules (identity references, style lock, continuity sheet) always win over a catalog entry.
+
+## Examples
+
+**Example 1: Upgrade a flat shot**
+- Request: "This shot of a tiny knight walking across a kitchen table feels floaty, fix it."
+- What happens: Identifies the hero type (tiny creature) and reads that section of references/CATALOG.md. Offers 3 to 4 camera options, then 4 to 6 enhancements such as contact reactions. Writes the shot block with the chosen tricks and the matching negative block.
+
+**Example 2: Learn from a pasted prompt**
+- Request: "Here is a prompt I like, add what is new to the catalog."
+- What happens: Reads the prompt fully and checks each technique against CATALOG.md. Adds only new tricks as name, when, copy-ready phrase, with names generalised, and logs the source at the bottom of the catalog.

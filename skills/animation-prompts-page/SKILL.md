@@ -1,12 +1,14 @@
 ---
 name: animation-prompts-page
 description: >-
-  Shows the animator's prompts as ONE browsable page instead of a wall of text: every frame of the animation hand-off folder in story
-  order with its picture, duration and full prompt, a "copy prompt" button, the end frame of each first/last-frame (Kling) pair, block
-  filters, search, "only pairs", and a per-frame "done" tick that is remembered in the browser. Rebuilt automatically whenever the
-  hand-off folder is synced, and OPENED for the user every time they ask to see the prompts. Use when the user asks to "show the
-  animation prompts", "all prompts", "what's left to animate", wants to work through the animation list, or right after the
-  animation-handoff-folder sync.
+  Shows the animator's prompts as one browsable HTML page instead of a wall of text: every frame of the
+  animation hand-off folder in story order with its picture, duration and full prompt, a copy button, the end
+  frame of each first and last frame pair, block filters, search, an only-pairs view and a per-frame done tick
+  remembered in the browser. Built with scripts/prompts_page.py, rebuilt after every hand-off sync and opened
+  for the user whenever they ask to see the prompts. Use when the user asks to show the animation prompts, wants
+  all prompts, what is left to animate, or right after the animation-handoff-folder sync. Triggers - show the
+  animation prompts, all prompts, what's left to animate, prompts page. Example - "show me the prompts" opens
+  ANIMATION_PROMPTS.html next to the folder.
 user-invocable: true
 ---
 
@@ -67,3 +69,13 @@ Do not paste the prompts into the chat. Do not tell the user to open the .txt fi
 - **Story order must equal name order.** Frame numbers with letter suffixes must sort the way the story runs. "0440aa" sorts between
   "0440a" and "0440b", not after "0440z". Extend a suffix run with `za, zb, …` (then `zza…`), never `aa`. If the user can't find frames,
   check this first.
+
+## Examples
+
+**Example 1: Show the prompts**
+- Request: "Show me all the animation prompts."
+- What happens: Runs scripts/prompts_page.py on the ANIMATION hand-off folder. Writes the HTML page next to the folder (never inside it), opens it in the browser and gives the link. It reports the frame count and any missing pictures.
+
+**Example 2: What is left to animate**
+- Request: "What is left to animate?"
+- What happens: Rebuilds the page so it matches the folder, then opens it. The done ticks stored in the browser show which frames are finished, and the only-pairs filter shows keyframe chains.

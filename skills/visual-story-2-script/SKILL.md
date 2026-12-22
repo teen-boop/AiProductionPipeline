@@ -1,6 +1,12 @@
 ---
 name: visual-story-2-script
-description: STEP 2 of 8 in the sequential visual-story pipeline. Turns a story idea (or an existing draft) into a finished, structured script using industry-standard structures (Save the Cat / Hero's Journey / Three-Act / Sequence Approach). Includes ready-to-use screenwriting prompt templates. Run AFTER visual-story-1-setup (project setup). Next step: visual-story-3-cast-world.
+description: >-
+  Step 2 of 8 of the visual-story pipeline: turns a story idea or an existing draft into a finished structured
+  script (Save the Cat, Hero's Journey, Three-Act or Sequence Approach) broken into numbered scenes. Use after
+  project setup, when the user has an idea or a draft and needs the script the later steps generate against.
+  Triggers - write the script, story structure, save the cat, hero's journey, three act, number the scenes.
+  Example - "My idea: a baker finds a map in a loaf" gives a questionnaire, outline, synopsis and a final
+  script split into numbered scenes.
 ---
 
 # Visual story — Step 2: Script
@@ -46,3 +52,15 @@ key off of — `Scene_01_v1/`, the reference-extraction pass, etc.
 
 Finished script exists, segmented into numbered scenes. **Next: `visual-story-3-cast-world` — build
 the character/location/prop reference sheets before generating any actual scene.**
+
+## Examples
+
+**Example 1: Idea to script**
+- Request: "My idea: a baker finds a treasure map baked inside a loaf. Write the script as a Three-Act story."
+- What happens: The skill runs the questionnaire, outline, synopsis and final story flow in the strict order from references/script-structures.md, using the Three-Act beats.
+  It finishes by breaking the script into numbered scenes for step 3.
+
+**Example 2: Existing draft**
+- Request: "I already have a 5 page script."
+- What happens: The skill skips the questionnaire and reads the whole script first.
+  It then segments it into numbered scenes so cast and world can be extracted accurately in the next step.

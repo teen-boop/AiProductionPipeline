@@ -1,6 +1,14 @@
 ---
 name: code-motion-catalog
-description: Catalog and kit for impressive 3D motion graphics built in code with three.js (no generator credits, the exact product every frame, film look from accumulation rendering, synthesized sound). Holds style cards with what makes each style work and its pitfalls, ready sample styles (Studio Product hero film, Split-Flap Board, Layer Stack explainer, Pass Explode, Lens Portal transition, Glass UI Explainer) and interactive realtime styles (3D day/night toggles: Pixel Diorama, Ferro Slider, Pixel Tile, Bubble Bay; shop interactions: Lookbook Loupe, Swap Rail, Virtual Store, Rope Rail), the STAGE and SOUND kits, a player, a headless-Chrome renderer (storyboard stills and MP4 with sound) and a score template for longer edits. Use when the user wants a product hero shot or lock-up, a numbers or ranking board, a layered "how it works" explainer, a shot opened into its render passes, a transition from footage into the product's lens, a software walkthrough in 3D, interactive 3D buttons, toggles or shop pages, a 3D chapter inside a presentation or an ad, when the user pastes a three.js style reference to learn from, or when animation-project-manager asks for a code animation. Triggers - 3D product animation, three.js motion graphic, studio product shot, split-flap board, layer stack, render passes, lens portal, glass UI, explainer in 3D, add this animation style to the catalog.
+description: >-
+  Catalog and kit for impressive 3D motion graphics built in code with three.js: no generator credits, the exact
+  product in every frame, a film look from accumulation rendering, synthesized sound. It holds style cards and
+  sample styles (Studio Product hero, Split-Flap Board, Layer Stack explainer, Pass Explode, Lens Portal, Glass
+  UI Explainer), interactive realtime styles (day and night toggles, shop interactions), STAGE and SOUND kits, a
+  player and a headless-Chrome renderer (render.mjs) for storyboard stills and MP4 with sound. Use for a product
+  hero shot, ranking board, how-it-works explainer, 3D toggle or shop page, or a 3D chapter in an edit. Triggers
+  - 3D product animation, three.js motion graphic, split-flap board, layer stack, lens portal. Example -
+  "ranking board of 5 coffee grinders" gives stills, then an MP4.
 ---
 
 # Code motion catalog
@@ -50,3 +58,13 @@ tricks, camera, pitfalls, good for), and keep the kits unchanged unless the new 
 - `update(t)` sets the whole frame for t: no `Math.random`, `Date` or timers; use `K.rng(seed)`.
 - Everything is built in code: no downloaded models, images or HDRIs.
 - No made-up claims on screen. Big, readable words; the first frame is already worth looking at; the last second holds.
+
+## Examples
+
+**Example 1: Ranking board**
+- Request: "A numbers board ranking 5 coffee grinders, hero row in amber."
+- What happens: Picks the Split-Flap Board style, fills the content block with rows and a source for each number. Runs node render.mjs stills for 3 to 6 storyboard stills and waits for your OK, then render.mjs video for the MP4 at about -15 LUFS.
+
+**Example 2: Hero lock-up**
+- Request: "A studio hero shot of our ceramic grinder, end card style."
+- What happens: Uses Studio Product from the catalog with finishes taken from the product reference. Renders stills, checks legibility on a phone and cuts it in following the catalog's longer-edit notes.

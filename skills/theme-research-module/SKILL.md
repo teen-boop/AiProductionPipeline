@@ -1,6 +1,13 @@
 ---
 name: theme-research-module
-description: Swappable THEME module for a montage-format series (e.g. a fixed format such as "an ordinary moment with one twist", cut to the beat). Researches a new theme/era before any story or image work - theme brief, reality bank (places, rituals, types, props), twist bank, annotated reference board (real archive photos + camera-of-the-era look + film stills + wardrobe/props + local surreal tradition), anachronism check - and gates on user approval. Use whenever the user picks a new theme/era/world for an existing series format, says "new theme", "research the theme", "collect references for <era>" for a themed series, or when the theme changes mid-series.
+description: >-
+  Builds one swappable theme folder for a series with a fixed format: THEME_BRIEF.md, REALITY_BANK.md,
+  TWIST_BANK.md, REFERENCE_BOARD.md with a draft style lock, FACT_CHECK.md and a refs folder, so the rest of
+  the pipeline runs unchanged. Use when starting a new era or setting for an existing series format,
+  researching what is ordinary for a period, or planning one-impossible-thing twists. Triggers - new theme,
+  theme module, era research, reality bank, twist bank, reference board, anachronism check. Example - "Theme:
+  a 1960s harbor town" gives a theme folder with the era window, ordinary places and props, and one impossible
+  twist per anchor.
 ---
 
 # Theme Research Module
@@ -46,3 +53,15 @@ Chat with the user in their language; prompt text and STYLE LOCK stay in English
 
 ## Next in the chain
 story-trainer / visual-story-2-script (stories from ticked twists) -> reference-style-builder + style-lock-guard -> character-identity-lock-setup (if recurring people/brand) -> seedance-prompt-writer / cinema-director-v3 (one-take clips) -> music-beat-grid -> nle-timeline-assembly -> video-color-grade. Test batch before full production; stop after reference images and wait for approval before any video.
+
+## Examples
+
+**Example 1: New era theme**
+- Request: "Make a theme module for a harbor town in the 1960s."
+- What happens: The skill first pins the era window with the user, then builds REALITY_BANK.md (places, rituals, types, props) for the user to tick.
+  It writes TWIST_BANK.md with exactly one impossible element per anchor, hunts references, and creates THEME_BRIEF.md, REFERENCE_BOARD.md and FACT_CHECK.md under themes/harbor-town/.
+
+**Example 2: Check for anachronisms**
+- Request: "Check the harbor theme for anything that does not fit the period."
+- What happens: The skill runs the anachronism pass over the banks and board, comparing each prop, wardrobe item and camera type against the era window.
+  It records findings in FACT_CHECK.md and replaces the offenders with period items.

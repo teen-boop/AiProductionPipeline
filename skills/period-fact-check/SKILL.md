@@ -1,11 +1,13 @@
 ---
 name: period-fact-check
 description: >-
-  Verifies the historical facts of a shot BEFORE its prompt is written — dates, time of day, liveries and paint schemes, construction
-  stage, who was where, what machines and uniforms looked like — from a real source (encyclopedia article, museum page), records the facts
-  in the plan, and turns each one into an explicit prompt line. Also answers the user's "why does X look like this?" with sourced facts.
-  Use when a shot depicts a real historical event, vehicle, building, place or person; when the user sends a source link (e.g. Wikipedia); or
-  when QC finds an anachronism.
+  Verifies the historical facts of a shot before its prompt is written: dates, time of day, liveries,
+  construction stage, who was present, uniforms and machines, checked against a real source such as an
+  encyclopedia or museum page. Records the facts in the plan and turns each one into an explicit ACCURACY
+  prompt line. Also answers "why does X look like this?" with sourced facts. Use when a shot depicts a real
+  historical event, vehicle, building, place or person, when the user sends a source link, or when QC finds an
+  anachronism. Triggers - fact check, is this accurate, anachronism, period accurate, historical shot, why
+  does it look like this. Example - "a steam ferry at dawn in 1912" gives sourced facts and ACCURACY lines.
 user-invocable: true
 ---
 
@@ -69,3 +71,13 @@ Let the user choose before you regenerate.
 
 - Never invent a precise number, name or quote without a source. Say "about" or leave it out.
 - Never let a recognisability wish silently override a verified fact. Make it a visible, user-approved choice.
+
+## Examples
+
+**Example 1: Verify a vehicle shot**
+- Request: "Check the facts for a shot of a steam ferry leaving harbor at dawn in 1912 before we prompt it. Here is the museum page."
+- What happens: Lists the checkable claims (when, where, what state, who, equipment), checks them against the page, and writes the verified facts with sources at the top of the plan. Each fact becomes an ACCURACY line, including the negative the model gets wrong by default, such as no funnel stripes.
+
+**Example 2: Why does it look like this**
+- Request: "Why is the ferry painted two colors in this frame? It looks odd."
+- What happens: Answers in 3 to 5 sentences with the sourced fact: what the scheme was and when it applied. Then offers the accurate version and the more recognizable usual look with the accuracy trade-off, and waits for the user to choose before regenerating.

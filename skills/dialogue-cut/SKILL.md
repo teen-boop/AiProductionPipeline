@@ -1,15 +1,14 @@
 ---
 name: dialogue-cut
 description: >-
-  Builds a dialogue or voice-over cut from several takes against the script. Each take is transcribed by DaVinci Resolve
-  (subtitles from audio, phrase cues), and every script line is matched to every reading of it (normalised text, any language). Each reading
-  gets a score for completeness, extra words, fillers, a following redo cue ("scratch that", "take two", or the Russian equivalents) and word
-  confidence. The best one is picked, frame-snapped and written as a CANDIDATE cut (dialogue_cut.candidate.json)
-  with runner-ups and flags (LOOSE, MISSING, FILLERS), plus subtitles on the record timeline. A human listens and
-  approves before it becomes dialogue_cut.json. Use when the user records a voice-over or narration in several
-  takes, says "pick the best takes", "cut the VO to the script", "remove the flubs", "assemble the narration", or
-  when generated clips with speech (Seedance, Kling, Veo) must be trimmed so that no word is cut. Hands the edges
-  to dialogue-audio-finish.
+  Builds a dialogue or voice-over cut from several takes against the script. Each take is transcribed by DaVinci
+  Resolve (subtitles from audio) and every script line is matched to every reading of it. Each reading is scored
+  for completeness, extra words, fillers, a following redo cue ("scratch that", "take two") and word confidence,
+  and the best one is picked, frame-snapped and written by scripts/take_select.py as dialogue_cut.candidate.json
+  with runner-ups and flags (LOOSE, MISSING, FILLERS), plus subtitles. A human listens and approves before it
+  becomes dialogue_cut.json. Use for a voice-over in several takes or generated clips with speech. Triggers -
+  pick the best takes, cut the VO to the script, remove the flubs, assemble the narration. Example - "3 takes of
+  a 12-line narration" gives a candidate cut with flags. Hands edges to dialogue-audio-finish.
 user-invocable: true
 ---
 
@@ -137,3 +136,13 @@ The same tools apply when the "takes" are generated clips:
 - Never mark a cut approved, clean or perfect without a listening pass by the user.
 - Never fill a missing line from a partial reading without saying so.
 - Never use the script text as the subtitle or caption source for the final video; transcribe the export.
+
+## Examples
+
+**Example 1: Narration in three takes**
+- Request: "Pick the best takes for my 12-line narration, I recorded it three times."
+- What happens: Transcribes each take in Resolve and saves the cues. Runs scripts/take_select.py with the script and takes, which scores every reading and writes dialogue_cut.candidate.json with runner-ups and flags. You listen and approve before it becomes dialogue_cut.json.
+
+**Example 2: A line that is missing**
+- Request: "Line 7 is flagged MISSING, what now?"
+- What happens: The skill checks for a name the transcriber misspelled and re-runs with --alias. If the line is truly absent in every take, it asks for a pickup recording and leaves the line out of the candidate.

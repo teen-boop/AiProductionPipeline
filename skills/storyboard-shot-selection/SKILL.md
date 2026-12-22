@@ -1,6 +1,13 @@
 ---
 name: storyboard-shot-selection
-description: Determines, for every beat in a script, WHY a specific shot size/type (establishing, wide, full, cowboy, medium, medium close-up, close-up, extreme close-up, group shot, over-the-shoulder, POV, dutch angle) is the correct cinematographic choice for that beat, and writes that reason directly into the storyboard shot description. Prevents two adjacent shots in a sequence from sharing the same underlying purpose or framing without narrative justification. Use when building a storyboard/raskadrovka shot list, choosing which plan/shot type fits a beat, or reviewing a shot list for redundant back-to-back framings. Triggers on shot size, plan type, which shot to use, storyboard shot list, why this shot, redundant shots back to back, raskadrovka.
+description: >-
+  Derives the shot size and angle of every storyboard beat from the narrative job it must do (establishing,
+  wide, medium, close-up, insert, reaction, over the shoulder, dutch), so adjacent panels never repeat a job
+  and no shot is picked for variety alone. Use when drafting a text shot list, choosing shot types, or
+  reviewing a sequence where panels feel repetitive or the wrong size is used. Triggers - which shot type,
+  shot size, establishing shot, close-up or wide, shot list review, user-dictated shot list. Example - "Plan
+  shots for the farewell scene" gives a table of beat, job, shot type and reason, with the reaction beat moved
+  to a close-up.
 ---
 
 # Storyboard Shot Selection (Shot-Size Rationale)
@@ -93,3 +100,15 @@ Each shot in the finalized list carries its shot type AND its one-line reason, e
 ```
 
 If two adjacent entries would read the same with the reason stripped out, that is the signal to revise before any image gets generated.
+
+## Examples
+
+**Example 1: Plan a scene**
+- Request: "Plan the shots for a scene where a father says goodbye to his daughter at a train station."
+- What happens: The skill lists the beats, assigns each one a narrative job and picks the shot type that serves it: an establishing shot for the station, a wide for the two of them in space, close-ups for the goodbye and the reaction.
+  It outputs a table of beat, job, shot type and reason.
+
+**Example 2: Respect a dictated list**
+- Request: "Use exactly my shots: 1 wide, 2 medium, 3 close-up, 4 close-up, 5 insert of the ticket."
+- What happens: The skill follows its user-dictated rules: the list is authoritative and is not reshuffled.
+  It only adds the reason for each shot and flags if two adjacent shots do the same job.

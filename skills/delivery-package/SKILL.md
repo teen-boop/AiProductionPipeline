@@ -1,15 +1,14 @@
 ---
 name: delivery-package
 description: >-
-  Builds a ready-to-send package for a client or a platform (client, youtube, youtube_shorts, tiktok, instagram_reels,
-  instagram_feed, linkedin, x) from finished videos: checks every file against the target's rules (aspect, duration, size,
-  codec, audio, pixel format, fps, resolution, optional loudness in LUFS), blocks anything that fails and any file that is an
-  EXTERNAL or PERSONAL reference, names files by the target's rule (client: <Client>_<Title>_<aspect>_<LANG>_v01;
-  platforms: <Title>_<platform>_<aspect>_<LANG>), adds matching .srt/.vtt captions and a thumbnail per video, writes
-  DELIVERY_NOTE.md and CHECKSUMS.sha256, optionally a zip, into 06_DELIVERY/<YYYY-MM-DD>_<target>[_<client>]/. Never uploads,
-  never overwrites an earlier delivery. Use when the user says "prepare the delivery", "package for the client", "export for
-  Instagram / TikTok / YouTube", "send the finals", "zip it with checksums", or before any upload or post. Includes
-  scripts/deliver.py.
+  Builds a ready-to-send package for a client or a platform (client, youtube, youtube_shorts, tiktok,
+  instagram_reels, instagram_feed, linkedin, x) from finished videos. It checks every file against the target's
+  rules (aspect, duration, size, codec, audio, fps, resolution, optional loudness), blocks failures and any
+  reference file, names files by the target's rule, adds matching captions and a thumbnail, and writes
+  DELIVERY_NOTE.md and CHECKSUMS.sha256 into 06_DELIVERY/<date>_<target>/. It never uploads and never overwrites
+  an earlier delivery. Use when asked to prepare the delivery, package for the client, export for a platform or
+  send the finals. Triggers - prepare the delivery, package for the client, export for Instagram, zip it with
+  checksums. Example - "package the teaser for Reels" gives a checked folder with a note and checksums.
 user-invocable: true
 ---
 
@@ -75,3 +74,13 @@ image that was never ours.
 
 `final-outputs-organizer` (source of finals), `reference-library-organizer` (leak check data), `versions-and-archive`,
 `render-cut-verification`, `marketing-manager` (posting, only with approval).
+
+## Examples
+
+**Example 1: Package for Reels**
+- Request: "Package the teaser for Instagram Reels."
+- What happens: Runs scripts/deliver.py --target instagram_reels --from-final as a dry run. It shows OK, WARN or FAIL per file with measured specs. After your yes, it re-runs with --apply, writing the named video, caption, thumbnail, DELIVERY_NOTE.md and CHECKSUMS.sha256.
+
+**Example 2: Client delivery with zip**
+- Request: "Send the main film to the client, version 2, as one zip."
+- What happens: Dry-runs with --target client --version 2, applies after your yes with --zip and reports the folder, file sizes and the shasum command the client can run. It does not upload anything.

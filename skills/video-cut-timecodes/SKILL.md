@@ -1,13 +1,12 @@
 ---
 name: video-cut-timecodes
 description: >-
-  Frame-accurate breakdown of a source video into TIMECODE BLOCKS — one block per shot, a new block at every cut — plus the timing of
-  the ACTIONS inside long takes, for video-to-video edit prompts (Seedance 2.5 Edit, Higgsfield, Kling, Runway). Detects hard cuts,
-  SOFT cuts (between dark or similar shots, which a plain scene threshold misses) and black frames, snaps every time to the frame grid,
-  takes the duration from the video stream (not the container), and draws a frame sheet per block plus a beat sheet (a frame every
-  0.5 s) for every take longer than 4 s. When a block is wrong the user chooses: re-detect AUTOMATICALLY or enter cut times MANUALLY
-  (seconds or SS.FF). Use before writing any prompt based on another video, when the user gives a source clip for an edit/recast, when
-  the user says the timecodes are wrong, or when generated cuts land at the wrong time.
+  Breaks a source video into frame-accurate TIMECODE BLOCKS (one per shot) plus action timing inside long
+  takes with scripts/cut_timecodes.py, detecting hard cuts, soft cuts and black frames and drawing a frame
+  sheet per block. Use before writing any prompt based on another video, when a source clip is given for an
+  edit or recast, or when the user says the timecodes are wrong. Triggers - timecodes, detect cuts, shot
+  blocks, source video breakdown, timecodes are wrong, enter cuts manually. Example - "Break down this 16
+  second clip" gives 9 timecode blocks with frame sheets and a beat sheet for each take over 4 seconds.
 user-invocable: true
 ---
 
@@ -113,3 +112,15 @@ python3 scripts/cut_timecodes.py check …/segments.json
   from this script's table or beat sheets.
 - Re-run the detection when the user re-uploads or re-trims the source.
 - The tool is free and local (ffmpeg + Pillow). It never uploads the video anywhere.
+
+## Examples
+
+**Example 1: Break down a source clip**
+- Request: "Here is a 16 second reference clip. Give me timecode blocks for the edit prompt."
+- What happens: The skill runs cut_timecodes.py auto on the video, catching hard cuts, soft cuts between dark shots and black frames, and snaps times to the frame grid.
+  It looks at the frame sheet for each block, asks the user to confirm and validates with the check command before handing over to the prompt.
+
+**Example 2: Timecodes look wrong**
+- Request: "Block 3 should start at 4.20 seconds, not 4.75."
+- What happens: The skill offers two routes: re-detect automatically or enter cut times manually in seconds or SS.FF.
+  It rebuilds the blocks with the manual cut, redraws the frame sheets and re-validates.

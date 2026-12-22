@@ -1,6 +1,13 @@
 ---
 name: loveart-project-director
-description: The entry-point orchestrator for a Love Art video-animation project. Reads what phase of work the user is asking for (project setup, reference locking, storyboarding, full-panel generation, video-prompt writing) and routes to the correct companion skill(s) in the correct order, instead of leaving skill sequencing to memory. Use whenever starting or resuming work on a Love Art story/animation project, or when it's unclear which skill/stage applies to the current request. Triggers on new project setup, what's next for this project, build the storyboard, generate the panels, which skill do I need, project pipeline, raskadrovka workflow.
+description: >-
+  The entry-point orchestrator for a Love Art video-animation project. It reads which phase the user is asking
+  for (project setup, reference locking, storyboarding, full-panel generation, video prompts) and routes to the
+  right companion skills in the right order instead of leaving sequencing to memory. Use whenever starting or
+  resuming a Love Art story or animation project, or when it is unclear which skill applies. Triggers - new
+  project setup, what is next for this project, build the storyboard, generate the panels, which skill do I
+  need, project pipeline. Example - 'resume the lighthouse story, what is next?' gives the current phase and the
+  next skill to run.
 ---
 
 # Love Art Project Director
@@ -67,3 +74,13 @@ characters, not already a shot list)
 ## What this skill is not
 
 It doesn't contain generation rules, taxonomy, or continuity logic itself — all of that stays in the specialist skills so each one can be corrected independently. This skill only owns the map of which one applies when.
+
+## Examples
+
+**Example 1: Start a project**
+- Request: "New Love Art story about a lighthouse keeper, where do I begin?"
+- What happens: Reads the brief and references folder, names the phase (setup), then routes in order: setup, reference locking, storyboard, panel generation, video prompts, naming the companion skill for each.
+
+**Example 2: Resume work**
+- Request: "I have the locked references, what is next?"
+- What happens: Detects that references are locked and routes to the storyboard step, listing which skill handles it and what it needs as input.

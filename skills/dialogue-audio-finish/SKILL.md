@@ -1,15 +1,14 @@
 ---
 name: dialogue-audio-finish
 description: >-
-  Finishes dialogue and voice-over audio in a cut. It measures every edge at 1 ms (clipped onsets, cut-off words,
-  s/sh/t tails, dead air, cuts inside continuous speech, level jumps between takes) and suggests exact new edges. It
-  keeps sample-exact audio edges inside frame-snapped picture edges and fills the gaps with the take's own room tone.
-  Each clip gets a 12 ms fade, and speech levels are matched across takes. It also covers ducking the music under
-  voice and the delivery loudness pass (-14 LUFS integrated, true peak -1.5 dBTP, measured on the final stereo file).
-  Use after dialogue-cut or nle-timeline-assembly, whenever clips with speech are trimmed (including generated
-  Seedance, Kling or Veo clips), when the user says "a word is cut off", "the voice jumps", "dialogue is too quiet
-  under the music", "mix the voice", "normalise the audio", or before render-cut-verification. Includes
-  scripts/edge_qa.py.
+  Finishes dialogue and voice-over audio in a cut. It measures every edge at 1 ms with scripts/edge_qa.py
+  (clipped onsets, cut-off words, s/sh/t tails, dead air, cuts inside continuous speech, level jumps between
+  takes) and suggests exact new edges, keeping sample-exact audio inside frame-snapped picture. It fills gaps
+  with the take's own room tone, adds a 12 ms fade per clip, matches speech levels, ducks music under voice and
+  runs the delivery loudness pass (-14 LUFS, true peak -1.5 dBTP). Use after dialogue-cut or
+  nle-timeline-assembly, or when a word is cut off, the voice jumps, or dialogue is too quiet under the music.
+  Triggers - a word is cut off, the voice jumps, mix the voice, normalise the audio. Example - "last word of
+  line 3 is clipped" gives corrected edges.
 user-invocable: true
 ---
 
@@ -126,3 +125,13 @@ ffmpeg -ss 11.5 -t 4.2083 -i src.mp4 -ss 4.0 -t 4.2083 -i src.mp4 -filter_comple
 - Never fill gaps with digital silence under picture.
 - Never loudness-normalise each clip separately and call that the mix.
 - Never overwrite the plan, the takes or the approved WAV; moved edges go to a new file.
+
+## Examples
+
+**Example 1: Clipped last word**
+- Request: "The last word of line 3 is cut off."
+- What happens: Runs python3 scripts/edge_qa.py plan on the dialogue cut candidate with --apply. Flags 'ends inside a sound' and writes <plan>.edges.json with exact audio_in and audio_out. You listen to the flagged edge, then the clip is rebuilt with a 12 ms fade and room tone.
+
+**Example 2: Voice too quiet under music**
+- Request: "The narration is too quiet under the music, mix it."
+- What happens: Reads per-source speech levels from the edge report and applies the gain to match the median. Ducks the music under the voice and checks the final stereo file at -14 LUFS integrated and -1.5 dBTP.

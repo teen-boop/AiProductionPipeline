@@ -1,11 +1,13 @@
 ---
 name: generation-queue-runner
 description: >-
-  Operating rules for running a batch of image generations through a connected backend (CLI/API/MCP) with a small pool of workers:
-  concurrency limits, claim files, hard back-off on "rate limit" / "concurrent task limit", never re-submitting a running remote task,
-  never auto-confirming a cost step, paid/fast mode only with explicit user approval and an automatic switch back, and sequential waves
-  for chained frames. Use whenever you start, scale, pause or debug generation workers, or when generation stalls ("busy", rate limited,
-  nothing arriving).
+  Operating rules for running a batch of image generations through a connected backend with a small pool of
+  workers: concurrency limits, claim files, hard back-off on rate limit or concurrent task limit, never re-
+  submitting a running remote task, never auto-confirming a cost step, paid or fast mode only with explicit
+  approval, and sequential waves for chained frames. Use whenever you start, scale, pause or debug generation
+  workers, or when generation stalls. Triggers - rate limited, busy, nothing arriving, run the batch, how many
+  workers, stalled generation, stale claim files. Example - 'start the 40 frame batch' gives a quote first, then
+  one test job, then 2 or 3 workers with back-off if the backend says busy.
 user-invocable: true
 ---
 
@@ -83,3 +85,13 @@ Before any batch that costs money or a long queue:
 - **Cache uploaded references by content, not by path.** When a reference (product master, key frame) is regenerated under the
   same file name, a path-keyed upload cache keeps sending the OLD picture to the model. Key the cache on path + size + mtime
   (or a hash).
+
+## Examples
+
+**Example 1: Start a batch**
+- Request: "Run the 40 frame batch for the pier scene"
+- What happens: Quotes the cost first, runs one job, then starts 2 or 3 workers that claim jobs with .claim files and save RESULT files. Chained frames go in sequential waves.
+
+**Example 2: Rate limit**
+- Request: "Generation says rate limit and nothing is arriving"
+- What happens: Stops retrying, waits 300 seconds after a rate limit, and if it persists stops all workers, removes stale .claim files and restarts with fewer workers after one cheap status probe.

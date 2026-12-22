@@ -1,16 +1,14 @@
 ---
 name: reference-library-organizer
 description: >-
-  Understands and organizes a project's references into 01_REFERENCES: EXTERNAL (found films, art, ads, photos, motion refs:
-  look only, never shipped), INTERNAL (our own character, location, prop and style references, split into LOCKED vs
-  CANDIDATES), PROMPTS (reference prompts with "why it works" notes) and PERSONAL (real people's photos and voice samples:
-  never copied or pulled out, only indexed where they already are). Classifies each file from its name, folder, source URL,
-  camera metadata and the generation log, then LOOKS at contact sheets to decide what the names cannot tell. Every reference
-  gets a stable id (R012), a role line ("look only", "face and outfit only, never its background"), its source and the shots
-  that use it, in REFERENCES_INDEX.csv. Also locks a candidate, records usage, and runs a leak check that fails if any
-  external or personal reference sits inside a delivery, final output or public repo. Use when the user drops references,
-  says "organize the references", "which refs are ours", "what is approved", "sort the moodboard", before building a
-  reference set, and before any delivery or public push. Includes scripts/refs.py.
+  Organizes a project's references into 01_REFERENCES: EXTERNAL (found films, art, ads: look only, never
+  shipped), INTERNAL (our own character, location, prop and style refs, LOCKED or CANDIDATES), PROMPTS and
+  PERSONAL (real people's photos, indexed in place, never copied). Classifies files from metadata, then looks
+  at contact sheets. Each reference gets an id, a role line and its source in REFERENCES_INDEX.csv. Also locks
+  candidates and fails a leak check if an external or personal reference sits in a delivery. Use when
+  references are dropped or before a delivery or public push. Includes scripts/refs.py. Triggers - organize
+  the references, which refs are ours, what is approved, sort the moodboard. Example - "sort this moodboard
+  folder" gives an indexed library and contact sheets.
 user-invocable: true
 ---
 
@@ -100,3 +98,13 @@ is private. The library makes that difference visible on disk and in one index.
 `project-scaffold` (creates 01_REFERENCES), `reference-style-builder` (builds the style card and the reference set),
 `character-identity-lock-setup`, `detail-reference-intake`, `generation-log` (marks what we generated, which makes it
 INTERNAL), `delivery-package` (runs the leak check).
+
+## Examples
+
+**Example 1: Sort a moodboard**
+- Request: "Organize the references folder for the harbor documentary."
+- What happens: Runs refs.py scan to write _refs_plan.csv and contact sheets in _sheets, looks at every sheet to decide origin and class, then applies the plan. Every file gets an id like R012, a role line and a row in REFERENCES_INDEX.csv.
+
+**Example 2: Leak check before delivery**
+- Request: "We are about to deliver. Make sure no found material is inside."
+- What happens: Runs the leak check over the delivery and final outputs. It fails if any EXTERNAL or PERSONAL reference is present, lists the offending files and the shots that used them, and passes only when the package is clean.

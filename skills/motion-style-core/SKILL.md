@@ -1,6 +1,13 @@
 ---
 name: motion-style-core
-description: Builds and locks a per-project STYLE PACK for motion graphics — the swappable design layer. Every project gets its own pack (fonts, palette with roles, surface, edge treatment, depth, motion vocabulary, negatives) filled against one fixed schema, so the pipeline stays constant while the design changes completely from project to project. Derives a new pack from a reference image, a brand, or a described mood; ships tested packs (paper-vox, blueprint, clay) as starting points, never as defaults. Also owns the anti-slop pass, especially font sourcing. Use at the start of any motion-graphics project, when adapting to a new look, when a frame looks generic or AI-slop, or when style drifts between shots. Triggers on style pack, lock the style, new design for this project, palette, which font, looks like AI slop, style drift, master style sheet, visual system, blueprint style, clay style, paper style.
+description: >-
+  Builds and locks a per-project style pack for motion graphics: fonts, palette with roles, surface, edge,
+  depth, motion vocabulary and negatives, all filled against one fixed ten-slot schema so the pipeline stays
+  constant while the design changes. Derives a pack from a reference image, a brand or a described mood, ships
+  tested packs (paper-vox, blueprint, clay) as starting points only, and owns the anti-slop pass including font
+  sourcing. Use at the start of any motion project, when adapting to a new look, or when style drifts. Triggers
+  - style pack, lock the style, which font, looks like AI slop, style drift, master style sheet. Example - 'make
+  a blueprint look for a bike frame film' gives STYLE-PACK.md with exact fonts and values.
 ---
 
 # Motion Style Core
@@ -101,3 +108,13 @@ When the user brings a reference image or a brand:
 ## Hand-off
 
 Pack locked → `motion-design-references` (reference intake and Lovart assembly) → the route builders. Nothing is generated before the pack exists; every frame made before it will be reshot.
+
+## Examples
+
+**Example 1: New pack from a reference**
+- Request: "Make a style pack from this blueprint reference for a bike frame film"
+- What happens: Identifies and sources a real font, derives palette roles, sets surface, edge and depth in numbers, lists allowed and banned motion blocks, and writes STYLE-PACK.md with a VERIFIED slot.
+
+**Example 2: Style drift**
+- Request: "The clips look generic and drift between shots"
+- What happens: Runs the anti-slop pass on the pack, finds unfilled or vague slots and tightens them with measurable values.

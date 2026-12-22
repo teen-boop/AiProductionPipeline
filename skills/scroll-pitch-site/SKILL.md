@@ -1,6 +1,13 @@
 ---
 name: scroll-pitch-site
-description: Turn a pitch deck or a pitch story into a scroll-driven pitch website where scrolling plays the animations - pinned stages with beat tables (a drop falls and floods the page with the brand colour, two hands meet, one line per scroll step, a product part builds the logo letter by letter, a legacy backstory reveals the launch film's name, one among many in 3D), snap stops so no key slide is skipped, and fast navigation (chapter rail, arrow and number keys, Skip on long scenes, chapter overview). Ships a tested engine (engine.js + engine.css + demo.html), the motion catalog and the hosting rules (noindex, no-cache, clean slug with redirects). Use when asked to make a pitch site, a scroll version of a deck, scrollytelling for a client pitch, to animate deck slides, to fix skipped slides or slow navigation on a scroll site, or to add a new scroll motion. Triggers - pitch site, scroll site from the deck, scroll animation, animate this slide, slide is skipped, jump between blocks, chapter navigation.
+description: >-
+  Turns a pitch deck or pitch story into a scroll-driven pitch website where scrolling plays the animations:
+  pinned stages with beat tables, snap stops so no key slide is skipped, and fast navigation (chapter rail,
+  arrow and number keys, Skip, overview). Ships a tested kit (engine.js, engine.css, demo.html), a motion
+  catalog and hosting rules (noindex, no-cache, clean slug with redirects). Use for a pitch site, a scroll
+  version of a deck, animating slides or fixing skipped slides. Triggers - pitch site, scroll site from the
+  deck, scroll animation, animate this slide, slide is skipped, chapter navigation. Example - "turn this 20
+  slide deck into a scroll site" gives pinned stages and a chapter rail.
 ---
 
 # Scroll pitch site
@@ -40,3 +47,13 @@ See `references/MOTIONS.md`: drop -> flood, hands meet with a closing circle, li
 - **Pitfall:** a stage's first line must be visible at progress 0 (and the last at 1), or a jump lands on an empty screen.
 - No small labels, no long dashes, no invented numbers (see `pitch-strategy-story`).
 - Keep each version (`/client` = chosen, `/client-v1` = previous) and say which link is which.
+
+## Examples
+
+**Example 1: Deck to scroll site**
+- Request: "Turn this 20 slide pitch deck for a bakery into a scroll site."
+- What happens: Copies kit/ into the project, maps each slide to a section and each motion slide to a pinned stage with a beat table written as a comment above its drive() call. It adds snaps, a chapter rail, keys, Skip and an overview, and checks screenshots at several progress points on desktop and phone.
+
+**Example 2: Fix a skipped slide**
+- Request: "The short slide between two long stages gets skipped."
+- What happens: Adds a single snap stop [0] on that section only, without slowing the whole site, and re-checks the scroll with headless Chrome.

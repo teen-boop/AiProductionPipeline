@@ -1,15 +1,12 @@
 ---
 name: versions-and-archive
 description: >-
-  Version, archive and disk-space rules for AI video projects. supersede: a new version of a final or approved file takes
-  the exact old path and name (so links, indexes and posts keep working) and the old one goes to _previous/<name>_v01_<date>.
-  report: shows where the space goes (_previous, _rejected, editor caches and proxies, temp/partial downloads, duplicate
-  content across folders, takes rejected in the generation log but not moved), changing nothing. archive: after delivery,
-  copies previous / rejected / delivered / generated material to 99_ARCHIVE or another drive with SHA-256 verification and a
-  manifest; sources go to the Finder Trash only on the user's yes and only after every copy verified. Nothing is ever
-  hard-deleted. Use when the user says "new version", "replace the final", "keep the old one", "free up space", "the drive is
-  full", "archive the project", "clean up", after a delivery, or before moving a project to another drive. Includes
-  scripts/versions.py.
+  Keeps final file paths stable and moves older versions into _previous folders with numbered names, via
+  scripts/versions.py supersede and a space report that shows caches, duplicates and rejected takes without
+  changing anything. Use when a fixed render replaces an old final, when a project needs a disk space report,
+  or when archiving after delivery. Triggers - supersede file, old version, archive after delivery, space
+  report, duplicate files, rejected takes. Example - "Replace final/promo.mp4 with the new render" gives a dry
+  run, then promo_v01_20260105.mp4 in _previous after the user says yes.
 user-invocable: true
 ---
 
@@ -78,3 +75,15 @@ size, SHA-256 and the verification result.
 ## Related skills
 
 `final-outputs-organizer`, `edit-media-bins`, `generation-log`, `delivery-package`, `media-path-verify`.
+
+## Examples
+
+**Example 1: Replace a final**
+- Request: "I re-rendered the promo. Swap it in for the final."
+- What happens: The skill runs versions.py supersede in dry-run mode, showing the old file moving to <dir>/_previous/promo_v01_<date>.mp4 and the new render taking the final path with the same name.
+  It applies the change with --apply only after the user says yes.
+
+**Example 2: How much space is wasted**
+- Request: "My project drive is full. What can go?"
+- What happens: The skill runs versions.py report, which changes nothing, and shows totals per bucket and the biggest items.
+  It separates caches (the editor rebuilds them, so the user deletes them), duplicate content, rejected takes not yet moved and _previous archive candidates.

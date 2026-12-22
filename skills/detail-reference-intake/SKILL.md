@@ -1,6 +1,14 @@
 ---
 name: detail-reference-intake
-description: Watches a project's "working detailed references" folder for new screenshots/stills captured from test generations or test animations, identifies what specific reusable detail each new file shows, and locks it into the project's canonical reference index so every later generation stage (storyboard, full panels, video) uses it. Use at the start of any work session on a project that has this folder, before storyboarding or generating new panels. Triggers on working detailed references, new reference screenshot, detail from test generation, catalog new prop reference, folder has new stills.
+description: >-
+  Watches a project's working detailed references folder for new screenshots and stills captured from test
+  generations or test animations, looks at each new file, identifies the specific reusable detail it shows (a
+  prop, a label, a piece of furniture, a texture), and locks it into the project's canonical reference index
+  (such as LOCKED-REFERENCES.md) so every later stage uses it. Use at the start of any work session on a project
+  that has this folder, before storyboarding or generating new panels, or when the user says they added
+  something to it. Triggers - working detailed references, new reference screenshot, detail from test
+  generation, catalog new prop reference, folder has new stills. Example - "I dropped a still of the blue enamel
+  mug" gives a named, described entry in LOCKED-REFERENCES.md.
 ---
 
 # Detail Reference Intake
@@ -72,3 +80,13 @@ Not yet catalogued / needs review: [filenames, if any are ambiguous or unclear a
 ```
 
 Any detail catalogued here is now mandatory input for `storyboard-reference-assembly` whenever a shot involves it — treat it exactly like a deliberately-generated prop reference, not as a lesser or optional source.
+
+## Examples
+
+**Example 1: New mug still**
+- Request: "I dropped a still of the blue enamel mug into the working references folder."
+- What happens: Lists the folder and diffs it against the catalogued filenames in LOCKED-REFERENCES.md. Looks at the new file, names the detail, describes material, size and marks, and records the source filename. Later storyboard steps then use it.
+
+**Example 2: Blurry background detail**
+- Request: "Three new stills are in the folder, only one is really clear."
+- What happens: Looks at all three and catalogs only what is clear and usable. Notes the unusable ones in the index with the reason, so they are not re-checked.

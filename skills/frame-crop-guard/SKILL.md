@@ -1,16 +1,14 @@
 ---
 name: frame-crop-guard
 description: >-
-  Catches bad crops before a render. A tall narrow tile showing a landscape frame keeps a background prop and loses the
-  face. A character sheet gets cut in half. A close-up is cropped through the eyes. A vertical version keeps the
-  wrong side of the frame. The skill lays out the real compositions in headless Chrome to read the exact box,
-  object-fit and object-position of every image and video, including the vertical layout. It finds faces and
-  people in each source with Apple Vision and computes what is really visible after the push-in. Each crop is
-  flagged LOST_SUBJECT, FACE_OUT, FACE_CUT, FACE_AT_EDGE, BODY_CUT, HEAVY_CROP or DISTORTED, with the
-  object-position that fixes it or the advice to change the box. Writes a report and a sheet that shows each crop
-  window on its source. Use before rendering any HyperFrames, Remotion or HTML video, slide or poster that places
-  photos or clips in tiles, when the user says frames are badly cropped, "the crop cuts the face", "check the crops",
-  or after changing a layout or swapping assets. Includes scripts/crop_boxes.mjs, crop_check.py and subjects.swift.
+  Catches bad crops before a render. It lays out the real HyperFrames, Remotion or HTML composition in headless
+  Chrome, reads the box, object-fit and object-position of every image and video (vertical layout included),
+  finds faces and people with Apple Vision and flags each crop as LOST_SUBJECT, FACE_OUT, FACE_CUT,
+  FACE_AT_EDGE, BODY_CUT, HEAVY_CROP or DISTORTED, with the object-position that fixes it. Writes a report and a
+  sheet showing each crop window on its source. Use before rendering videos, slides or posters with photos in
+  tiles, or after a layout change. Triggers - check the crops, the crop cuts the face, bad crop, vertical
+  version cropped wrong. Example - 'check the crops in my 9:16 explainer' gives a report that says tile 3 cuts
+  the face and suggests object-position 50% 20%.
 user-invocable: true
 ---
 
@@ -79,3 +77,13 @@ Re-run steps 1 and 2 until no high flags remain, for every aspect ratio. Then re
 - Never trust a centre crop on character sheets, turnarounds, group shots or app screenshots.
 - Never check only the landscape layout: vertical versions crop differently and fail more often.
 - Never call a layout clean from the report alone; look at the sheet.
+
+## Examples
+
+**Example 1: Check a vertical layout**
+- Request: "Check the crops in my 9:16 explainer before I render"
+- What happens: Runs scripts/crop_boxes.mjs to read every tile box, scripts/crop_check.py with subjects.swift to find faces, then flags tile 3 as FACE_CUT and suggests object-position 50% 20%. Writes a report and a sheet with each crop window drawn on its source.
+
+**Example 2: After swapping a photo**
+- Request: "I replaced the hero photo, is the face still visible?"
+- What happens: Re-reads the layout, recomputes what is visible after the push-in and reports OK or the exact flag. If the box itself is wrong for the photo it advises changing the box instead of the position.

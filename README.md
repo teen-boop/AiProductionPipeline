@@ -60,12 +60,13 @@ a shop or a launch can be tried as several worlds side by side. Two runnable sam
 <img src="docs/plate-worlds/phones.jpg" width="100%" alt="Six phone checkpoints from the two sample worlds">
 
 Also new since the last release:
-- **`reference-to-code-animation`**: a motion reference taken apart frame by frame and rebuilt as interactive three.js.
+- **Every skill description rewritten**: each `SKILL.md` now says what the skill does, when to use it and the phrases that trigger it, with one example in the description and two worked examples in a new `## Examples` section. The skill list below has a short example for every skill.
+- **`reference-to-code-animation`**: Takes a motion reference apart frame by frame (scripts/intake.sh) and rebuilds it in three.js, e.g. a glossy day/night toggle recording becomes an interactive page.
 - **`papercraft`** (third party, MIT): a pop-up book papercraft look in code.
-- **`code-motion-catalog`**: interactive realtime toggles and shop pages, and new styles (Pass Explode, Lens Portal, Glass UI).
-- **`seedance-edit-prompting`**: a source leak gate (`scripts/leak_check.py`) that fails any take where frames of the
+- **`code-motion-catalog`**: Catalog and kit of three.js 3D motion styles with a renderer (kit/render.mjs), e.g. a Split-Flap ranking board for five coffee grinders rendered to MP4 with sound.
+- **`seedance-edit-prompting`**: Writes timecode-block prompts for Seedance 2.5 edit with measured camera lock and a source leak check (scripts/camera_path.py, leak_check.py), e.g. swap a barista for a new character.
   source video survive, and a per-shot SOURCES line that maps every piece of the frame to exactly one reference.
-- **`segment-reference-lock`**: the same SOURCES line for every timecode block.
+- **`segment-reference-lock`**: Assigns references to every timecode block and writes a LOOK LOCK per block (scripts/segment_blocks.py), e.g. 8 blocks with 3 references stay consistent.
 
 ---
 
@@ -116,7 +117,7 @@ cd AiProductionPipeline
 # if blocked: powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The installer copies every folder in `skills/` and should report **93 skill(s) installed**. Restart Claude Code (or start a new session) afterwards.
+The installer copies every folder in `skills/` and should report **97 skill(s) installed**. Restart Claude Code (or start a new session) afterwards.
 
 To check that every skill is complete (front matter, referenced files, scripts compile): `python3 tools/validate_skills.py`.
 
@@ -148,176 +149,176 @@ The director skill (`ai-visual-production-director`) takes it from there:
 
 ## Skills
 
-90 skills in 12 stages. Skills with a `scripts/` file do the mechanical work in code; the rest are instructions Claude follows.
+97 skills in 12 stages. Skills with a `scripts/` file do the mechanical work in code; the rest are instructions Claude follows.
 
 <a id="01-setup"></a>
 ### 01 · Project setup
 
 One project folder, a brief with the deliverables, a backend that can generate (or manual mode).
 
-- **`ai-visual-production-director`**: Entry point. Works out which phase a request belongs to and runs the right skills in order, or runs a whole project from brief to results with approval gates.
-- **`generation-backend-setup`**: Connects a CLI, API or MCP backend safely (keys stay in environment variables, the connection is tested) or switches to manual mode.
-- **`project-scaffold`**: Creates the standard project tree (00_BRIEF … 99_ARCHIVE) with PROJECT.json and a brief template; only adds what is missing, `--check` audits a messy project. `scripts/scaffold.py`
-- **`preproduction-setup-check`**: Before anything is generated, extracts every scene's location, time, light, characters, wardrobe, props and references from the script into one SETUP manifest and reports what is still missing.
-- **`visual-story-pipeline`**: The whole fixed 8-step track as one umbrella skill with its reference library (taxonomy, script structures, prompt engineering, character lock, platforms, QC).
-- **`visual-story-1-setup`**: Step 1 of the 8-step track: inspects the references, assigns roles, fixes aspect ratio and resolution.
+- **`ai-visual-production-director`**: Orchestrator that routes a story or ad brief through the whole skill bundle in order (scripts/pipeline_status.py), e.g. a 30 second spot for a ceramic coffee grinder.
+- **`generation-backend-setup`**: Asks which generation backend you can connect (CLI, API, MCP or none), connects it with keys kept out of files, or falls back to manual mode, e.g. a CLI is tested and saved to pipeline.config.json.
+- **`project-scaffold`**: Creates the standard project folder tree plus PROJECT.json and a brief template, or audits an old one (scripts/scaffold.py), e.g. a new bike-shop spot in 16x9 and 9x16.
+- **`preproduction-setup-check`**: Audits a project before generation (scripts/setup_check.py): hero cards, locations, time of day, references, e.g. reports scene 2 has no location card.
+- **`visual-story-pipeline`**: Runs a story from idea to locked, continuous AI images or video, e.g. a baker story gets setup questions, script, sheets, a test batch and production.
+- **`visual-story-1-setup`**: Step 1 of 8: inventories the references folder, assigns roles, locks the aspect ratio and builds the project tree, e.g. two character photos and a dog become main, secondary and animal.
 
 <a id="02-research"></a>
 ### 02 · Research
 
 The audience's own words, real facts and the theme, before anything is written.
 
-- **`ad-research-glossary`**: Researches a brand, product or topic into one Ad Glossary: the audience's own words, plain-language terms, audience categories, pain → problem → answer map, keywords, proof bank, do-not-say list.
-- **`theme-research-module`**: A swappable theme for a series format: era window, reality bank, twist bank, annotated reference board with the era's camera, anachronism check, approval gate.
-- **`period-fact-check`**: Checks dates, liveries, construction stages and who was where against a real source and turns each fact into an ACCURACY line for the prompt.
+- **`ad-research-glossary`**: Researches a brand or topic for ads and writes AD_GLOSSARY.md: audience words, pain map, keywords, proof bank and do-not-say list, e.g. a glossary for a mobile plumbing service.
+- **`theme-research-module`**: Builds a swappable theme folder (brief, reality bank, twist bank, reference board, fact check), e.g. a 1960s harbor town with one impossible thing per place.
+- **`period-fact-check`**: Checks a shot's historical facts against a real source before prompting and turns them into ACCURACY lines, e.g. a steam ferry at dawn in 1912.
 
 <a id="03-story"></a>
 ### 03 · Story and script
 
 A finished script, with every scene's places, people and props pulled out of it.
 
-- **`visual-story-2-script`**: Turns an idea or a draft into a structured script (Save the Cat, Hero's Journey, three acts, sequences).
-- **`ai-book-writer`**: Book co-writer: Harmon's 8-beat circle per scene, therefore / but causality, scene cards before prose, prose audit with a linter, and a bridge from chapters to shots.
-- **`ad-copy-director`**: Ad texts from researched words only: hooks, on-screen lines, headlines, captions, buttons, title cards, short scripts.
-- **`ad-script-writer`**: 6 to 30 second ad scripts as a beat sheet (picture, words, on-screen text, sound), every line traced to the glossary, plus the production hand-off.
-- **`script-extractor`**: Breaks a screenplay or prose into locations (day/night), characters, props, actions and wardrobe, each linked to its scene.
-- **`story-bible-builder`**: Interview-driven canon document that every later prompt reads from.
-- **`story-continuity-ledger`**: Versioned memory of every recurring look, wound, vehicle and prop across chapters; a new version opens when the story changes something.
-- **`visual-story-3-cast-world`**: Step 3 of the 8-step track: cast and world development.
+- **`visual-story-2-script`**: Step 2 of 8: turns an idea or draft into a structured script in numbered scenes, e.g. a baker who finds a map in a loaf goes through questionnaire, outline and final story.
+- **`ai-book-writer`**: Scene engine for fiction (scripts/prose_lint.py): Story Circle cards, therefore/but joints, prose audit and chapter structure, e.g. a scene card for a lighthouse keeper who finds a radio.
+- **`ad-copy-director`**: Writes hooks, headlines, captions and title lines only from words found in the brand's Ad Glossary (scripts/lookup.py), e.g. 5 traced hooks for a bike repair shop.
+- **`ad-script-writer`**: Writes a 6 to 30 second ad as a traced beat sheet plus production handoff (scripts/check_script.py), e.g. a 15 second spot for a bike repair shop.
+- **`script-extractor`**: Breaks a screenplay or story into per-scene locations, characters, props, actions and wardrobe with a cross-reference index, e.g. a 12 page lighthouse script.
+- **`story-bible-builder`**: Interviews you about your story world and builds one installable canon SKILL.md, e.g. a lighthouse mystery bible with Mara's voice lock and the island rules.
+- **`story-continuity-ledger`**: Keeps a versioned continuity ledger for long illustrated stories, e.g. a delivery van locked in chapter 3 and a bandaged hand that applies from chapter 5 onward.
+- **`visual-story-3-cast-world`**: Step 3 of 8: plans each character, location and prop before any images, e.g. the baker, her cat, the bakery, a loaf and a map each get a goal and look.
 
 <a id="04-references"></a>
 ### 04 · References and identity
 
 Every reference sorted and given a job: look, face, room, prop. Characters locked before any shot.
 
-- **`reference-library-organizer`**: Sorts references into EXTERNAL (look only, never shipped), INTERNAL (LOCKED or CANDIDATES), PROMPTS and PERSONAL (indexed in place, never copied); classifies by eye from contact sheets; leak check before anything leaves. `scripts/refs.py`
-- **`reference-map-builder`**: One REFERENCE MAP for a task: which reference controls the look, the camera and edit, the titles, the hero, location and props; project material first, then current trends.
-- **`reference-style-builder`**: Learns the look from the project's own references and writes a measured style card (palette in hex, light, lens, grain), then builds the reference set in order, each with a role line.
-- **`character-identity-lock-setup`**: Locks a character's face across every age, stage and shot.
-- **`detail-reference-intake`**: Catalogues new detail screenshots (hands, props, wardrobe) into the reference index.
-- **`location-room-map`**: Turns one location photo into a whole room: floor plan and all four walls, so reverse shots show the right wall.
-- **`location-state-dials`**: The same location in different states (wet, dark, crowded, damaged, season) as named presets with a cost tag.
-- **`style-lock-guard`**: Locks the look to the director's frames, lints every prompt before it is sent and measures every result against the references.
-- **`reference-roles-leak-check`**: One job per attached reference with a "do not take" line, and a check that no stranger's face, prop or colour leaked into the frame.
-- **`visual-story-4-references`**: Step 4 of the 8-step track: reference sheets for characters, locations and props.
+- **`reference-library-organizer`**: Sorts references into EXTERNAL, INTERNAL, PROMPTS and PERSONAL with ids and role lines (scripts/refs.py), e.g. a moodboard folder becomes REFERENCES_INDEX.csv.
+- **`reference-map-builder`**: Builds one REFERENCE_MAP.md with a role per reference (look, camera, edit, type, season) and a contact sheet (scripts/ref_map_sheet.py), e.g. for an autumn grinder ad.
+- **`reference-style-builder`**: Distils a measured style card (scripts/palette.py) and builds the reference set in order, e.g. a warm amber noir look for a lighthouse short.
+- **`character-identity-lock-setup`**: Builds locked age-by-age reference sheets and bust portraits from real photos so a character's face never drifts, e.g. Mara at 25 and 60 from two photos.
+- **`detail-reference-intake`**: Catalogs new screenshots from the working detailed references folder into the locked reference index, e.g. a still of a blue enamel mug becomes a named entry in LOCKED-REFERENCES.md.
+- **`location-room-map`**: Turns one wall photo into a full room with floor plan, four wall references and ROOM_MAP.md, e.g. a window wall photo becomes a room where reverse shots show the right wall.
+- **`location-state-dials`**: Defines per-location state dials and named presets (wetness, light, wear), e.g. a bakery after a flood reuses the same words in every prompt.
+- **`style-lock-guard`**: Locks a look to reference frames and lints prompts against it with scripts/style_lock.py, e.g. a prompt saying "desaturated, no golden hour" is blocked when the key frames are warm.
+- **`reference-roles-leak-check`**: Gives each reference image one job plus a do-not line and leak-checks the result, e.g. face from image 1, light only from image 2.
+- **`visual-story-4-references`**: Step 4 of 8: builds locked character, location and prop sheets and a Production Design Guide, e.g. the baker, the bakery and the treasure map each get an approved sheet.
 
 <a id="05-shots"></a>
 ### 05 · Shot list and storyboard
 
 Every shot numbered, sized for a reason, with its references and its continuity state.
 
-- **`storyboard-narrative-breakdown`**: Turns "the camera does X, then Y" prose into a numbered shot list with bridging details.
-- **`storyboard-shot-selection`**: Justifies each shot size by the job it does in the story.
-- **`storyboard-reference-assembly`**: Resolves every noun in a shot to its locked reference asset.
-- **`storyboard-camera-continuity-ledger`**: Camera axis, screen direction and cut continuity between shots.
-- **`storyboard-continuity-tracker`**: Props, wardrobe, weather and positions carried from shot to shot.
-- **`scene-continuity-lock`**: A per-scene state sheet (who sits where, prop states, light, axis) checked against the previous and next prompt and injected as a CONTINUITY block.
-- **`keyframe-chain-builder`**: K1 → K2 → K3 keyframe chains (micro-stories, reveals, sunset to night) for first + last frame video, with forward-moving time.
-- **`storyboard-insert-ops`**: Inserts, replaces and reorders shots without breaking the numbering.
-- **`visual-story-5-exposition`**: Step 5 of the 8-step track: exposition and establishing shots.
-- **`visual-story-8-storyboard`**: Step 8 of the 8-step track: the storyboard.
+- **`storyboard-narrative-breakdown`**: Splits a prose camera narrative into numbered mini-scenes with bridging details and prompts, e.g. chimney smoke in one shot becomes train smoke in the next.
+- **`storyboard-shot-selection`**: Chooses each storyboard shot type from its narrative job, e.g. a close-up for the goodbye reaction and an establishing shot only for the new location.
+- **`storyboard-reference-assembly`**: Lists and checks every locked reference a storyboard panel needs before generation, e.g. the study wall, lamp, bookshelf and laptop for "she opens the laptop".
+- **`storyboard-camera-continuity-ledger`**: Records camera moves and cut types per shot in a ledger and checks prompts for the bridging detail, e.g. a steam match-cut flagged because shot 4's prompt never mentions steam.
+- **`storyboard-continuity-tracker`**: Checks that each storyboard shot starts where the previous one ended, e.g. a dog lying by a chair in shot 3 and drinking across the room in shot 4 gets flagged.
+- **`scene-continuity-lock`**: Builds a scene state sheet and verbatim CONTINUITY blocks so seats, props and light do not drift, e.g. six kitchen-table shots stay consistent.
+- **`keyframe-chain-builder`**: Builds K1, K2, K3 keyframe chains by generating each frame from the previous one, e.g. a harbor going from sunset to night with identical place and lens.
+- **`storyboard-insert-ops`**: Applies declarative insert ops (replace, after, rebuild_beat, *_late) to a storyboard, e.g. a close-up added with after_late so a rebuilt beat does not swallow it.
+- **`visual-story-5-exposition`**: Step 5 of 8: makes a wide establishing shot per location as its master reference, e.g. a bakery interior shot that every later bakery scene attaches.
+- **`visual-story-8-storyboard`**: Step 8 of 8: makes the production storyboard, e.g. scene 3 becomes a shot list, numbered panels with a motion layer and a Seedance prompt.
 
 <a id="06-stills"></a>
 ### 06 · Still frames
 
 Prompts in the locked style, frames generated in batches, every file logged with its prompt.
 
-- **`cinematic-prompt-writer`**: Wide, medium and close-up prompts in one locked cinematic style.
-- **`generation-queue-runner`**: Batch discipline: worker limits, claim files, back-off on rate limits, no auto-confirmed costs, waves for chained frames.
-- **`generation-log`**: Append-only log of every generated file (prompt, model, references, params, cost, shot, parent take); renamed copies still find their prompt. `scripts/genlog.py`
-- **`manual-image-pack`**: One folder per frame with PROMPT.txt and numbered references for generating by hand, then intake of the results.
-- **`press-clipping-engine`**: Turns a screenshot into a newspaper-style image prompt from reusable press archetypes.
-- **`loveart-video-animation`**: The frame phases written for the Lovart platform.
-- **`loveart-project-director`**: Lovart project router: setup, reference lock, storyboard, panels, video prompts.
-- **`visual-story-6-production`**: Step 6 of the 8-step track: scene production.
+- **`cinematic-prompt-writer`**: Writes three copy-paste image prompts (wide, medium, close-up) in a locked cinematic style, e.g. a lighthouse keeper on the stairs at dusk.
+- **`generation-queue-runner`**: Rules for running batch image generation with a worker pool: limits, back-off, cost approval, chained waves, e.g. a 40 frame batch is quoted, tested with one job, then run by 2 or 3 workers.
+- **`generation-log`**: Keeps one append-only log of every generated file with prompt, model, references and cost, e.g. find the prompt behind a renamed clip (scripts/genlog.py).
+- **`manual-image-pack`**: Prepares one folder per frame with prompt and numbered references for hand generation, then collects the results, e.g. 8 pier frames out and back (scripts/build_pack.py, intake.py).
+- **`press-clipping-engine`**: Turns a screenshot into a press-clipping Nano Banana prompt using reference archetypes, e.g. a product review restyled as a tabloid page.
+- **`loveart-video-animation`**: Builds consistent image sequences in Love Art with locked faces and locations, e.g. a close-up of a character adapted from an approved wide shot.
+- **`loveart-project-director`**: Routes a Love Art animation project through setup, reference locking, storyboard, panels and video prompts in order, e.g. 'what is next?' names the next skill.
+- **`visual-story-6-production`**: Step 6 of 8: produces scene stills with a STYLE LOCK and locked references, e.g. a master shot of the bakery then coverage stills using Change to prompts.
 
 <a id="07-qc"></a>
 ### 07 · Frame QC
 
 Fresh eyes on every batch, faces checked, failures fixed or rejected.
 
-- **`independent-frame-critic`**: A reviewer who never saw the prompts scores the batch, names up to 5 ranked fixes and gives each frame keep / fix / reject. `scripts/critic_log.py`
-- **`frame-qc-contact-sheet`**: Labelled contact sheets, start|end pair sheets, face crops and a letterbox-bar trimmer.
-- **`identity-fix-pass`**: Fixes a wrong face without re-shooting the frame and keeps its storyboard slot.
-- **`generation-failure-fixes`**: Catalogue of recurring model failures (duplicated subjects, leaked names, bars, wrong city, anachronisms) with the exact fix line.
-- **`frame-crop-guard`**: Finds crops that lose the subject or cut a face before a render, with the fix. `scripts/crop_check.py`
-- **`visual-story-7-platform-qc`**: Step 7 of the 8-step track: platform operation and QC.
+- **`independent-frame-critic`**: Runs a fresh reviewer on a batch of stills, scores eight categories, ranks the top fixes and gives keep, fix or reject per frame, e.g. critique 10 frames (scripts/critic_log.py).
+- **`frame-qc-contact-sheet`**: Builds contact sheets, pair sheets and face crops for a generated batch and writes one rejection line per bad frame, e.g. QC 12 kitchen frames in one sheet (scripts/contact_sheet.py).
+- **`identity-fix-pass`**: Replaces only the head of a good frame with the locked identity, verifies with face crops and puts it back in its slot, e.g. fix frame 14 where Mara's hairline is wrong.
+- **`generation-failure-fixes`**: A lookup of known image-model failures with the exact prompt fix for each, e.g. a duplicated van in a cab shot gets a ready-to-paste fix line.
+- **`frame-crop-guard`**: Finds bad crops (cut faces, lost subjects) in HyperFrames, Remotion or HTML layouts before rendering, e.g. flags a tile that cuts a face and gives the object-position fix (scripts/crop_check.py).
+- **`visual-story-7-platform-qc`**: Step 7 of 8: confirms model, mode and cost before generating and QCs every image, e.g. a paid-mode question is asked before any credits are spent.
 
 <a id="08-video"></a>
 ### 08 · Video prompts and clips
 
 Approved frames animated: one standalone prompt per shot, clips that join without jumps.
 
-- **`cinema-director-v3`**: Seedance 2.0/2.5 and Higgsfield prompts on a locked 16-slot structure: optics, physics, acting, audio, lipsync.
-- **`seedance-prompt-writer`**: Seedance prompts that follow the project's own mandatory rules.
-- **`seedance-edit-prompting`**: Video-to-video edits that recast people, wardrobe or backgrounds while keeping motion, cuts and timing.
-- **`video-cut-timecodes`**: One frame-accurate timecode block per cut of a source video, hard and soft cuts.
-- **`segment-reference-lock`**: References and a LOOK LOCK for every block, plus exact-motion and voice lines.
-- **`video-clip-continuity-chain`**: Restates the inherited state of every prop and person at each clip boundary.
-- **`seedance-shotlist-tracker`**: Interactive production checklist for a batch of clips.
-- **`animation-handoff-folder`**: Final frames in story order plus every animation prompt with first/last-frame pairs, synced after each delivery.
-- **`animation-prompts-page`**: The hand-off folder as one page: picture, prompt, copy button, end frame, done ticks.
-- **`animation-effects-catalog`**: Shot-by-shot prompt builder and a growing catalogue of tricks that make AI video impressive.
+- **`cinema-director-v3`**: Writes locked 16-slot Seedance and Higgsfield video prompts with references and timed action, e.g. an 8 second garage walk for Seedance 2.5.
+- **`seedance-prompt-writer`**: Writes standalone Seedance 2.0/2.5 prompts on a locked 16-slot spine with reference @tags kept above the prompt, e.g. a 10 second lamp-lighting shot.
+- **`seedance-edit-prompting`**: Writes timecode-block prompts for Seedance 2.5 edit with measured camera lock and a source leak check (scripts/camera_path.py, leak_check.py), e.g. swap a barista for a new character.
+- **`video-cut-timecodes`**: Detects cuts and action timing in a source video with scripts/cut_timecodes.py, e.g. a 16 second clip becomes 9 frame-accurate blocks with frame sheets.
+- **`segment-reference-lock`**: Assigns references to every timecode block and writes a LOOK LOCK per block (scripts/segment_blocks.py), e.g. 8 blocks with 3 references stay consistent.
+- **`video-clip-continuity-chain`**: Writes video prompts that restate the inherited state from the previous clip, e.g. clip B opens with the glass on the table and the drawer already open.
+- **`seedance-shotlist-tracker`**: Packages finished Seedance prompts into one interactive HTML checklist with copy buttons, e.g. a 9-clip scene tracker that remembers progress.
+- **`animation-handoff-folder`**: Maintains one flat ANIMATION folder of final frames in story order plus a single 0000_PROMPTS.txt, e.g. 12 approved frames synced with their prompts.
+- **`animation-prompts-page`**: Builds a browsable page of all animation prompts with pictures, copy buttons and done ticks (scripts/prompts_page.py), e.g. one page for a 12 frame ANIMATION folder.
+- **`animation-effects-catalog`**: Shot-by-shot prompt builder and catalog of tricks for cinematic AI video, e.g. camera, contact and negative-block picks for a tiny knight walking across a table.
 
 <a id="09-edit"></a>
 ### 09 · Edit, sound and color
 
 Material in editor bins, a cut on the timeline, dialogue, music and grade finished.
 
-- **`edit-media-bins`**: Copies generated clips, stills, audio, graphics and cut plans into editor bins ordered by shot; flags clips with a different size or fps. `scripts/edit_bins.py`
-- **`nle-timeline-assembly`**: One validated cut plan built in DaVinci Resolve or Premiere Pro (MCP) or exported as EDL + CSV. `scripts/cutplan_to_edl.py`
-- **`davinci-series-assembly`**: Finished parts back to back on a new Resolve timeline with a marker per part.
-- **`ad-reference-edit-library`**: An edit library from reference ads: shots, confirmed transitions with AI recipes, edit rhythm per film, shot tags, an HTML library and Resolve library timelines. `scripts/edit_library.py`
-- **`reference-rough-cut`**: The reel cut first from reference shots, then one generation slot per shot with frames, reference motion and transitions. `scripts/rough_cut.py`
-- **`dialogue-cut`**: The best reading of every script line from several takes, scored, frame-snapped into a candidate cut. `scripts/take_select.py`
-- **`dialogue-audio-finish`**: Speech edges measured at 1 ms, room tone, fades, level match, ducking and the loudness pass. `scripts/edge_qa.py`
-- **`music-beat-grid`**: Measured beat grid, splices to length on beats, cut sheet checked against the grid. `scripts/beat_grid.py`
-- **`retention-packaging-plan`**: Hook, visual events, punch-ins, captions and cards for social and explainer cuts.
-- **`video-color-grade`**: Deterministic grading in code: looks baked to .cube LUTs, match to the key frame, day-for-night, look grids. `scripts/render_looks.py`
-- **`text-behind-subject`**: A title placed between the background and the subject for covers and hooks.
-- **`seamless-motion-loops`**: Brand-colour looping backgrounds and fillers as code, with a verified seam. `scripts/render-loop.mjs`
+- **`edit-media-bins`**: Copies generated clips, frames, audio and graphics into an editor-ready bin tree grouped by shot (scripts/edit_bins.py), e.g. 60 hash-named clips sorted into 12 shot bins.
+- **`nle-timeline-assembly`**: Turns a shot list into a validated cutplan.json and builds it in Resolve or Premiere, or exports an EDL, e.g. 12 shots become a new timeline (scripts/cutplan_to_edl.py).
+- **`davinci-series-assembly`**: Lays a series of finished clips onto a new DaVinci Resolve timeline with markers and a verified result (scripts/series_manifest.py), e.g. Part 1 to Part 4 of a product tour.
+- **`ad-reference-edit-library`**: Studies a folder of reference videos into an edit library (scripts/edit_library.py): shots, transitions, rhythm and tags, e.g. all whip pans from 10 sneaker ads in LIBRARY.html.
+- **`reference-rough-cut`**: Builds an animatic from real reference footage before generating (scripts/rough_cut.py), e.g. a 15 second reel with a Resolve timeline and one generation slot per shot.
+- **`dialogue-cut`**: Picks the best reading of each script line across takes (scripts/take_select.py) into a candidate cut with flags, e.g. 3 takes of a 12-line narration.
+- **`dialogue-audio-finish`**: Measures and fixes dialogue edges, levels and loudness (scripts/edge_qa.py), e.g. a clipped last word on line 3 gets a corrected out point plus room tone.
+- **`music-beat-grid`**: Measures a track's real beat grid and lays a frame-exact cut sheet on it, e.g. a 15 second teaser cut on the drop (scripts/beat_grid.py).
+- **`retention-packaging-plan`**: Plans captions, cards, punch-ins and CTAs for a talking-head video as a cue sheet anchored to words, e.g. an 8 minute bike repair talk with a stronger first 30 seconds.
+- **`video-color-grade`**: Grades clips with local code and bakes each look into a .cube LUT, e.g. scripts/render_looks.py gives teal and orange to six clips, same length and audio.
+- **`text-behind-subject`**: Places title text behind a person with a matte and three layer composite, e.g. THE LAST TRAIN sitting between a woman and the platform wall.
+- **`seamless-motion-loops`**: Builds seamless code-made looping backgrounds in brand colors and renders them with a seam check (scripts/render-loop.mjs), e.g. a 12 second teal loop under a title card.
 
 <a id="10-finals"></a>
 ### 10 · Finals and verification
 
 The encoded file checked, finals sorted by category, title, aspect and language.
 
-- **`render-cut-verification`**: The last gate on the encoded file: strips across every cut, black and flash frames, lengths, loudness. `scripts/cut_strips.py`
-- **`media-path-verify`**: Every referenced file really on the drive; catches renamed and phantom volumes. `scripts/verify_media.py`
-- **`final-outputs-organizer`**: Finished videos into Category/NN-Title/aspect/[LANG] with measured aspect and stable numbers; copies only. `scripts/organize_finals.py`
+- **`render-cut-verification`**: Verifies the encoded video file at every cut, with loudness and stream checks (scripts/cut_strips.py), e.g. final.mp4 gets cut strips and a VERIFY.md.
+- **`media-path-verify`**: Verifies that every media path really exists on the real drive, finds remounted drives and phantom volumes, e.g. check a cut plan before export (scripts/verify_media.py).
+- **`final-outputs-organizer`**: Gathers every finished video into FINAL_OUTPUTS/<Category>/<NN>-<Title>/<aspect>/<LANG>, dry run first; e.g. sort a bike shop promo batch by aspect ratio and language (scripts/organize_finals.py).
 
 <a id="11-delivery"></a>
 ### 11 · Delivery and archive
 
 Packages checked for the client or platform, then the project archived and the drive cleaned.
 
-- **`delivery-package`**: Client or platform packages (YouTube, Shorts, TikTok, Reels, LinkedIn, X): spec checks, naming, captions, covers, checksums; never uploads. `scripts/deliver.py`
-- **`versions-and-archive`**: Stable final paths with old versions in `_previous/`, a space report, verified archiving; removal only to the Trash after a yes. `scripts/versions.py`
+- **`delivery-package`**: Checks finished videos against a client or platform's rules and builds a named package with captions, thumbnails and checksums (scripts/deliver.py), e.g. a teaser for Reels.
+- **`versions-and-archive`**: Keeps final paths stable and archives old versions with scripts/versions.py, e.g. a re-rendered promo.mp4 replaces the old one, which moves to _previous.
 
 <a id="12-promo"></a>
 ### 12 · Promos, trailers and motion
 
 A side track: films, trailers, posters, presentations and motion graphics made from the project.
 
-- **`cinematic-promo-film`**: A promo or brand film made like a short film: one feeling, one claim, product fidelity lock, gated paid steps, music-first edit.
-- **`otf-project-trailer`**: A trailer or teaser cut from the project's own approved frames and clips.
-- **`otf-presentations`**: Cinematic announcement, explainer and teaser videos in HyperFrames, with fonts tested for the language. `scripts/otf_context.py`
-- **`cinematic-poster-designer`**: Film posters built on one visual metaphor; text set in code. `scripts/compose_poster.py`
-- **`cinematic-motion-graphics`**: Graphics inside the film's look: period maps with routes, date stamps, press headlines, lower thirds, fact cards, timelines.
-- **`motion-graphics-director`**: Router for motion graphics: code route (Remotion) or video route, plus 46 composable animation blocks.
-- **`motion-style-core`**: The motion style sheet every motion piece follows.
-- **`motion-design-references`**: Motion reference library and how to read it.
-- **`motion-remotion-build`**: Builds motion graphics in Remotion code.
-- **`motion-video-route`**: Motion graphics through video models (collage, camera moves, big blocks).
-- **`code-motion-catalog`**: 3D motion graphics in code with three.js, no generation credits: Studio Product, Split-Flap Board, Layer Stack, Pass Explode, Lens Portal and Glass UI styles plus interactive realtime toggles and shop pages, with a stage and sound kit, a player and a headless renderer to MP4 with sound. `kit/render.mjs`
+- **`cinematic-promo-film`**: Gated workflow for 15 to 90 second cinematic promo films from AI imagery, e.g. a 30 second launch film for a ceramic coffee grinder with a product fidelity lock.
+- **`otf-project-trailer`**: Cuts a cinematic trailer or teaser from a project's own approved frames and clips on a measured music grid, e.g. a 15 second teaser for episode 3 of a lighthouse mystery.
+- **`otf-presentations`**: Turns a project into a short cinematic presentation or teaser with HyperFrames after understanding the context, e.g. a 30 second teaser for a bike repair app (scripts/otf_context.py).
+- **`cinematic-poster-designer`**: Designs film posters from a liked-references library: text-free key art, then title and credits set in code (scripts/compose_poster.py), e.g. a one-sheet for a night ferry short.
+- **`cinematic-motion-graphics`**: Film-look motion graphics (scripts/spec_lint.py, route_overlay.py): route maps, date stamps, lower thirds, e.g. an animated voyage map for a period documentary.
+- **`motion-graphics-director`**: Chooses CODE (Remotion) or VIDEO route per shot and sequences the motion skills, e.g. a bar chart goes to code and a collage intro to video models.
+- **`motion-style-core`**: Builds and locks a per-project style pack (fonts, palette roles, surface, edge, motion rules), e.g. a blueprint look for a bike frame film in STYLE-PACK.md.
+- **`motion-design-references`**: Sorts a motion project's references into STYLE and ASSET, builds the folder taxonomy and INDEX.md, e.g. 12 screenshots become a locked reference set.
+- **`motion-remotion-build`**: The Remotion route for charts and explainers with exact numbers, prop controls and flicker-free renders, e.g. a monthly price bar chart.
+- **`motion-video-route`**: Produces collage and explainer clips with video models from a locked style sheet, e.g. a paper collage push-in via image then video.
+- **`code-motion-catalog`**: Catalog and kit of three.js 3D motion styles with a renderer (kit/render.mjs), e.g. a Split-Flap ranking board for five coffee grinders rendered to MP4 with sound.
 - **`papercraft`** (third party, MIT, from [xikhar/papercraft](https://github.com/xikhar/papercraft)): A handcrafted pop-up book papercraft look in code for any subject: printed cardstock pieces that fold up on hinges, soft world-coloured shadows, a tilt-shift macro lens, calm hinge motion and paper sounds; three.js or Canvas/SVG/CSS, any format (16:9, 9:16, square, 4K), no image generation needed. `scripts/capture.py`
-- **`code-animation-kit`**: Animations for any subject in code: SVG skeleton rigs moved by pose tables (arm and lamp presets), card, text and line entrances in order, counters, a three.js "one among many" scene with your own builders, and a frame-accurate MP4 recorder. `kit/rig.js`, `kit/reveal.js`, `kit/crowd.js`, `kit/record.mjs`
-- **`pitch-strategy-story`**: The story and every line of a creative-strategy pitch: slide arc from the client's problem to the launch film, hook formula and hook cards, content formats, the "how every clip is built" test script, personal stories, a legacy backstory that names the film, and the text rules (every headline an idea for the client, no small labels, no invented numbers).
-- **`scroll-pitch-site`**: A pitch deck as a scroll-driven site: pinned stages with beat tables (colour drop floods the page, hands meet, one line per step, the product builds the logo, legacy reveal), SVG product scenes for deck slides, beat snaps, chapter rail, arrow and number keys, Skip and overview. `kit/engine.js`, `kit/demo.html`
-- **`site-to-pdf`**: A scroll site captured into a clean PDF: whole sections, chosen frames from pinned stages, tall sections split at an empty row, a footer band with a clickable link and a credit, PDF-only page edits. `scripts/capture.mjs`, `scripts/assemble.py`
-- **`plate-worlds`**: Any idea (a studio, a shop, a brand, a launch) as a scroll-driven 3D-feeling website built from generated photoreal plates: symmetric plates with chroma-green screens, keyed with an alpha mask and despill, filled with real content, and a scroll camera that pushes through the sets. One template, one `world.json` per idea. `scripts/key_screens.py`
-- **`reference-to-code-animation`**: Takes a motion reference (an X post, a screen recording) apart frame by frame into details (shape, material, light, motion, state change, sound), maps each detail to a three.js build trick, builds an interactive page, checks it and records clips. `scripts/intake.sh`
-- **`animation-project-manager`**: Plans the animation layer of a video: picks the best animation per beat from the catalogs, sets the rhythm and sound, writes one plan, routes the builds and checks the result.
+- **`code-animation-kit`**: Code-built animations with no credits (kit/rig.js, reveal.js, crowd.js, record.mjs): pose rigs, reveals, count-ups, crowd scenes, MP4 export, e.g. a lamp that lights up and counts to 4,200.
+- **`pitch-strategy-story`**: Writes the full story of a client pitch: arc, hook cards, formats and test script, e.g. an 18-slide pitch for a smart-oven maker saved as PITCH_STORY.md.
+- **`scroll-pitch-site`**: Turns a deck into a scroll-driven pitch site with pinned stages, snaps and chapter navigation (kit/engine.js), e.g. a 20 slide bakery deck.
+- **`site-to-pdf`**: Captures a scroll site and assembles a 16:9 PDF with a link footer (scripts/capture.mjs, assemble.py), e.g. a bakery pitch site as a clean PDF.
+- **`plate-worlds`**: Builds a scroll-driven 3D-feeling site from generated plates with keyed green screens (scripts/key_screens.py), e.g. a night coffee roastery you scroll through.
+- **`reference-to-code-animation`**: Takes a motion reference apart frame by frame (scripts/intake.sh) and rebuilds it in three.js, e.g. a glossy day/night toggle recording becomes an interactive page.
+- **`animation-project-manager`**: Plans which animation fits each beat of a video and writes ANIMATION_PLAN.md, e.g. a 60 second pitch for a smart thermostat mixing 3D chapters and fast blocks.
 
 ---
 
@@ -327,9 +328,9 @@ A side track: films, trailers, posters, presentations and motion graphics made f
 skills/          one folder per skill (SKILL.md + references/ scripts/ assets/)
 docs/            pipeline overview, the prompt style template, anim/ stage animations, plate-worlds/ images
 examples/        example jobs and sections files for manual-image-pack; plate-worlds/ two runnable sample worlds
-tools/           make_readme_anims.py — regenerates docs/anim/*.svg
-                 check_clean.sh — scans the repo for keys, personal paths and non-English text
-                 validate_skills.py — checks every skill (front matter, referenced files, scripts compile)
+tools/           make_readme_anims.py : regenerates docs/anim/*.svg
+                 check_clean.sh : scans the repo for keys, personal paths and non-English text
+                 validate_skills.py : checks every skill (front matter, referenced files, scripts compile)
 install.sh       installer for macOS / Linux / Git Bash / WSL
 install.ps1      installer for Windows PowerShell
 ```
@@ -340,6 +341,6 @@ Pull requests are welcome. Before you commit, run `tools/check_clean.sh` and `py
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 The take scoring, edge measurements and board mechanics in `dialogue-cut`, `dialogue-audio-finish` and `motion-graphics-director/references/BOARD-RECIPES.md` were studied in [YouTube-AI-Video-Editing-System](https://github.com/sirioberati/YouTube-AI-Video-Editing-System) by Sirio Berati (MIT) and rewritten for this pipeline.

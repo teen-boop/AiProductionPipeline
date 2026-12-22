@@ -1,21 +1,13 @@
 ---
 name: storyboard-camera-continuity-ledger
 description: >-
-  Reads a sequence's narrative/shot list, extracts the camera movement
-  within each shot and the transition type between consecutive shots
-  (push-in, pull-back, pan, tilt, crane, tracking, whip, match-cut,
-  straight cut, etc.), and persists them into a per-project continuity
-  ledger file — a small database other work (animation/video prompts,
-  editing, future sequences reusing the same locations) can read back
-  later instead of re-deriving camera logic from scratch. Also cross-checks
-  that image/video prompts written by other skills (`cinematic-prompt-writer`,
-  `storyboard-narrative-breakdown`, a project's own Lovart/Seedance prompt
-  skill) actually contain the bridging detail the ledger says a transition
-  needs. Works in any project — creates its own ledger file if none exists
-  yet. Use whenever camera movement or cut logic needs to be tracked,
-  reused, or checked across a sequence of shots. Triggers on camera
-  movement, track the cuts, continuity ledger, what transition happens
-  here, does this prompt have the bridge, camera database.
+  Extracts the camera movement inside each shot and the transition between shots (push-in, pan, crane, whip,
+  match-cut, straight cut) from a shot list into a per-project ledger file, and checks that prompts written by
+  other skills carry the bridging detail each transition needs. Use when camera movement or cut logic must be
+  tracked, reused for video prompts or editing, or verified across a sequence. Triggers - camera movement,
+  track the cuts, continuity ledger, what transition happens here, does this prompt have the bridge, camera
+  database. Example - "Log the camera for shots 1 to 6" gives a ledger row per shot with movement and
+  transition, plus a flag on any prompt missing its steam bridge.
 ---
 
 # Storyboard Camera Continuity Ledger
@@ -161,3 +153,15 @@ vocabulary closed so the ledger stays queryable.
 - Does not decide shot *size* (that's `storyboard-shot-selection`).
 - Does not track character/object physical *state* (that's
   `storyboard-continuity-tracker`).
+
+## Examples
+
+**Example 1: Log camera moves from a shot list**
+- Request: "Here is my 6 shot sequence. Record the camera moves and transitions so we can reuse them for the video pass."
+- What happens: The skill maps the source phrasing to its camera vocabulary (push-in, pan, crane, match-cut and so on) and writes one ledger row per shot with the movement and the transition to the next shot.
+  It creates the ledger file for the project if none exists.
+
+**Example 2: Check a prompt for its bridge**
+- Request: "Shot 3 ends on chimney smoke and shot 4 is a train. Does the shot 4 prompt carry the bridge?"
+- What happens: The skill reads the ledger entry for the 3 to 4 match-cut, which requires matching smoke in both shots.
+  It finds shot 4's prompt never mentions smoke, flags it, and states exactly what detail must be added, without writing the prompt itself.

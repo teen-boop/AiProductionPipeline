@@ -1,12 +1,13 @@
 ---
 name: music-beat-grid
 description: >-
-  Puts a music-driven edit (teaser, sizzle, showreel, montage, announcement) on a MEASURED beat grid: measures the track's real
-  period and downbeat phase (kick band, so off-beat hats cannot pull every cut half a beat late), maps the energy per bar to find
-  intro, riser, drop, break and return, splices the track to the target length on beat boundaries, lays chapters on the grid as a
-  frame-exact cut sheet (with an accelerating flurry before the ending), and checks finished cut times against the grid. Use when
-  the user says "cut it to the music", "on the beat", "beat sync", "make it 15/30 seconds with this track", "where is the drop",
-  "the cuts feel late", or when building a fast montage in otf-presentations or an NLE. Includes scripts/beat_grid.py.
+  Puts a music-driven edit (teaser, sizzle, montage, announcement) on a measured beat grid. Measures the track's
+  real period and downbeat phase from the kick band, maps energy per bar to find intro, riser, drop and return,
+  splices the track to the target length on beat boundaries, lays chapters on the grid as a frame-exact cut
+  sheet and checks finished cut times against it, using scripts/beat_grid.py. Use when cutting to music, making
+  a 15 or 30 second edit with a track, finding the drop, or when cuts feel late. Triggers - cut it to the music,
+  on the beat, beat sync, where is the drop, the cuts feel late. Example - 'make a 15 second teaser to this
+  track' gives a grid JSON and a cut sheet with frame numbers.
 user-invocable: true
 ---
 
@@ -127,3 +128,13 @@ baseline. Watch the delivery once with sound and once muted.
 - Never splice in the middle of a beat or without a short crossfade; a click at the join is a fail.
 - Never generate or buy music without a yes on the service and cost, and never lift music from a reference.
 - Never claim a cut is on the beat without running `snap` on the final cut times.
+
+## Examples
+
+**Example 1: Cut sheet**
+- Request: "Make a 15 second teaser for the bike shop to this track"
+- What happens: Runs beat_grid.py measure to get period and phase, finds the drop, runs beat_grid.py sheet with --length 15 --fps 24 and returns a frame-exact cut sheet, with an accelerating flurry before the end.
+
+**Example 2: Check cuts**
+- Request: "My cuts feel late, check them"
+- What happens: Runs beat_grid.py snap on your cut times, shows each cut's distance from the nearest beat and which ones to move.

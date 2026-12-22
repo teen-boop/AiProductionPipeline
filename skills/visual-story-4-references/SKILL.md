@@ -1,6 +1,12 @@
 ---
 name: visual-story-4-references
-description: STEP 4 of 8 in the sequential visual-story pipeline. The reference-building step. For each scene, extract every character, location, and recurring prop from the scene's prompt, and generate a locked reference sheet for each one using a single shared 4-part template (character / location / prop sheets all share the same structure). This is what keeps people, rooms, and objects consistent across scenes. Run AFTER visual-story-3-cast-world. Next step: visual-story-5-exposition.
+description: >-
+  Step 4 of 8 of the visual-story pipeline: extracts every character, location and recurring prop from each
+  scene and builds a locked reference sheet for each with one shared 4-part template, ending in a Production
+  Design Guide board. Use after the cast and world bible, to stop people, rooms and objects drifting between
+  scenes. Triggers - build reference sheets, lock the references, production design guide, character sheet,
+  location sheet, prop sheet. Example - "Build references for the bakery story" gives sheets for the baker,
+  the bakery and the map, plus one consolidated design guide board.
 ---
 
 # Visual story — Step 3: Reference sheets (characters, locations, props)
@@ -92,3 +98,15 @@ The story has a complete Production Design Guide: an approved design sheet for e
 location, and recurring prop, plus the consolidated board and the art-department notes. **Next:
 `visual-story-6-production` to generate scenes, or `visual-story-8-storyboard` to storyboard — both
 pull their look from this locked bible.**
+
+## Examples
+
+**Example 1: Build the sheets**
+- Request: "Build the reference sheets for every character, place and prop in the bakery story."
+- What happens: The skill extracts each character, location and prop from the scene prompts, builds a sheet for each with the shared template and runs a test batch before mass production.
+  It saves everything into the step 1 folder structure.
+
+**Example 2: Design guide board**
+- Request: "Combine them into one design guide."
+- What happens: The skill follows references/production-design-guide.md: polished per-item sheets first, then one board with CHARACTER DESIGN, PROPS, SET DESIGN and NOTES FOR ART DEPARTMENT.
+  Storyboarding only starts once this guide is locked.

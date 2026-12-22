@@ -1,12 +1,14 @@
 ---
 name: otf-presentations
 description: >-
-  OTF Presentations — turns a project into a short cinematic presentation, announcement or explainer video (HyperFrames:
-  HTML + GSAP → MP4), and UNDERSTANDS THE CONTEXT first: from the chat (purpose, audience, claims in the user's own words, must-show,
-  banned) and from the project's material (the director's reference frames and the source prompts embedded in them, the style lock, the
-  best project frames ranked by closeness to the look, videos, text docs). It also chooses FONTS that actually render the language
-  (Cyrillic coverage is tested, not guessed) and an ANIMATION vocabulary matched to the look. Use when the user asks for a presentation, announcement, teaser, launch or explainer video, "announcement", "presentation", "teaser",
-  "how does X work", or a video about the pipeline itself.
+  Turns a project into a short cinematic presentation, announcement or explainer video (HyperFrames, HTML plus
+  GSAP to MP4) and understands the context first: from the chat (purpose, audience, claims in the user's own
+  words, must-show, banned) and from the project's material (reference frames, style lock, best frames ranked by
+  closeness to the look, videos, text docs). Also chooses fonts that really render the language (Cyrillic
+  coverage is tested) and an animation vocabulary matched to the look. Use for presentations, announcements,
+  teasers, launches and explainers. Triggers - presentation, announcement, teaser, launch video, how does X
+  work. Example - 'a 30 second teaser for our new bike app' gives a context summary, a storyboard, then the
+  rendered MP4.
 user-invocable: true
 ---
 
@@ -240,3 +242,13 @@ timeline with `davinci-series-assembly`.
   - `style-lock-guard`: the look;
   - `frame-qc-contact-sheet`: checking frames;
   - `animation-effects-catalog` and the `motion-*` skills: motion vocabulary;
+
+## Examples
+
+**Example 1: Teaser from a project**
+- Request: "Make a 30 second teaser for the bike repair app"
+- What happens: Reads your brief and project material (scripts/otf_context.py), confirms purpose, audience and must-show lines, plans a storyboard, composes it in HyperFrames and renders the MP4.
+
+**Example 2: Multi-language explainer**
+- Request: "Explainer in English and Russian, check the fonts"
+- What happens: Tests that the chosen fonts render both languages, picks matching animation moves and renders one video per language with the same timing.

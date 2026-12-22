@@ -1,10 +1,13 @@
 ---
 name: frame-qc-contact-sheet
 description: >-
-  Fast, reliable QC of a batch of generated stills. Builds labelled contact sheets, start|end pair sheets for keyframe chains and face
-  crops next to the identity reference, and scans for black letterbox bars; then applies a fixed defect checklist and writes one
-  rejection line per failed frame. Use after every generation batch, before delivering frames into the storyboard, or when the user says
-  "check the frames", "collect the frames", "QC". Includes scripts: contact_sheet.py, pair_sheet.py, face_crops.py, trim_bars.py.
+  Fast, reliable QC of a batch of generated stills. Builds labelled contact sheets, start and end pair sheets
+  for keyframe chains and face crops next to the identity reference, scans for black letterbox bars, then
+  applies a fixed defect checklist and writes one rejection line per failed frame. Use after every generation
+  batch, before frames go into the storyboard, or when the user asks to check or collect the frames. Triggers -
+  check the frames, QC, contact sheet, collect the frames, pair sheet, black bars. Includes scripts
+  contact_sheet.py, pair_sheet.py, face_crops.py and trim_bars.py. Example - 'QC the 12 new kitchen frames'
+  gives one labelled sheet, face crops next to the reference and a list such as F07: extra hand, regenerate.
 user-invocable: true
 ---
 
@@ -107,3 +110,13 @@ For generated VIDEO, sample the first frame, frames every 0.5 s, and the frames 
 - Never deliver a frame you did not look at at full size when it shows hands, limbs, contact, a vehicle interior or text.
 - Never deliver a frame you did not look at. Deliver an explicit list of accepted files, never "everything in the folder".
 - A frame that was claimed by a worker before you changed its prompt comes back with the OLD prompt. Check its timestamp against your edit.
+
+## Examples
+
+**Example 1: QC a new batch**
+- Request: "QC the 12 new kitchen frames"
+- What happens: Builds a labelled grid with scripts/contact_sheet.py, checks each frame against the checklist and writes one rejection line per failed frame, for example F07: extra hand. Bars are found and trimmed with scripts/trim_bars.py.
+
+**Example 2: Check a keyframe chain**
+- Request: "Check the start and end frames of the sunset chain and Mara's face"
+- What happens: Builds start to end rows with scripts/pair_sheet.py --chain 3, then scripts/face_crops.py puts face crops next to Mara's reference. Mismatched frames get a rejection line.

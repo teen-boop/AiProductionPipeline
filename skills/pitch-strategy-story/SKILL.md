@@ -1,6 +1,13 @@
 ---
 name: pitch-strategy-story
-description: Build the story and every line of a creative-strategy pitch for a client (a deck, a scroll site and its PDF) - the slide-by-slide arc from the client's problem to the launch film, the hook formula and hook cards, the content formats, the "how every clip is built" test script, personal people-and-product stories, a legacy backstory that names the launch film, and the text rules that keep every headline an idea for the client. Use when asked to make a pitch, a creative strategy, a pitch deck or pitch page for a brand, to write hooks or a content concept for a pitch, to find the story or the plot of a campaign, or to rework a deck's structure or headlines. Triggers - pitch deck, creative strategy, pitch the strategy, hooks for the pitch, content concept, campaign story, launch film idea, how do we get noticed.
+description: >-
+  Builds the story and every line of a creative-strategy pitch for a client (deck, scroll site and its PDF):
+  the slide-by-slide arc from the client's problem to a launch film, hook cards in one formula, content
+  formats, a "how every clip is built" test script and text rules that keep each headline an idea for the
+  client. Writes 02_STRATEGY/PITCH_STORY.md. Use when asked for a pitch, creative strategy, pitch deck or
+  page, hooks for a pitch, or to rework a deck's structure or headlines. Triggers - pitch deck, creative
+  strategy, pitch the strategy, hooks for the pitch, content concept, campaign story, launch film idea.
+  Example - "pitch for a smart-oven maker" gives an 18-chapter arc with hook cards.
 ---
 
 # Pitch strategy story
@@ -68,3 +75,13 @@ Other families, use when they fit: "What if a [product] [could do the impossible
 
 ## Check before showing
 Read it as the client: does slide 1 name their real problem in their words? Does any line attack what they make? Is any number without a source? Is there a small label anywhere? Is the accent used before the turn?
+
+## Examples
+
+**Example 1: Pitch for a smart-oven maker**
+- Request: "We pitch a smart-oven company. Write the pitch story and hooks from their site and brief."
+- What happens: Settles who we pitch to, then fills the arc table (problem, nightmares, why the client, how do we get noticed, formats, test script, hook cards) in the client's own site words. Saves 02_STRATEGY/PITCH_STORY.md with sources and open facts to confirm.
+
+**Example 2: Rework headlines**
+- Request: "Slide 6 and 9 headlines feel like our process notes. Fix them."
+- What happens: Rewrites each headline as an idea for the client, removes small labels and any line attacking what the client makes, and flags numbers without a public source. Keeps the previous version and tells you to renumber slides and re-export the PDF.

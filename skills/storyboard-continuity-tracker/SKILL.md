@@ -1,6 +1,13 @@
 ---
 name: storyboard-continuity-tracker
-description: Tracks the physical state (position, pose, action) of the character, every recurring subject/object, and actively-handled props across a sequence of storyboard shots, and validates that each shot's starting state either matches the previous shot's ending state or is an explicit, shown, logical consequence of it. Use when building or ordering a multi-shot storyboard/raskadrovka, checking whether shot N+1 logically follows from shot N, or diagnosing why a shot sequence feels disconnected. Triggers on storyboard sequence, shot order check, continuity between frames, does the next shot follow, state jump between panels.
+description: >-
+  Builds a state ledger of position, pose and action for the character, recurring subjects and handled props
+  across the shots of a storyboard, then checks that each shot starts where the previous one ended or shows a
+  logical transition. Use when building or ordering a multi-shot storyboard, checking that shot N+1 follows
+  shot N, or diagnosing why a sequence feels disconnected. Triggers - storyboard sequence, shot order check,
+  continuity between frames, does the next shot follow, state jump between panels. Example - "Check my 8 shot
+  kitchen scene" gives a state table per entity and a note that the dog teleports from the rug to the bowl
+  between shots 3 and 4.
 ---
 
 # Storyboard Continuity Tracker
@@ -67,3 +74,15 @@ If a row shows a state with no shot explaining how it got there, that is the bug
 This is a text-level planning check and does not replace the image-generation-time rules in `loveart-video-animation` (master-shot chaining, conditional pose continuity, "recurring subjects follow the script not the master image"). Those rules keep a single generated image accurate to its own shot description; this skill keeps the sequence of shot descriptions accurate to each other before any image exists.
 
 After this text-level ledger is clean, run `scene-continuity-lock`: it turns the ledger into a CONTINUITY block inside every storyboard-panel prompt AND every final-frame prompt and QCs each generated panel/frame against it (seats, floor vs furniture, prop states, mirrored order on reverse shots, correct background wall from `location-room-map`).
+
+## Examples
+
+**Example 1: Find a teleporting subject**
+- Request: "Shot 3 has the dog lying by the chair, shot 4 has it drinking from a bowl across the room. Is that a problem?"
+- What happens: The skill builds the ledger with one row per tracked entity and one column per shot, filled with each entity's state at the end of that shot.
+  Shot 4's starting state does not follow from shot 3, so it flags the jump and proposes a bridging shot or an adjusted description.
+
+**Example 2: Check a handled prop**
+- Request: "She picks up a glass in shot 2 and the glass is gone in shot 5."
+- What happens: The skill adds the glass as a tracked prop and traces it through shots 2 to 5.
+  It reports the shot where the state breaks and the shot description to fix, before any panel is generated.

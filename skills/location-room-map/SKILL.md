@@ -1,6 +1,13 @@
 ---
 name: location-room-map
-description: Turns any location reference (usually one photo of one wall) into a COMPLETE, physically plausible room — a top-down floor plan, all four walls described and generated as separate wall references, every door/window/furniture piece fixed in place — so reverse shots, over-the-shoulder shots and close-ups always show the CORRECT wall behind the subject instead of repeating the one wall from the photo. Enforces architecture rules (windows on at most 2 walls, at least one door, one of each recurring object). Run once per interior location, after the location reference exists and before any coverage of that location. Use whenever a scene has more than one camera direction in a room, when a reverse/OTS shot is planned, when generations repeat the same background wall, or the user says "the background is always the same", "build the whole room", "location map", "where is the door", "reverse angle". Output in the user's language, prompts in English.
+description: >-
+  Turns one location reference, usually a photo of one wall, into a complete plausible room: a top-down floor
+  plan, all four walls described and generated as separate wall references, and every door, window and furniture
+  piece fixed in place. Reverse shots and close-ups then show the correct wall behind the subject. Enforces
+  architecture rules (windows on at most two adjacent walls, at least one door, one of each recurring object)
+  and writes ROOM_MAP.md. Use once per interior location before coverage. Triggers - build the whole room,
+  reverse angle, the background is always the same, where is the door, location map. Example - 'one photo of a
+  living room window wall' gives a floor plan, four wall references and ROOM_MAP.md.
 ---
 
 # Location Room Map
@@ -50,3 +57,13 @@ No windows on this wall. [Exactly one TV.] Same room height and wooden floor as 
 - Every coverage prompt for this location gets a `BACKGROUND:` line naming the wall behind the subject and attaches that wall reference **instead of** the generic room photo.
 - Storyboard panels and shots also carry a one-line ROOM DENSITY description of the visible wall and attach the room reference, so even pencil panels show the same furnished room, not an empty box.
 - `scene-continuity-lock` reads the seat map and camera table from `ROOM_MAP.md`.
+
+## Examples
+
+**Example 1: Build a room**
+- Request: "Here is one photo of the living room window wall, build the whole room"
+- What happens: Inventories the photo, drafts an ASCII floor plan with N as the photo wall, writes a locked paragraph per wall, generates the missing walls and saves them as REF-LIVING-DAY-WALL-S and so on, then writes ROOM_MAP.md.
+
+**Example 2: Reverse shot**
+- Request: "The reverse shot behind the sofa shows the window again"
+- What happens: Looks up the camera table in ROOM_MAP.md, finds the wall behind the sofa and adds a BACKGROUND line plus that wall reference to the coverage prompt.

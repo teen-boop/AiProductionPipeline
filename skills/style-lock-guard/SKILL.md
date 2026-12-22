@@ -1,13 +1,13 @@
 ---
 name: style-lock-guard
 description: >-
-  Always-on guard that keeps the director's LOOK from silently disappearing or being overwritten. Locks the look to the director's own
-  reference frames and the source prompt embedded in them (e.g. Midjourney/Krea PNG metadata), lints EVERY image prompt before it is
-  sent (required style phrases present, no contradicting grade phrases like "no golden hour / desaturated / lifted blacks", the style
-  frames attached LAST), gates the generation runner on that lint, and measures every result against the references to catch the
-  "flat, grey, mediocre" look (washed-out colour, no warm light accents, milky blacks). Use when starting any image work in a project,
-  before sending any prompt (including change-to / keyframe / fix prompts), when the user says a frame "doesn't look cinematic",
-  "looks mediocre", "not like the reference", or "the style prompt got lost".
+  Locks a project's look to the director's own reference frames with scripts/style_lock.py, lints every prompt
+  for required and forbidden style phrases before it is sent, and measures results (contrast, shadow depth,
+  saturation, warm accents) against the references. Use at project start or when new references arrive, before
+  sending any prompt, and when results come out flat or off-style. Triggers - style lock, lint prompts, style
+  drift, flat grey frames, not cinematic, match the references. Example - "Lock the look from these 3 key
+  frames" gives STYLE_LOCK.json with measured stats, required phrases and forbidden phrases, then a lint gate
+  on every prompt.
 user-invocable: true
 ---
 
@@ -90,3 +90,15 @@ python3 scripts/style_lock.py compare STYLE_LOCK.json RESULT.png [RESULT2.png â€
   target.
 - A style block is never shortened in change-to, keyframe or fix prompts. The lint enforces this.
 - A new reference from the director means `init` again, and a re-lint of everything pending.
+
+## Examples
+
+**Example 1: Lock the look**
+- Request: "Here are three key frames from the director. Lock the look for the exteriors."
+- What happens: The skill runs style_lock.py init STYLE_LOCK.json with the three frames, prints the source prompt embedded in each one and measures contrast, tonal range, shadow depth and warm accents.
+  It then edits the required and forbidden phrase lists in STYLE_LOCK.json.
+
+**Example 2: Lint before sending**
+- Request: "Check this prompt pack before I send it to the generator."
+- What happens: The skill runs style_lock.py lint on the prompt file and pack folder and fails any prompt that misses a required phrase or contains a forbidden one.
+  After generation it measures each result against the references and reports which frames drifted.

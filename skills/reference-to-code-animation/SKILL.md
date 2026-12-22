@@ -1,6 +1,14 @@
 ---
 name: reference-to-code-animation
-description: Turns a motion reference (an X / Twitter post, a screen recording, a Dribbble-style UI video, a product clip) into the same kind of animation built in code with three.js. Fetches the post and its video, cuts it frame by frame (contact sheets, split-screen quadrants, transition strips), breaks every piece down into details (shape, material, light, the moving object, press / hover / release motion and timing, state change, particles, UI, sound) and writes what makes it look good BEFORE building. Then maps each detail to a build trick, builds a local interactive page or a rendered clip, checks it in the browser (console, phone width), records MP4 clips with scripted mouse moves, and offers to add the result to code-motion-catalog as a style card. Use when the user pastes a link or a video and says "make animations like this", "build these buttons / toggles / cards in 3D", "take this reference apart and do the same", "study this frame by frame", or "add this style to the catalog". Triggers - reference to animation, recreate this UI animation, 3D buttons like this, interactive three.js demo from a reference, break the reference into details.
+description: >-
+  Turns a motion reference (a social post, screen recording, UI video or product clip) into the same kind of
+  animation built in code with three.js. scripts/intake.sh fetches the video and cuts contact sheets and
+  transition strips. Every piece is broken down (shape, material, light, motion timing, state change, sound)
+  into REFERENCE_ANALYSIS.md before building, each detail maps to a build trick, and the result is a local
+  interactive page or MP4 clips, checked in the browser. Use when a user pastes a link or video and wants it
+  recreated. Triggers - reference to animation, recreate this UI animation, 3D buttons like this, build these
+  toggles in 3D, break the reference into details. Example - "recreate this toggle video" gives an analysis, a
+  three.js page and clips.
 ---
 
 # Reference to code animation
@@ -60,3 +68,13 @@ Show stills and clips to the user, then STOP for feedback.
 ## 7. Catalog
 If the user likes it, offer to add each piece to `code-motion-catalog/references/CATALOG.md` as a style card (look, idea
 that makes it work, build, motion, pitfalls, good for), in English, without project names. Do it only on a yes.
+
+## Examples
+
+**Example 1: Recreate a toggle**
+- Request: "Here is a screen recording of a glossy day/night toggle. Build the same thing in code."
+- What happens: Runs scripts/intake.sh to produce sheet.jpg, stills and transition strips, then fills the breakdown template and saves 00_BRIEF/REFERENCE_ANALYSIS.md with 5 to 8 points on what makes it look good. It builds the page from the kit into 04_EDIT/interactive/ with invented names and copy, and checks console and phone width.
+
+**Example 2: Clips and catalog**
+- Request: "Record a clip of it and add the style to the catalog."
+- What happens: Records MP4 clips with scripted mouse moves into 05_FINAL_OUTPUTS/clips/. After a yes it adds the result to code-motion-catalog as a style card.

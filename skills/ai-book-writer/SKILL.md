@@ -1,20 +1,14 @@
 ---
 name: ai-book-writer
 description: >-
-  Scene engine for writing a book (novel, novella, long-form fiction) with an AI co-writer. Every scene runs
-  through Dan Harmon's 8-beat Story Circle for its shape, and every joint between beats is welded with the
-  "therefore / but" causality rule, never "and then". Works at three nested scales (book, chapter, scene) and in
-  six modes: BUILD a new scene (card first, prose second, prose written in the book's own language once the card is
-  approved), AUDIT existing prose (dead joints, missing beats, cheap prices, flat circles, plus prose-level checks:
-  POV, tense, enter late, show don't tell, dialogue; includes a stdlib prose linter), CHAPTER / BOOK structure,
-  STUCK ladder, RESUME from a BOOK_LEDGER.md, and SCREEN, which turns an approved scene into a shot list and a
-  reference list for an AI visual pipeline. Cards and reports are in English; the prose can be in any language
-  (English and Russian linter rules built in). Reads an optional private per-book profile (bible, tone, canon) from
-  the writer's project. Use whenever the user is writing, planning, fixing or stuck on a book scene or chapter, asks
-  for a scene card, beat breakdown, chapter outline or book structure, asks "why doesn't this scene work", wants a
-  draft checked, wants to continue a book from where it stopped, or wants a chapter turned into shots. Triggers on
-  write my novel, book scene, scene card, story circle, Harmon circle, therefore but, chapter outline, beat
-  breakdown, audit my chapter, the scene drags, I'm stuck, continue the book, book ledger, chapter to storyboard.
+  Scene engine for writing a novel or long fiction with an AI co-writer. Every scene gets its shape from the
+  8-beat Story Circle and its joints from the "therefore / but" rule. Six modes: BUILD a scene (card first,
+  prose after approval), AUDIT prose (dead joints, flat circles, plus scripts/prose_lint.py), CHAPTER / BOOK
+  structure, STUCK, RESUME from a BOOK_LEDGER.md, and SCREEN (scene to shot list). Cards are in English, prose
+  can be in any language. Use when writing, planning, fixing or stuck on a book scene or chapter. Triggers -
+  write my novel, scene card, story circle, therefore but, chapter outline, beat breakdown, audit my chapter,
+  the scene drags, I'm stuck, continue the book. Example - "Scene card for Mara the lighthouse keeper finding a
+  radio" gives an 8-beat card.
 ---
 
 # AI Book Writer
@@ -170,3 +164,13 @@ and `cinematic-prompt-writer`.
 - `references/example.md`: an original three-scene story worked end to end, with an audit and its fix.
 - `scripts/prose_lint.py`: stdlib prose linter (connectors, telling, beat weight, tense mix, POV drift).
 - `profiles/README.md`: how to add a private per-book profile in your own project.
+
+## Examples
+
+**Example 1: Build a scene card**
+- Request: "Build a scene card: Mara, a lighthouse keeper, finds a radio washed ashore."
+- What happens: Runs mode A. Writes the 8-beat card with a therefore or but at every joint and the price Mara pays. Waits for approval before writing any prose.
+
+**Example 2: Audit a draft chapter**
+- Request: "Why does my chapter 3 drag? Here is the draft."
+- What happens: Runs mode B: maps the draft onto the circle, flags dead joints and missing beats, and runs python3 scripts/prose_lint.py on the file. Returns a report with the weakest joints and suggested fixes, no rewrite unless asked.

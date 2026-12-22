@@ -1,6 +1,12 @@
 ---
 name: visual-story-6-production
-description: STEP 6 of 8 in the sequential visual-story pipeline. Scene production. Builds the STYLE LOCK block, establishes master shots, generates every mini-scene's coverage attaching the locked character/location/prop references, uses the "Change to..." technique for sequential shots, and propagates continuity/weather across a scene. Run AFTER visual-story-5-exposition (reference sheets built). Next step: visual-story-7-platform-qc.
+description: >-
+  Step 6 of 8 of the visual-story pipeline: writes the STYLE LOCK block, makes a master shot per scene,
+  generates every mini-scene's coverage with locked references attached, and uses "Change to..." for
+  sequential shots plus a scene continuity lock. Use after the references and establishing shots exist and
+  scene stills are needed. Triggers - scene production, style lock block, master shot, coverage, change to,
+  generate the scene. Example - "Produce scene 3" gives a scene state sheet, a master shot and 5 coverage
+  stills with the same chairs, light and props.
 ---
 
 # Visual story — Step 4: Scene production
@@ -71,3 +77,15 @@ beat.
 
 Every scene's coverage is generated against the locked style + references. **Next:
 `visual-story-7-platform-qc` — platform operation notes and the QC pass before delivery.**
+
+## Examples
+
+**Example 1: Produce a scene**
+- Request: "Produce scene 3 in the bakery."
+- What happens: The skill runs scene-continuity-lock for the scene state sheet, pastes the STYLE LOCK block verbatim and makes the master shot.
+  It then generates each mini-scene with the character, location and prop references attached and a prompt series per mini-scene.
+
+**Example 2: Next beat**
+- Request: "Now she turns and looks at the oven."
+- What happens: The skill writes a "Change to" prompt that takes the approved frame as input and changes only the next beat.
+  The weather, light and prop states are carried over from the previous shot.

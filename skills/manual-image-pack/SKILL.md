@@ -1,21 +1,13 @@
 ---
 name: manual-image-pack
 description: >-
-  Hand-generation workflow for image frames — the image counterpart of the
-  video-prompt pipeline. When automated generation is slow, blocked or too
-  expensive, this skill turns every frame still to be made into a ready-to-use
-  folder: PROMPT.txt to copy, the reference images already copied in and
-  numbered in attach order, INFO.txt with what/how many/where, and a slot for
-  the result (RESULT_1.png …). Then it collects the user's finished frames back
-  into the project (format check, auto-crop of thin black bars, correct file
-  names in the correct folders), unblocks change-to frames that were waiting for
-  them, QCs them by eye, and wires them into the storyboard and the per-frame
-  video prompts (with an automatic COLOUR LOCK). Use whenever the user says they
-  will generate images themselves/by hand, asks for a folder with prompts and
-  references, asks to "collect/take the frames", or drops RESULT files into the
-  pack. Triggers on manual generation, generate by hand, prompt + references
-  folder, collect the frames, take the frames, place the frames, I generated
-  the images.
+  Hand-generation workflow for image frames. When automated generation is slow, blocked or too expensive, it
+  turns every frame still to be made into a ready folder with PROMPT.txt, the reference images copied in and
+  numbered in attach order, INFO.txt and a slot for RESULT_1.png. Then it collects the finished frames back into
+  the project (format check, thin black bar crop, correct names), unblocks change-to frames, QCs them and wires
+  them into the storyboard and video prompts. Uses scripts/build_pack.py and intake.py. Use when the user
+  generates images by hand. Triggers - generate by hand, prompt and references folder, collect the frames, I
+  generated the images. Example - 'give me a folder per frame' gives MANUAL_GEN with one folder per job.
 user-invocable: true
 ---
 
@@ -150,3 +142,13 @@ the real start frame copied in, then rebuild the pack.
 - Never overwrite an existing project frame. Intake takes the next free index, and replacements happen only through the storyboard manifest.
 - Keep the API keys of any generation service out of every file in the pack.
 - Never auto-delete the user's results. Rejected frames go to `_rejected/`, not the bin.
+
+## Examples
+
+**Example 1: Build the pack**
+- Request: "I will generate the 8 pier frames by hand, prepare the folders"
+- What happens: Writes a jobs JSON, runs scripts/build_pack.py, and creates one folder per frame in MANUAL_GEN with PROMPT.txt, numbered reference images, INFO.txt and an empty result slot.
+
+**Example 2: Collect results**
+- Request: "I dropped the RESULT files in, take them"
+- What happens: Runs scripts/intake.py --dry-run, then for real: checks format, crops thin black bars, files the frames under the right names, unblocks waiting change-to frames and wires them into the storyboard.

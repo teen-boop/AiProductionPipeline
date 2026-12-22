@@ -1,6 +1,14 @@
 ---
 name: cinema-director-v3
-description: "Cinema director v3 for Seedance 2.0/2.5 and Higgsfield video prompts. Supersedes earlier cinema-director versions — prefer this one. Establishes the target Seedance version first, since 2.0 caps at 9 image references and 15 seconds while 2.5 allows 50 and 30. Writes production-grade multi-shot prompts on a locked 16-slot spine: shot header, Style Prefix, NO ON-SCREEN TEXT, CRITICAL blocks, Assets, Geometry Map, First Frame, lens locks in FOV degrees, Camera, Light and Colour, Atmosphere, timecoded Action Timing, Physics, Acting, Audio, and a Locks chain. Covers 8K photoreal capture, true-gravity physics, source-bound atmosphere, a dialogue protocol that stops the model inventing its own lines, microphone-proximity audio, hardened music suppression, and the lipsync protocol for attached tracks. Includes an IMPRESSIVE MOTION layer: camera ownership and a camera arc, contrast and escalation with one peak stillness, measured near-misses, body spec + per-movement pose dictionary + anti-ragdoll, contact reactions, face-visibility plan, task-trigger-reaction behaviour, wardrobe state changes, a specific living world, time-pinned light, an ordered SFX score with silence, and a closing recap line. Also covers edited sequences of one-take scenes (absolute cut list, global reference numbering, one sheet per look), ACTING TASK blocks (want, stakes, obstacle, attention — play the action, not the emotion), already-in-progress openings, assigned hands and real mechanics, and making the impossible an ordinary measured fact (deadpan, fully formed in frame one, proven by shadows, end state locked). Use whenever the user wants a Seedance or Higgsfield video prompt, a music video shot, a dialogue or performance scene, a lipsync sequence, an action sequence, or asks to break a scene into shots for video generation."
+description: >-
+  Writes production-grade multi-shot video prompts for Seedance 2.0 and 2.5 and Higgsfield on a locked 16-slot
+  spine: header, style prefix, no-on-screen-text, critical blocks, assets, geometry map, first frame, optics,
+  camera, light, atmosphere, timecoded action, physics, acting, audio and locks. It asks the target version
+  first (2.0 caps at 9 references and 15 s, 2.5 allows 50 and 30 s). Includes dialogue and lipsync protocols, an
+  impressive-motion layer and a pre-delivery pass. Delivers a bold title, a numbered reference list and one code
+  block. Use before writing any Seedance or Higgsfield video prompt. Triggers - Seedance prompt, video prompt,
+  multi-shot prompt, cinematic video prompt. Example - "8 s garage walk, Seedance 2.5" gives the full prompt for
+  one shot with its references.
 ---
 
 # Cinema Director v3 — Seedance 2.5 / Higgsfield Prompt Grammar
@@ -934,3 +942,13 @@ The bible answers *who and what world*. This skill answers *how it is shot*. Nev
 | Faces averaging or blending | two references are teaching the same thing — cut one |
 | Long take compressing into the first third | declare the shot budget in the header, rebuild as 2.5–4s beats |
 | Identity drifting late in a long 2.5 take | add an anchor reference named in every beat, repeat the lens lock per beat |
+
+## Examples
+
+**Example 1: One shot on 2.5**
+- Request: "Write a Seedance prompt: a courier walks through an underground garage, 8 seconds."
+- What happens: Asks for the version if it was not stated, then writes the 16-slot spine with timecoded Action Timing and a Locks chain. Delivers the title with runtime, the numbered reference list and one fenced prompt block.
+
+**Example 2: Too long for 2.0**
+- Request: "Same scene but 24 seconds, on Seedance 2.0."
+- What happens: Notes the 15 second ceiling and splits the scene into two full prompts. It budgets the 9 reference slots, characters first, then props, then the environment plate, and delivers both blocks.

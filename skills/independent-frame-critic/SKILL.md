@@ -1,16 +1,13 @@
 ---
 name: independent-frame-critic
 description: >-
-  An outside-eyes review loop for a batch of generated stills or video clips. The agent that wrote the prompts stops seeing their
-  flaws, so a FRESH reviewer (a subagent, a second session, another model or a person) gets only the references, the frames and one
-  intent line per frame, never the prompts or our reasoning. It scores the batch 1-10 on eight fixed categories, names at most five
-  fixes ranked by damage, and gives every frame a keep / fix / reject verdict. A batch passes at no category below 6 and a mean of 7
-  or more; rounds are logged, capped, and stopped when three rounds in a row fail to beat the best one. Use after mechanical QC
-  (frame-qc-contact-sheet) and before frames go into the storyboard, the hand-off folder or a video prompt; when the user says "get a
-  second opinion", "critique this batch", "independent review", "fresh eyes", "is this good enough", "why does it still look off";
-  or when you have fixed the same batch twice and it still is not landing. Every frame with a locked face also gets the
-  identity triple check (same-scale crops, a fresh critic, then in context at delivery size). Includes scripts/critic_log.py
-  and scripts/face_compare.py.
+  An outside-eyes review loop for a batch of generated stills or clips. A fresh reviewer (a subagent, a second
+  session, another model or a person) gets only the references, the frames and one intent line per frame, never
+  the prompts. It scores the batch 1 to 10 on eight fixed categories, names at most five fixes ranked by damage
+  and gives each frame keep, fix or reject. Rounds are logged with scripts/critic_log.py and capped. Frames with
+  a locked face also get an identity triple check. Use after mechanical QC and before frames go into the
+  storyboard. Triggers - second opinion, critique this batch, fresh eyes, is this good enough. Example -
+  'critique the 10 lighthouse frames' gives scores and a keep, fix or reject verdict per frame.
 user-invocable: true
 ---
 
@@ -212,3 +209,13 @@ the project's `NOTES.md`. If it is a reusable model failure, add it to `generati
 - Never keep iterating after STALLED or CAPPED. Report and ask.
 - Never deliver a frame you have not looked at yourself, whatever the reviewer said.
 - Never send more than 8 frames in one round, and never send frames without their intent lines.
+
+## Examples
+
+**Example 1: Review a batch**
+- Request: "Critique the 10 lighthouse frames before they go into the storyboard"
+- What happens: Builds a critic packet with references, frames and one intent line each, runs a fresh reviewer, and logs the scores with critic_log.py add. Output is eight category scores, up to five ranked fixes and a verdict per frame.
+
+**Example 2: Stuck batch**
+- Request: "I fixed this batch twice and it still looks off"
+- What happens: Compares the logged rounds, applies the stop rule (three rounds in a row that do not beat the best) and reports which round to keep and what to change in the references.

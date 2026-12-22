@@ -1,20 +1,14 @@
 ---
 name: seedance-prompt-writer
 description: >-
-  Writes production-grade Seedance 2.0/2.5 video prompts on a locked 16-slot
-  spine (header, style prefix, no-on-screen-text, CRITICAL blocks, assets,
-  geometry map, first frame, FOV-degree optics, camera, action timing,
-  physics chain, acting, audio, locks), merged with this project's
-  mandatory rules: NO MUSIC, English-by-default, every prompt fully
-  standalone (no citations to other clips), percentage-based color doctrine
-  tied to a physical source, and shot-size reasoning from
-  storyboard-shot-selection. @tags identify which reference image to attach
-  and live ONLY in the reference list above the prompt, never inside the
-  prompt body - the body uses plain visual descriptors instead. Use
-  whenever writing, rewriting, or reviewing a Seedance prompt for this
-  project. Triggers on write a seedance prompt, seedance scene, FOV, shot
-  blocking, CRITICAL block, physics chain, dialogue protocol, seedance
-  formatting, build a shot.
+  Writes production-grade Seedance 2.0/2.5 video prompts on a locked 16-slot spine (header, style prefix, no
+  on-screen text, CRITICAL blocks, assets, geometry map, first frame, FOV optics, camera, action timing,
+  physics chain, acting, audio, locks), merged with project rules: no music, English by default, every prompt
+  fully standalone, a percentage color doctrine tied to a physical light source and shot-size reasoning.
+  Reference @tags live only in the reference list above the prompt, never in its body. Use when writing,
+  rewriting or reviewing a Seedance prompt. Triggers - write a seedance prompt, seedance scene, FOV, shot
+  blocking, CRITICAL block, physics chain, dialogue protocol. Example - "a 10 second shot of Mara lighting a
+  lamp" gives a full spine prompt.
 ---
 
 # Seedance Prompt Writer (project-merged, v2)
@@ -249,3 +243,13 @@ project's Seedance-generates-its-own-speech scenes).
 - Physics chain present when anything has mass/contact/impact?
 - AUDIO carries the full music-suppression tail (not a bare "no music")?
 - LOCKS is an ordered positive chain, doesn't restate CRITICAL blocks?
+
+## Examples
+
+**Example 1: New shot prompt**
+- Request: "Write a Seedance prompt: Mara, a lighthouse keeper, lights the lamp at dusk, 10 seconds, slow push-in."
+- What happens: Picks the target version first, then fills the spine in order: style prefix, CRITICAL blocks, assets, geometry map, first frame, FOV-degree optics, camera, timed action and physics chain. It lists the reference @tags above the prompt only and keeps the body in plain visual descriptors.
+
+**Example 2: Repair a prompt**
+- Request: "This prompt has a spoken line and the voice keeps changing."
+- What happens: Applies the dialogue protocol and speech length and voice lock rules, runs the repair pass and the project checklist, and returns a standalone prompt with no citations to other clips.

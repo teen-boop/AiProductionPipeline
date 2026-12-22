@@ -1,13 +1,14 @@
 ---
 name: cinematic-poster-designer
 description: >-
-  Designs striking, cinematic and unusual film posters for a project — one strong visual metaphor (an object replacing a head, a
-  silhouette window, shard cut-outs, a lone figure in fog, a single colour field, the one sharp person in a blurred crowd) plus clean
-  film typography. Learns the look ONLY from the user's favourite poster references (a curated LIKED list that grows over time),
-  keeps a catalogue of poster devices and typography layouts, generates the key art without any text, then lays the title, tagline,
-  credits and date in code (scripts/compose_poster.py) so the lettering is always perfect. Outputs 2:3 one-sheets plus 4:5 and 9:16
-  versions. Use when the user asks for a poster, key art, a one-sheet, a cover or a thumbnail for a film, episode, promo or character;
-  or when they add new poster references they like.
+  Designs cinematic, unusual film posters: one strong visual metaphor (an object replacing a head, a silhouette
+  window, shard cut-outs, a lone figure in fog, one sharp person in a blurred crowd) plus clean film typography.
+  It learns the look only from the user's liked poster references, keeps a catalogue of poster devices and
+  layouts, generates key art with no text, then sets title, tagline, credits and date in code with
+  scripts/compose_poster.py so lettering is always perfect. Outputs 2:3 one-sheets plus 4:5 and 9:16 versions.
+  Use when asked for a poster, key art, one-sheet, cover or thumbnail for a film, episode or promo, or when new
+  poster references are added. Triggers - poster, key art, one-sheet, cover art. Example - "poster for a short
+  film about a night ferry" gives three concepts, then final posters.
 user-invocable: true
 ---
 
@@ -86,3 +87,13 @@ python3 scripts/compose_poster.py ART.png OUT.jpg --title "FILM TITLE" --layout 
 - Never let the image model draw the title or credits.
 - Never use a reference the user has not marked as liked to steer the style.
 - Never fill the poster edge to edge with detail; the negative space is the design.
+
+## Examples
+
+**Example 1: Poster for a short film**
+- Request: "Poster for my short film The Last Ferry, a night crossing."
+- What happens: Studies the liked references, proposes three device concepts and waits for a pick. Generates text-free key art at 2:3, then runs scripts/compose_poster.py to set title, tagline and credits. Exports 2:3, 4:5 and 9:16 versions after a thumbnail test.
+
+**Example 2: Add liked references**
+- Request: "I like these three posters, add them."
+- What happens: Adds them to the LIKED list, notes the devices and typography layouts they use and uses them as the look source for the next poster.

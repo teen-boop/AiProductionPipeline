@@ -1,6 +1,13 @@
 ---
 name: plate-worlds
-description: Plate Worlds - turns any idea (a studio, a shop, a brand, a portfolio, a product launch, a venue) into a scroll-driven 3D-feeling website built from generated photoreal PLATES instead of a 3D engine. Generates a set of symmetric one-point-perspective plates (top-down opener, overview, one plate per set) with every screen painted pure chroma green, keys the screens out with a script (rectangles in percent, a full-frame alpha mask so people and objects in front stay in front, green spill removed), fills the screens with real content (images, videos, text cards) that cycle and open in a player, and flies a camera through the plates on scroll (push-in arrive, slow drift hold, push-out toward the next set). One template, one world.json per idea, so several ideas can be tried side by side cheaply. Use when the user asks for a 3D website, a walk-through site, a studio / showroom / venue as a website, "my work on screens inside a place", "generate different ideas in 3D", scroll that feels like a camera, or when a three.js scene looks like a toy or a spaceship and a photoreal look is needed. Triggers - plate world, 3D site from images, walk-through website, studio website, showroom site, screens in a generated room, idea in 3D, scroll camera through a place.
+description: >-
+  Turns an idea (a studio, shop, brand, portfolio or venue) into a scroll-driven, 3D-feeling website built
+  from generated photoreal plates instead of a 3D engine. Writes a world brief, plate prompts with pure chroma
+  green screens, keys the screens with scripts/key_screens.py (percent rectangles, alpha mask, despill), fills
+  them from a world.json and flies a camera through the plates on scroll. Use for a 3D or walk-through site, a
+  studio or showroom as a website, or when a three.js scene looks like a toy. Triggers - plate world, 3D site
+  from images, walk-through website, showroom site, screens in a generated room, scroll camera. Example - "a
+  night coffee roastery site" gives 4 plates, keyed screens and a scrolling site.
 ---
 
 # Plate Worlds
@@ -110,3 +117,13 @@ to try as another world.json.
 - `template/world.example.json` - a complete sample world.
 - `references/PLATE_PROMPTS.md` - prompt recipe for opener, overview and set plates.
 - `references/LESSONS.md` - general lessons (why plates and not a code-built 3D scene, faces, green, symmetry).
+
+## Examples
+
+**Example 1: Roastery site**
+- Request: "Make a scroll site for a night coffee roastery where each screen shows one coffee."
+- What happens: Writes the world brief and waits for a yes, then prompts an opener plus one plate per set with green screens. key_screens.py outputs the keyed plate, phone plate and mask, and world.json plus template/index.html become a site checked on desktop and phone.
+
+**Example 2: Second idea, same template**
+- Request: "Try a record shop version of the same site."
+- What happens: Reuses template/index.html and writes a new plate set and world.json. Both ideas load through the ?world= parameter so they can be compared side by side, and a contact sheet of the holds goes to the user before anything is published.

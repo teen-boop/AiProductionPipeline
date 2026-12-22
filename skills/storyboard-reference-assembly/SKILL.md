@@ -1,6 +1,13 @@
 ---
 name: storyboard-reference-assembly
-description: Assembles and verifies the complete set of locked reference images (character, recurring subjects/objects, exact location angle, props/details) that must be attached to a storyboard panel or shot before it is generated. Use when building a storyboard/raskadrovka, writing per-panel or per-shot prompts, deciding which reference images to attach, or checking whether a generated panel actually matches the project's canonical assets. Triggers on storyboard panel, raskadrovka, which references to attach, missing prop reference, panel doesn't match the reference, shot reference check.
+description: >-
+  Assembles and verifies the full set of locked reference images (character, recurring subjects, exact
+  location angle, props and details) that must be attached to each storyboard panel before generation, by
+  reading the project's locked-reference index. Use when building a storyboard, writing per-panel prompts,
+  deciding which references to attach, or checking that a generated panel matches the canon assets. Triggers -
+  storyboard panel, which references to attach, missing prop reference, panel does not match the reference,
+  shot reference check. Example - "Panel 5: she opens the laptop in the study" gives a list: character sheet,
+  study wall B, desk lamp and bookshelf details, laptop prop.
 ---
 
 # Storyboard Reference Assembly
@@ -107,3 +114,15 @@ rejected for this reason). To prevent it:
 ## Output
 
 Before generation, output the full manifest for every panel in the batch, so a human (or a follow-up check) can scan it in one pass and confirm nothing that should be attached was left out.
+
+## Examples
+
+**Example 1: References for one panel**
+- Request: "Panel 5: she opens the laptop at her desk in the study. What do I attach?"
+- What happens: The skill reads the locked-reference index in full, then lists every asset the panel needs: character sheet, the exact study wall for the camera direction, the lamp, the bookshelf and the laptop prop.
+  It names the role of each image in the prompt and flags any asset missing from the index.
+
+**Example 2: Panel came out with the wrong room**
+- Request: "The panel shows a different bookshelf and window than our study."
+- What happens: The skill checks the panel against the index and finds the room reference was not attached because the one-line shot description did not re-list the room's objects.
+  It re-lists the objects, attaches the canon room image and marks the old panel for regeneration.

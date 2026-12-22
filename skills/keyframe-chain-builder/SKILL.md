@@ -1,12 +1,13 @@
 ---
 name: keyframe-chain-builder
 description: >-
-  Builds KEYFRAME CHAINS (K1 → K2 → K3) for micro-stories and transitions that a video model (Kling, Seedance, Veo) plays as first + last
-  frame pairs. Each next keyframe is generated FROM the previous one ("change to"), so place, people, light and lens stay identical while
-  the moment moves forward. Enforces physical realism, forward-moving time (nobody frozen in the same pose), a locked camera side and
-  subject orientation, and the full cinematic style + grade reference on EVERY keyframe — not only the first. Use when the user asks for
-  keyframes, micro-stories, "change to" frames, start/end frames, time-of-day transitions (sunset → night, day → overcast), reveal shots,
-  or any sequence that will be animated as first + last frame pairs.
+  Builds keyframe chains (K1, K2, K3) for micro-stories and transitions that a video model plays as first and
+  last frame pairs. Each next keyframe is generated from the previous one with a change-to prompt, so place,
+  people, light and lens stay identical while the moment moves forward. Enforces physical realism, forward time,
+  a locked camera side and subject orientation, and the full style and grade reference on every keyframe. Use
+  for keyframes, micro-stories, start and end frames, time-of-day transitions and reveal shots. Triggers -
+  keyframes, change to, start and end frame, sunset to night, reveal shot. Example - 'a harbor from sunset to
+  night in 3 frames' gives K1 to K3 prompts, the chain sheet and the video prompts.
 user-invocable: true
 ---
 
@@ -116,3 +117,13 @@ Full method in [references/storyboard-to-motion.md](references/storyboard-to-mot
 - **Gate every panel twice** (artifacts, then spot-the-difference against the plate: counts, part-to-whole, costume, screen
   side). A board-level pass averages defects away.
 - **Check the delivery every 0.5 s**, not only at the cuts: a leaked marking can fade in mid-shot.
+
+## Examples
+
+**Example 1: Day to night**
+- Request: "Make a 3 frame chain of a harbor going from sunset to night"
+- What happens: Writes the micro-story on paper (K1, K2, K3 and the motion between them), generates K1 then K2 from K1 and K3 from K2 with change-to prompts, and QCs the chain as a sequence.
+
+**Example 2: Reveal shot**
+- Request: "Start and end frames for a reveal of a hidden door in a library"
+- What happens: Designs K1 and K2 with a locked camera side, applies the four laws, then writes the video prompt that plays the pair.

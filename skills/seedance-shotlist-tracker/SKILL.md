@@ -1,17 +1,13 @@
 ---
 name: seedance-shotlist-tracker
 description: >-
-  Packages an already-written set of Seedance prompts (from
-  seedance-prompt-writer) into ONE self-contained, interactive HTML
-  shot-list document — a checkbox per scene/clip, a copy button on every
-  prompt, progress persisted in the viewer's browser. This is a delivery/
-  tracking layer, not a prompt-writing method: it never invents its own
-  prompt content or a weaker style-prefix format, it packages the project's
-  real, already-approved prompts verbatim. Use after a batch of clips for a
-  scene or episode has been finalized, to produce or update the shootable
-  production checklist. Triggers on shot list, shotlist, production
-  tracker, checklist for the episode, HTML shotlist, track which clips are
-  done.
+  Packages an already-written set of Seedance prompts into one self-contained, interactive HTML shot list: a
+  checkbox per clip, a copy button on every prompt, and progress saved in the viewer's browser. It is a
+  delivery and tracking layer, not a prompt-writing method: it packages the approved prompts verbatim, keeps
+  the project's real clip numbering and is republished to the same artifact page on revision. Use after a
+  scene or episode's clips are finalized. Triggers - shot list, shotlist, production tracker, checklist for
+  the episode, HTML shotlist, track which clips are done. Example - "shot list for scene 2, 9 clips" gives a
+  checkbox page with copy buttons.
 ---
 
 # Seedance Shotlist Tracker
@@ -97,3 +93,13 @@ are what make the prompts correct before they ever reach this skill. This
 skill only ever runs after those are done - it has no opinion on shot
 sizing, continuity, or prompt grammar, and never generates a prompt on its
 own.
+
+## Examples
+
+**Example 1: Scene checklist**
+- Request: "Make a shot list page for scene 2, 9 clips, from the finished prompt files."
+- What happens: Collects the prompt text from each finalized .md file, keeps the existing clip numbers and builds one HTML file with a checkbox, a one-line description and a Copy button per clip. It publishes the page as an artifact so progress persists in the browser.
+
+**Example 2: Update after a change**
+- Request: "Clip 5 changed and I added clip 10."
+- What happens: Re-publishes the same document with the new prompt text and clip 10, keeping clip numbers stable so saved checkbox progress does not reset.

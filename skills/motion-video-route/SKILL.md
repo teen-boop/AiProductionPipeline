@@ -1,6 +1,13 @@
 ---
 name: motion-video-route
-description: The VIDEO route for motion graphics — producing animated collage/explainer clips with video models (Gemini Omni Flash first, Seedance as fallback) from a locked master style sheet. Covers the safe route (style ref → image → video) versus the fast route (style ref + prompt → video), the image-prompt and video-prompt templates, the mandatory style restatement inside video prompts, the big-blocks rule of thumb, the known-faces workaround, and model routing. Use when a shot wants dynamic camera, collage depth, parallax or paper-diorama motion rather than exact numbers. Triggers on omni flash, image to video, reference to video, style sheet to video, collage clip, camera move clip, seedance vs omni, video prompt, alert wash, paper diorama.
+description: >-
+  The VIDEO route for motion graphics: producing animated collage and explainer clips with video models (Gemini
+  Omni Flash first, Seedance as fallback) from a locked master style sheet. Covers the safe route (style
+  reference, image, then video) versus the fast route, image and video prompt templates, the mandatory style
+  restatement in video prompts, the big-blocks rule, the known-faces workaround and model routing. Use when a
+  shot wants dynamic camera, collage depth or paper-diorama motion rather than exact numbers. Triggers - omni
+  flash, image to video, collage clip, camera move clip, seedance vs omni, video prompt. Example - 'a paper
+  collage push-in on a coffee cup' gives an approved still, then a four-slot video prompt.
 ---
 
 # Motion Video Route
@@ -111,3 +118,13 @@ For a Seedance shot, hand off to `seedance-prompt-writer` / `cinema-director-v3`
 4. Any warped letterforms at small sizes? If yes, that element belongs in the CODE route.
 5. Exactly one camera move, or did it cut?
 6. One hero accent, or did the accent colour leak into ordinary fills?
+
+## Examples
+
+**Example 1: Safe route clip**
+- Request: "Animate a paper collage push-in on a ceramic coffee grinder"
+- What happens: Takes the safe route: generates and approves the still from the style sheet first, then writes a roughly 600 character four-slot video prompt that restates the style and uses one camera move.
+
+**Example 2: Fast route**
+- Request: "A simple big headline block sliding in over a colored background"
+- What happens: Uses the fast route (style reference plus prompt straight to video), keeps motion simple, and runs the QC pass before accepting the clip.

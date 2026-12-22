@@ -1,6 +1,14 @@
 ---
 name: animation-project-manager
-description: Project manager for the animation layer of a video (presentation, ad, explainer, landing-page film). Reads the brief and the edit, breaks it into beats, and for every beat picks the animation that will make it look best from the catalogs (code-motion-catalog 3D styles, papercraft pop-up worlds, motion-graphics-director blocks, cinematic-motion-graphics, seamless-motion-loops, animation-effects-catalog tricks for AI video), sets the rhythm (fast montage blocks against 3D chapters), plans the sound, writes one ANIMATION_PLAN with sources, timings, assets and cost, waits for approval, routes each build to the right skill, assembles and checks the result. Use when the user says "make it look cooler", "add animations to the video", "which animation fits here", "plan the motion for this presentation", "make the presentation longer but better", "mix 3D and montage", or when an edit feels flat. Triggers - animation plan, motion plan, animation project manager, add effects to the video, make the edit cooler, pick animations from the catalog.
+description: >-
+  Project manager for the animation layer of a video (presentation, ad, explainer, landing-page film). Reads the
+  brief and the edit, breaks it into beats, picks for each beat the best animation from the catalogs (3D code
+  styles, papercraft, motion graphics blocks, cinematic graphics, loops, AI video tricks), sets the rhythm of
+  fast blocks against 3D chapters, plans sound, writes one ANIMATION_PLAN.md with sources, timings, assets and
+  cost, waits for approval, routes each build to the right skill and checks the result. Use when the user asks
+  to make a video look better, add animations, plan motion for a presentation or mix 3D and montage. Triggers -
+  add animations to the video, which animation fits here, plan the motion, make it look cooler. Example - "plan
+  the motion for a 60 second pitch for a smart thermostat" gives ANIMATION_PLAN.md.
 ---
 
 # Animation project manager
@@ -54,3 +62,13 @@ description: Project manager for the animation layer of a video (presentation, a
 - No made-up numbers or claims on screen; boards without a source say what happens, not how much.
 - Every paid generation waits for the user's yes; code animations and existing material come first.
 - Keep it lean: plan from what is on disk, do not launch research agents for a motion plan.
+
+## Examples
+
+**Example 1: Plan a pitch video**
+- Request: "Plan the motion for a 60 second pitch for a smart thermostat."
+- What happens: Lists the beats (hook, promise, proof, how it works, result, call to action) and picks one recommended and one alternative animation per beat. Writes ANIMATION_PLAN.md with start, length, source skill, text, assets, sound and cost, and waits for your OK.
+
+**Example 2: Make it longer but better**
+- Request: "Make this presentation longer but better."
+- What happens: Adds chapters instead of padding, for example a Layer Stack explainer from code-motion-catalog between fast montage blocks. Plans sound and routes the builds, then checks frame-crop-guard and a contact sheet of the final MP4.

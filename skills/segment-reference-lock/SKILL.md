@@ -1,12 +1,14 @@
 ---
 name: segment-reference-lock
 description: >-
-  For a video-to-video edit prompt built on timecode blocks: assigns the references (characters, location, props) to EVERY block — either
-  AUTOMATICALLY (by looking at the block's frames and the reference images) or MANUALLY (the user picks) — and automatically writes a
-  LOOK LOCK line into every block from the confirmed reference descriptions, or from the scene's base details when a block has no image
-  reference, so faces, wardrobe, location and grade stay stable from block to block. Also carries each block's MOTION and VOICE line.
-  Use after video-cut-timecodes and before assembling a Seedance 2.5 Edit / Higgsfield / Kling video-to-video prompt, or when an edit
-  drifts (wrong outfit, swapped characters, changed room) in some shots.
+  For a video-to-video edit prompt built on timecode blocks, assigns the references (characters, location,
+  props) to every block, either automatically from the block frames or manually by the user, and writes a LOOK
+  LOCK line into every block from confirmed reference descriptions or the scene's base details, so faces,
+  wardrobe, location and grade stay stable between blocks. Also carries each block's motion, voice and SOURCES
+  line. Includes scripts/segment_blocks.py. Use after video-cut-timecodes and before assembling the edit
+  prompt, or when an edit drifts. Triggers - assign references to blocks, look lock, wrong outfit in some
+  shots, swapped characters, room changed between shots. Example - "8 blocks, 3 reference images" gives an
+  assignment table and per-block locks.
 user-invocable: true
 ---
 
@@ -98,3 +100,13 @@ The script stops with an error if any block has no assignment. Fix that first (a
 ## SOURCES line per block (user's standing rule)
 
 Besides LOOK LOCK, every block gets a SOURCES line that maps each piece of the frame to exactly one reference: motion, camera and timing come from the video range; framing, light and grade from the block's look frame; face and wardrobe from the character card; the set from the location card; each prop from its own image. The video is never named as the source of a face, garment, place, object or colour. See seedance-edit-prompting "Per-shot SOURCES line".
+
+## Examples
+
+**Example 1: Automatic assignment**
+- Request: "I have 8 blocks and 3 reference images: Mara, her brother and the lamp room. Assign them."
+- What happens: Confirms the cast list with one-line looks, then looks at each block's first, middle and last frames and fills a table of block, time, framing, references and eyes. After the user corrects cells it saves assign.json and writes a LOOK LOCK in every block with segment_blocks.py.
+
+**Example 2: Manual with base details**
+- Request: "Block 6 has no image reference. It is the harbor."
+- What happens: Takes the harbor's location, wardrobe and light from the continuity sheet as base details for that block, never inventing, and writes the same wording into its LOOK LOCK and SOURCES line.

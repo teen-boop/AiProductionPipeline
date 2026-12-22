@@ -1,12 +1,14 @@
 ---
 name: generation-failure-fixes
 description: >-
-  A catalogue of recurring image-model failure modes in period/cinematic production, each with its cause and the exact prompt fix that
-  worked. Look up a symptom, apply the fix line, regenerate. Covers duplicated subjects from attached references (a second van in an
-  "inside the cab" shot), names and text leaking from references, letterbox bars, sourceless bokeh orbs, wrong country/architecture drift,
-  anachronistic construction states, glossy saturated sunsets, frozen poses across time, unsafe physics, wrong contact geometry and more.
-  Use whenever a generated frame is rejected in QC and you need the fix line, or before writing prompts for a shot type that is known to
-  fail (interior POV, crowd + hero, construction, sunsets, signage).
+  A catalogue of recurring image-model failure modes in period and cinematic production, each with its cause and
+  the exact prompt fix that worked. Covers duplicated subjects from references, names and text leaking from
+  references, letterbox bars, sourceless bokeh orbs, wrong country or architecture, anachronisms, glossy
+  sunsets, frozen poses, unsafe physics, wrong contact geometry, products, anatomy and faces, plus a refine
+  loop. Use whenever a generated frame is rejected in QC and you need the fix line, or before prompting a shot
+  type known to fail. Triggers - the model keeps doing X, fix this frame, two vans in the shot, text leaked from
+  the reference, black bars, wrong face. Example - 'a second van appears inside the cab shot' gives the cause
+  and the exact line to add to the prompt.
 user-invocable: true
 ---
 
@@ -117,3 +119,13 @@ When a fix below works for a new symptom, add its row.
 ## Faces
 
 A wrong face (hairline, face width) goes to `identity-fix-pass`. Do not re-roll the whole shot.
+
+## Examples
+
+**Example 1: Duplicate subject**
+- Request: "Every inside-the-cab frame shows a second van outside the window"
+- What happens: Looks up the duplicated-subject entry in the Composition section, explains that the attached reference is being copied, and gives the fix line to paste into the prompt before regenerating.
+
+**Example 2: Before prompting a sunset**
+- Request: "I am about to write sunset prompts for the pier scene, anything to watch for?"
+- What happens: Reads the entries for sunsets and sourceless light, then adds the known fix lines (physical light source, no glossy saturation) to the prompt template before you generate.

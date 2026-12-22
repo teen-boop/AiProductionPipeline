@@ -1,19 +1,12 @@
 ---
 name: storyboard-narrative-breakdown
 description: >-
-  Takes a continuous, unstructured narrative description of a sequence (a
-  paragraph of prose describing a camera moving through a series of events
-  and locations, in any language) and breaks it into a numbered list of
-  discrete mini-scenes, each tagged with its location, its event/subject,
-  and the visual element (if any) that bridges it to the previous and next
-  mini-scene. For each mini-scene, writes the actual generation prompt(s)
-  (via `cinematic-prompt-writer` or the current project's own prompt-writing
-  skill, whichever applies), embedding the bridging detail explicitly so
-  consecutive shots read as one continuous sequence. Use whenever the user
-  hands over a paragraph of "camera does X, then Y, then we see Z" narrative
-  and needs it turned into an actual, generatable shot list. Triggers on
-  break this down into shots, turn this narrative into a shot list, parse
-  this sequence, mini-scene breakdown.
+  Turns a continuous prose description of a sequence (in any language) into numbered mini-scenes, each tagged
+  with location, event and the bridging visual element to its neighbours, then writes the generation prompts
+  with the bridge embedded. Use when someone hands over a paragraph of "camera does X, then Y, then we see Z"
+  and needs a generatable shot list. Triggers - break this down into shots, turn this narrative into a shot
+  list, parse this sequence, mini-scene breakdown. Example - "Camera flies to a poster, rises to a window,
+  then follows chimney smoke to a train" gives 4 mini-scenes with matching smoke written into both prompts.
 ---
 
 # Storyboard Narrative Breakdown
@@ -183,3 +176,15 @@ fresh.
 
 Repeat per mini-scene, in sequence order. Finish with a one-paragraph
 sanity-check note confirming Step 3's two checks passed (or what you fixed).
+
+## Examples
+
+**Example 1: Break a paragraph into shots**
+- Request: "The camera flies to a poster, rises to a window where a family eats, then follows the chimney smoke until it becomes a train's steam."
+- What happens: The skill reads the whole narrative, then cuts it at every location and event change into numbered mini-scenes with location, subject and bridge tags.
+  It writes a prompt per mini-scene (through cinematic-prompt-writer or the project's own prompt skill) with the smoke detail stated in both the chimney and the train shot.
+
+**Example 2: Hand off camera data**
+- Request: "Now record the camera moves for the mini-scenes you just made."
+- What happens: The skill passes each mini-scene's camera action and transition to storyboard-camera-continuity-ledger.
+  It keeps its own output format, one block per mini-scene with label, tags, prompts and bridge.

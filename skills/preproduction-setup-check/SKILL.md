@@ -1,6 +1,13 @@
 ---
 name: preproduction-setup-check
-description: Check that the most important parts of a visual project's setup are done BEFORE any frame or video is generated. From the script it extracts every scene's location, time of day, weather and light state, characters (each needs an approved hero card), wardrobe state, props and detail cards, look reference, camera reference and shot list, writes them into one SETUP manifest, and a script reports every gap per scene (missing hero card, no location card, no time of day, a reference with no role line, no camera ref, unapproved card). Use at the start of any ad, promo, film or series, before a generation batch, when frames drift (face or room changes between shots), or when asked "is the project set up", "what is missing before we generate", "check the setup", "setup audit". Triggers - setup check, preproduction check, what's missing, ready to generate, hero card, location card, time of day.
+description: >-
+  Checks a visual project's setup before any frame or video is generated. From the script it extracts each
+  scene's location, time of day, light state, characters with approved hero cards, wardrobe, props, look and
+  camera references and shot list into one SETUP.json, then scripts/setup_check.py reports every gap per scene
+  as OK, MISSING or UNAPPROVED. Use at the start of any ad, promo, film or series, before a generation batch,
+  or when faces and rooms drift between shots. Triggers - setup check, preproduction check, what's missing,
+  ready to generate, hero card, location card, time of day. Example - "is the lighthouse short ready?" gives a
+  per-scene table of gaps.
 ---
 
 # Preproduction setup check
@@ -57,3 +64,13 @@ Project-wide: style card (palette, light, lens, grain, measured), LESSONS.md, ap
    "shots": ["L1", "D1a"], "master": "L6", "details": ["D1a", "D4"]}]}
 ```
 Paths are relative to the project root.
+
+## Examples
+
+**Example 1: Audit before generating**
+- Request: "Is my 3-scene lighthouse short ready to generate?"
+- What happens: Runs setup_check.py init to create SETUP.json, fills it from the script with proposed values marked, then runs the check. The table shows scene 2 has no location card and Mara's hero card is unapproved, and exits 1 until fixed.
+
+**Example 2: Fix gaps**
+- Request: "Fill the gaps the check found."
+- What happens: Uses the companion skills in order: style card, hero cards, empty locations, prop details. Shows the cards, sets approved only on the user's yes, re-runs the check and only passing scenes go to generation.

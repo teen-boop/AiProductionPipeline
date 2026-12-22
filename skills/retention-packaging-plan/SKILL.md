@@ -1,13 +1,14 @@
 ---
 name: retention-packaging-plan
 description: >-
-  Plans the on-screen "packaging" of a talking-head, explainer or creator-style video as a cue sheet anchored to WORDS, not seconds:
-  the 30-second hook formula, a new visual event every 3-5 s in the opening, punch-in cuts on sentence boundaries for single-camera
-  presenters, evidence cards with sources, numbers that land, chapter cards, captions by format, two calls to action, a callback
-  ending, and the cover frame spliced in as the first frame. Every cue is written as "segment:word" and validated against the word
-  timeline before rendering, so re-timed audio never breaks the edit. Engine-agnostic: HyperFrames, Remotion, or NLE titles. Use when
-  the user says "package this video", "make it hold attention", "add captions and cards", "it feels slow", "add a hook", "MrBeast
-  pacing", "add a chapter card", "make the first 30 seconds stronger", "make the cover the first frame".
+  Plans the on-screen packaging of a talking-head, explainer or creator-style video as a cue sheet anchored to
+  words, not seconds: a 30-second hook, a new visual event every 3 to 5 seconds in the opening, punch-in cuts
+  on sentence boundaries, evidence cards with sources, numbers that land, chapter cards, captions, two calls
+  to action, a callback ending and the cover as the first frame. Cues are written as segment:word and
+  validated against the word timeline. Works with HyperFrames, Remotion or NLE titles. Use when a video feels
+  slow or needs captions and cards. Triggers - package this video, make it hold attention, add captions and
+  cards, it feels slow, add a hook, add a chapter card. Example - "package my 8 minute talk about bike repair"
+  gives a word-anchored cue sheet.
 user-invocable: true
 ---
 
@@ -118,3 +119,13 @@ next at a zero gap). Fix overlaps, empty boards, unreadable text, a picture-in-p
 - Never use a real person's photo on a name plate without permission; use a silhouette or an original character marked "illustrative".
 - Never time cues in raw seconds when a word anchor exists.
 - Never put an SFX or a card on every cut; events only.
+
+## Examples
+
+**Example 1: Package a talking head**
+- Request: "Package my 8 minute talking-head video about fixing a bike chain. It feels slow."
+- What happens: Asks the video type and destination, picks a pacing target, then plans the 30 second opening and the body. The cue sheet lists cards, punch-ins, captions and two calls to action, each as segment:word, and every cue is validated against the word timeline.
+
+**Example 2: Stronger opening**
+- Request: "Make the first 30 seconds stronger and use the cover as the first frame."
+- What happens: Rewrites the opening hook, adds a visual event every 3 to 5 seconds, and splices the cover frame in as frame one. It then checks the cue sheet before delivery.

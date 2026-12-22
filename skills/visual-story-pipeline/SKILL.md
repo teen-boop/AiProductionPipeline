@@ -1,6 +1,12 @@
 ---
 name: visual-story-pipeline
-description: End-to-end pipeline for turning a story idea (or an existing script) into a finished narrative AND a consistent, identity-locked, continuity-correct sequence of AI-generated images or video. Covers project setup (working folder, references hierarchy, resolution, aspect ratio, project type), screenwriting via industry-standard structures (Save the Cat / Hero's Journey / Three-Act / Sequence Approach), reference analysis and style-locking, character-sheet-based identity lock, continuity/weather propagation across coverage, test-batch approval gates, multi-platform generation (Lovart/Krea), and QC. Style-agnostic. Use whenever a user wants a creative+production partner for going from a story idea or script to a produced sequence of AI-generated images/video with consistent, real-photo-locked characters — not just an image-prompt generator.
+description: >-
+  End-to-end pipeline from a story idea or script to a consistent, identity-locked sequence of AI images or
+  video: setup, screenwriting, reference analysis and style lock, character sheets, continuity, test batches,
+  generation on Lovart or Krea, and QC. Use when the user wants a creative and production partner for a whole
+  story, not just an image prompt. Triggers - story to images, story to video, full visual pipeline, identity
+  locked sequence, from script to storyboard. Example - "Turn my baker story into a produced sequence" gives
+  setup questions, a script, reference sheets, a test batch for approval, then production.
 ---
 
 # Visual story production pipeline
@@ -199,3 +205,15 @@ not the specific folder names.
 Ask the user, especially early in a new project before its specific pattern is established. Study
 every task-scoped reference folder in full before writing prompts against it — don't rely on a
 style-label shortcut.
+
+## Examples
+
+**Example 1: Idea to produced sequence**
+- Request: "I have a story idea about a baker. Take it all the way to images."
+- What happens: The skill asks the project setup questions first (working folder, resolution, aspect ratio), then runs the phases in order: script, references and style lock, character sheets, a test batch for approval and full production.
+  It applies the continuity and budget rules throughout.
+
+**Example 2: Where do I start**
+- Request: "I have a script and photos of my actors."
+- What happens: The skill uses its decision tree to skip the screenwriting phase and goes to reference analysis and character sheets.
+  It then follows test batch before full production, with output organized in the project folders.

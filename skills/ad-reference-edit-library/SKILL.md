@@ -1,15 +1,14 @@
 ---
 name: ad-reference-edit-library
 description: >-
-  Turns a folder of reference videos (ads, spec spots, brand films, shorts) into a measured EDIT LIBRARY in one SQLite file:
-  every shot with timecodes and a thumbnail (plus a second pass that finds the soft cuts dark scenes hide), contact sheets,
-  transition candidates found automatically (whip pans and smear cuts, match cuts, flashes, dips) and confirmed by eye on
-  8-frame strips, a transition vocabulary of 16 kinds with an AI-generation recipe for each, edit rhythm per reference (cuts per
-  minute, median shot, pace by quarter, cuts landing on audio hits, a rhythm barcode), the edit grammar of each film (structure,
-  devices, what we take), shot tags (product, sneakers, hands ...), a browsable LIBRARY.html, and Resolve clip lists for library
-  timelines (all transitions by kind, all shots of a tag). Use when the user drops reference ads or links and says "study these
-  videos", "build a transitions library", "how often do they cut", "find the transitions", "find all product shots", "what makes
-  this edit dynamic", or before reference-rough-cut and before writing dynamic Seedance prompts. Includes scripts/edit_library.py.
+  Turns a folder of reference videos (ads, spec spots, brand films, shorts) into a measured edit library in one
+  SQLite file: every shot with timecodes and a thumbnail, contact sheets, automatically found transitions
+  confirmed on 8-frame strips, a 16-kind transition vocabulary with an AI-generation recipe each, edit rhythm
+  per film (cuts per minute, median shot, pace shape), edit grammar, shot tags, a browsable LIBRARY.html and
+  Resolve clip lists. Use when the user drops reference ads and wants them studied, before reference-rough-cut
+  and before writing dynamic video prompts. Triggers - study these videos, build a transitions library, how
+  often do they cut, find the transitions, find all product shots, what makes this edit dynamic. Example - "10
+  sneaker ads in the references folder" gives edit_library.db, LIBRARY.html and a clip list of every whip pan.
 user-invocable: true
 ---
 
@@ -98,3 +97,13 @@ Same for `clips tag:product` (`00_SEL_PRODUCTS`). Never delete or overwrite an e
 - `reference-rough-cut` builds rough cuts from the shot table, the tags and the transitions of this library.
 - `cinema-director-v3` (its `references/ad-transitions-and-pace.md`) turns a chosen transition kind into the exit and entry of two generated clips.
 - `video-cut-timecodes` is the frame-exact tool for ONE source clip used in a video-to-video edit; this skill is the overview of many films.
+
+## Examples
+
+**Example 1: Study ten sneaker ads**
+- Request: "Here are 10 sneaker ads, find all the transitions and tell me how fast they cut."
+- What happens: Runs init and ingest, then cuts, refine and sheets, and looks at every contact sheet. Runs transitions and strips, records a verdict per candidate on the review sheets, then rhythm. Writes DATABASE/edit_library.db and ANALYSIS/LIBRARY.html with cuts per minute per film.
+
+**Example 2: All product shots in Resolve**
+- Request: "Make me a timeline with every product close-up from the library."
+- What happens: Tags the product shots with tag, then runs clips tag:product --pool pool.json. Creates the timeline 00_SEL_PRODUCTS from those clip infos, checks gaps and overlaps are 0 and leaves existing timelines untouched.

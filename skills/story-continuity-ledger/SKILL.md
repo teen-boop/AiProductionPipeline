@@ -1,6 +1,13 @@
 ---
 name: story-continuity-ledger
-description: Continuity memory for LONG illustrated stories (novels, series, multi-episode animation). Builds and maintains a versioned ledger of every recurring element — characters' current look and injuries, vehicles, props, locations, who-is-where — that ACCRUES as the story goes (a detail introduced in ch.2 becomes a locked reference for every later appearance) and CHANGES when the story changes it (new costume, a wound, a dented door, a coat handed over) by opening a new version that applies from that chapter on. Every recurring element gets its own reference image; prompts pull the version valid for the chapter being drawn. Includes a pre-generation checklist and a post-generation QC against the ledger. Use whenever generating more than one image across chapters/episodes of the same story, when a recurring object/vehicle/costume appears again, when a story event changes a character's look or a prop's state, or when the user complains about continuity errors ("it was different in the last chapter", "that is not her car", "he should have the coat"). Triggers on continuity, long story, series, recurring prop, vehicle reference, costume change, injury, recurring detail, errors between chapters.
+description: >-
+  Keeps a versioned ledger of every recurring element in a long illustrated story (character looks and
+  injuries, vehicles, props, locations, who is where), with one reference image per version and a chapter
+  state file. Use when generating many images across chapters or episodes, when a recurring object or costume
+  returns, when a story event changes a look or prop, or when the user reports continuity errors. Triggers -
+  continuity, long story, series, recurring prop, vehicle reference, costume change, injury, errors between
+  chapters. Example - "Her van looked different in chapter 9" gives a LEDGER.md entry VAN_A with versions, a
+  reference image and a pre-generation checklist.
 ---
 
 # Story Continuity Ledger
@@ -55,3 +62,15 @@ Reject and regenerate if any: a character duplicated or missing; wrong version o
 
 ### D. When the user corrects something
 Their correction is a ledger edit first, an image fix second: update/add the entity or RULE, then regenerate every affected frame (search CHAPTER_STATE for chapters in that version's range).
+
+## Examples
+
+**Example 1: Register a recurring vehicle**
+- Request: "Chapter 3 introduces Character A's old delivery van. Make sure it looks the same in every later chapter."
+- What happens: The skill adds a VAN_A entry to continuity/LEDGER.md with its fixed spec line and RULES, and saves a reference image as continuity/refs/VAN_A__v1.png.
+  CHAPTER_STATE.md records where the van is per chapter, and the pre-generation checklist attaches that reference to every later prompt.
+
+**Example 2: A wound changes the look**
+- Request: "In chapter 5 Character A hurts her left hand. Chapter 7 shows it healed, which is wrong."
+- What happens: The skill treats the correction as a ledger edit first: it opens a new version of her entry from chapter 5 with the bandaged left hand.
+  It then lists the affected chapters from CHAPTER_STATE.md, regenerates those frames and logs the reject reason in continuity/QC_LOG.md.

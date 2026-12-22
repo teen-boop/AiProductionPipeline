@@ -1,6 +1,13 @@
 ---
 name: visual-story-8-storyboard
-description: FINAL production step of the sequential visual-story pipeline — the storyboard. This is what actually goes into production, done ONLY after the script is final, the Production Design Guide is locked, the scene stills are face-locked, and all reference tests have passed. Produces a shot list (table), storyboard frames (numbered panels with slug-line headers + ACTION/DIALOGUE captions), and a motion-annotated layer (RED body / BLUE camera / GREEN framing / ORANGE lighting / YELLOW VFX) that decides the movements — then assembles the Seedance animation prompt in the dense CAMERA/LOOK/STYLE/CHARACTER/SETTING/SCENES format. Style must match the design guide. Test with GPT Image 2.0.
+description: >-
+  Step 8 of 8 of the visual-story pipeline: the final storyboard. Produces a shot list table, numbered
+  storyboard panels with slug lines, a color-coded motion layer (body, camera, framing, lighting, VFX) and the
+  assembled Seedance animation prompt. Use only when the script is final, the design guide is locked, scene
+  stills are face-locked and reference tests passed. Triggers - storyboard, shot list table, motion
+  annotations, seedance prompt, final storyboard, animation prompt. Example - "Make the storyboard for scene
+  3" gives a shot list, panels with captions, a motion layer and a CAMERA/LOOK/STYLE/CHARACTER/SETTING/SCENES
+  prompt.
 ---
 
 # Visual story — Storyboard (the production-ready step)
@@ -97,3 +104,15 @@ Two genuine gotchas, both verified live — the distinction is by MODEL, not by 
 The scene has a shot list + storyboard frames + motion annotations + an assembled Seedance prompt,
 all style-locked to the Production Design Guide. This is production-ready. The actual Seedance video
 generation is the paid step that follows, driven by the prompt this step produced.
+
+## Examples
+
+**Example 1: Storyboard a scene**
+- Request: "Make the storyboard for scene 3."
+- What happens: The skill checks the preconditions, then produces in order: the shot list table, storyboard frames with slug-line headers and ACTION and DIALOGUE captions, and the motion-annotated layer.
+  The real face reference is attached to every panel generation and the style matches the design guide.
+
+**Example 2: Animation prompt**
+- Request: "Now give me the animation prompt."
+- What happens: The skill assembles the dense Seedance prompt in the CAMERA, LOOK, STYLE, CHARACTER, SETTING and SCENES format from the approved panels and motion layer.
+  It follows references/seedance-storyboard-format.md.

@@ -1,14 +1,14 @@
 ---
 name: seamless-motion-loops
 description: >-
-  Builds seamless looping motion-graphic backgrounds in brand colors as code (Canvas 2D in one HTML file) and renders them
-  to MP4: title and lower-third backgrounds, filler for the dead seconds between AI shots, bumpers, transitions and shape
-  animations, optionally with a character or product still (from Lovart, Higgsfield or an approved frame) composited over
-  the loop on the same clock. Verifies the seam (frame at LOOP equals frame at 0, the step across the loop point matches the
-  motion around it) before and after encoding, and shows the same loop as a HyperFrames composition for promos. Use when
-  the user says "seamless loop", "looping background", "motion background", "animated background behind the title",
-  "filler between shots", "bumper", "brand-color loop", "the loop jumps", "check the loop seam", or needs an endless
-  background under otf-presentations or a promo. Includes scripts/render-loop.mjs and scripts/loop-template.html.
+  Builds seamless looping motion-graphic backgrounds in brand colors as code (Canvas 2D in one HTML file) and
+  renders them to MP4: title and lower-third backgrounds, filler between AI shots, bumpers and transitions,
+  optionally with a character or product cut-out composited on the same clock. Verifies the seam before and
+  after encoding (frame at LOOP equals frame at 0) and refuses to encode a loop that jumps. Includes
+  scripts/render-loop.mjs and scripts/loop-template.html. Use for an endless background under a title or
+  promo. Triggers - seamless loop, looping background, motion background, bumper, brand-color loop, the loop
+  jumps, check the loop seam. Example - "12 second teal loop under my title" gives loop.html and a seam-
+  checked MP4.
 user-invocable: true
 ---
 
@@ -204,3 +204,13 @@ promo, build it inside the composition instead of importing an MP4, so it render
   `-c:v libvpx-vp9` before `-i shot.webm`.
 - **A loop length the edit cannot use.** Match `--fps` to the edit, and for a music cut make `LOOP` a whole number of bars
   (`music-beat-grid`), so repeats land on the grid.
+
+## Examples
+
+**Example 1: Brand loop under a title**
+- Request: "Make a 12 second looping background in teal and cream for my title card, 16:9."
+- What happens: Copies scripts/loop-template.html to loop.html, sets the palette and tiles with periods that divide LOOP, and runs render-loop.mjs --check. After PASS it renders loop.mp4 at 1920x1080, 24 fps.
+
+**Example 2: Fix a jumping loop**
+- Request: "My loop jumps when it restarts."
+- What happens: Runs render-loop.mjs --qa on the MP4 to find the seam step, corrects the tile periods in the page so they close at LOOP, and re-renders. The seam check must print PASS before the new file is accepted.

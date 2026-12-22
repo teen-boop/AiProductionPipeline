@@ -1,6 +1,14 @@
 ---
 name: press-clipping-engine
-description: Two-phase engine for turning any screenshot into a press/newspaper-style Nano Banana image prompt. Phase 1 (once per reference set) ingests reference images of newspaper/magazine/document mockups, analyzes each concretely (surface, type hierarchy, palette, imagery treatment, annotation device, layout complexity, text-fidelity risk), and writes them into a library of named archetypes under references/archetypes/. Phase 2 (repeatable, per screenshot) reads a user-supplied screenshot, extracts its real content (headline, byline, source, imagery, the one phrase worth emphasizing), picks the best-fitting archetype — staying with the project's already-chosen archetype for consistency across a batch — fills the archetype's template with the real extracted text, and hands back one finished, ready-to-paste Nano Banana prompt. Ships five worked archetypes (vox-clip, editorial-broadsheet, pulp-tabloid, torn-stack, redacted-dossier) as starting points, not house style — a new reference set can add more. Use whenever the user wants a screenshot or image restyled as a newspaper/magazine/document clipping, wants a batch of screenshots processed in one consistent press style, or hands over new style references and asks to build a prompt library from them. Triggers on newspaper style, press clipping, magazine mockup, turn this screenshot into a newspaper, vox style prompt, collage style prompt, redacted document style, tabloid headline, analyze these references and make prompts.
+description: >-
+  Turns any screenshot into a press or newspaper-style Nano Banana image prompt in two phases. Phase 1
+  analyzes a set of reference mockups concretely and saves named archetypes under references/archetypes/.
+  Phase 2 reads a screenshot, extracts its real headline, source and imagery, picks the best archetype
+  (staying consistent across a batch), fills its template and returns one ready-to-paste prompt. Ships vox-
+  clip, editorial-broadsheet, pulp-tabloid, torn-stack and redacted-dossier. Use for restyling a screenshot as
+  a clipping or building a prompt library from new references. Triggers - newspaper style, press clipping,
+  magazine mockup, redacted document, tabloid headline. Example - "turn this tweet into a tabloid clipping"
+  gives one prompt.
 ---
 
 # Press Clipping Engine
@@ -166,3 +174,13 @@ animated afterward, the finished frame becomes material for
 `motion-remotion-build` / `motion-video-route`, and their own discipline
 (for example, a rule that all on-screen text is set in code)
 applies on top of it, not instead of it.
+
+## Examples
+
+**Example 1: One screenshot to a clipping**
+- Request: "Turn this screenshot of a product review into a newspaper clipping prompt."
+- What happens: Extracts the headline, byline, source and the one phrase worth emphasizing, picks the best-fitting archetype such as editorial-broadsheet, fills its template with the real text and returns one Nano Banana prompt. After generation it checks text fidelity.
+
+**Example 2: New references to archetypes**
+- Request: "Here are 6 magazine mockups. Build prompt archetypes from them."
+- What happens: Analyzes each reference on its own (surface, type hierarchy, palette, imagery, annotation device, complexity), clusters by device, and writes one archetype file per cluster into references/archetypes/ following ARCHETYPE-SCHEMA.md.
